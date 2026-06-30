@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мастер-классы — Лепестория · Школа флористики в Москве</title>
+<meta name="description" content="Авторские мастер-классы и курсы флористики от Лепестории. Календарь занятий, программы, сертификаты, подарочные сертификаты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --black-soft: #1a1a1a;
+  --white: #ffffff;
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f4;
+  --gray-200: #e8e8e8;
+  --gray-300: #d4d4d4;
+  --gray-400: #a3a3a3;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --pink: #ff2d6b;
+  --pink-hover: #e8245d;
+  --pink-soft: #fff0f4;
+
+  --container: 1640px;
+  --gutter: 48px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', sans-serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ─── TOPBAR + HEADER ─── */
+.topbar { background: var(--black); color: var(--white); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; height: 36px; }
+.topbar-left { display: flex; gap: 28px; align-items: center; }
+.topbar-item { display: flex; align-items: center; gap: 8px; opacity: 0.78; }
+.topbar-item span { color: var(--pink); }
+.topbar-socials { display: flex; gap: 16px; }
+.topbar-socials a { opacity: 0.65; transition: opacity 0.2s; }
+.topbar-socials a:hover { opacity: 1; color: var(--pink); }
+.topbar-socials svg { width: 16px; height: 16px; }
+
+header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-200); }
+.header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; gap: 32px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; color: var(--black); }
+.logo-mark { width: 32px; height: 32px; flex-shrink: 0; }
+.nav { display: flex; justify-content: center; gap: 36px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.nav a { position: relative; padding: 6px 0; color: var(--black); transition: color 0.2s; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--pink); transition: right 0.3s ease; }
+.nav a:hover, .nav a.active { color: var(--pink); }
+.nav a:hover::after, .nav a.active::after { right: 0; }
+.header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+.header-icon { width: 22px; height: 22px; cursor: pointer; color: var(--black); transition: color 0.2s; }
+.header-icon:hover { color: var(--pink); }
+.header-cta { background: var(--pink); color: var(--white); font-weight: 600; font-size: 13px; letter-spacing: 0.04em; padding: 12px 22px; border-radius: 999px; transition: background 0.2s; }
+.header-cta:hover { background: var(--pink-hover); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  background: linear-gradient(105deg, rgba(10,10,10,0.93) 0%, rgba(10,10,10,0.74) 52%, rgba(10,10,10,0.55) 100%), url('img/florist.jpg') center/cover no-repeat;
+  color: var(--white);
+  padding: 120px 0 100px;
+  overflow: hidden;
+}
+.hero-bg-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(180px, 28vw, 500px);
+  line-height: 0.9;
+  color: rgba(255,255,255,0.06);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+.breadcrumbs {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  font-weight: 500;
+}
+.breadcrumbs a { color: rgba(255,255,255,0.4); transition: color 0.2s; }
+.breadcrumbs a:hover { color: var(--pink); }
+.breadcrumbs .sep { opacity: 0.5; }
+.breadcrumbs .current { color: var(--white); }
+
+.hero-tag {
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 28px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-tag::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--pink);
+}
+.hero-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: clamp(56px, 7.5vw, 120px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+.hero-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+  letter-spacing: -0.02em;
+}
+.hero-desc {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 30px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.btn-pink { background: var(--pink); color: var(--white); }
+.btn-pink:hover { background: var(--white); color: var(--black); }
+.btn-outline-light { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.4); }
+.btn-outline-light:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+
+/* Hero side stats */
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.hero-stat {
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.hero-stat:nth-child(odd) { padding-right: 24px; border-right: 1px solid rgba(255,255,255,0.12); }
+.hero-stat:nth-child(even) { padding-left: 24px; }
+.hero-stat:nth-last-child(-n+2) { border-bottom: none; }
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 48px;
+  color: var(--pink);
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.hero-stat-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.04em;
+}
+
+/* ─── MARQUEE ─── */
+.marquee { background: var(--white); border-bottom: 1px solid var(--gray-200); overflow: hidden; padding: 28px 0; }
+.marquee-track { display: flex; gap: 56px; align-items: center; animation: scroll 38s linear infinite; white-space: nowrap; width: max-content; }
+.marquee-item { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 38px; letter-spacing: -0.01em; }
+.marquee-item::after { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); margin-left: 56px; vertical-align: middle; }
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── SECTION COMMON ─── */
+section { padding: 120px 0; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+  gap: 40px;
+}
+.section-label {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--pink); }
+.section-label.light { color: rgba(255,255,255,0.55); }
+.section-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: clamp(36px, 4.5vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--black);
+}
+.section-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+  letter-spacing: -0.02em;
+}
+.section-title.light { color: var(--white); }
+.section-side { max-width: 360px; text-align: right; }
+.section-side p { font-size: 15px; color: var(--gray-500); line-height: 1.7; margin-bottom: 16px; }
+
+/* ─── CALENDAR ─── */
+.calendar-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 64px;
+  align-items: flex-start;
+}
+.calendar {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 32px;
+  position: sticky;
+  top: 110px;
+}
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.cal-month {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.cal-month em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gray-500);
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+.cal-nav { display: flex; gap: 4px; }
+.cal-arrow {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gray-200);
+  color: var(--black);
+  transition: all 0.2s;
+}
+.cal-arrow:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.cal-arrow svg { width: 14px; height: 14px; }
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.cal-weekday {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray-400);
+  text-align: center;
+  padding: 6px 0;
+  font-weight: 600;
+}
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black);
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+.cal-day:hover:not(.muted):not(.disabled) { background: var(--gray-100); }
+.cal-day.muted { color: var(--gray-300); cursor: default; pointer-events: none; }
+.cal-day.disabled { color: var(--gray-300); cursor: default; pointer-events: none; text-decoration: line-through; }
+.cal-day.past { color: var(--gray-400); font-weight: 400; }
+.cal-day.past.has-event { font-weight: 400; cursor: pointer; }
+.cal-day.past.has-event::after { background: var(--gray-400); }
+.cal-day.has-event { font-weight: 700; }
+.cal-day.has-event::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+.cal-day.today { border-color: var(--gray-300); }
+.cal-day.selected {
+  background: var(--pink);
+  color: var(--white);
+  border-color: var(--pink);
+}
+.cal-day.selected::after { background: var(--white); }
+.cal-legend {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cal-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--gray-500);
+}
+.cal-legend-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+.cal-legend-dot.empty { background: transparent; border: 1px solid var(--gray-300); }
+
+/* ─── EVENTS LIST ─── */
+.events-head {
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.events-date {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+.events-date em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+  letter-spacing: -0.01em;
+}
+.events-count { font-size: 13px; color: var(--gray-500); padding-bottom: 8px; }
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.event-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 28px;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  transition: all 0.25s;
+  align-items: center;
+}
+.event-card:hover {
+  border-color: var(--black);
+  transform: translateX(4px);
+}
+.event-card.featured {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+.event-card.featured:hover { border-color: var(--pink); }
+.event-time {
+  text-align: center;
+  padding: 12px;
+  border-right: 1px solid var(--gray-200);
+}
+.event-card.featured .event-time { border-color: rgba(255,255,255,0.15); }
+.event-time-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--black);
+  letter-spacing: -0.02em;
+}
+.event-card.featured .event-time-num { color: var(--pink); }
+.event-time-day {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.event-card.featured .event-time-day { color: rgba(255,255,255,0.5); }
+.event-time-hour {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--black);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gray-200);
+}
+.event-card.featured .event-time-hour { color: var(--white); border-color: rgba(255,255,255,0.15); }
+
+.event-body { min-width: 0; }
+.event-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.event-tag {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+.event-tag.pink { background: var(--pink-soft); color: var(--pink); }
+.event-tag.dark { background: var(--black); color: var(--white); }
+.event-card.featured .event-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); }
+.event-card.featured .event-tag.pink { background: var(--pink); color: var(--white); }
+.event-name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.event-name em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+}
+.event-info {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.event-card.featured .event-info { color: rgba(255,255,255,0.6); }
+.event-info-item { display: flex; align-items: center; gap: 6px; }
+.event-info-item svg { width: 13px; height: 13px; }
+.event-master {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--gray-500);
+}
+.event-card.featured .event-master { color: rgba(255,255,255,0.6); }
+.event-master-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-soft), var(--pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--white);
+  font-weight: 700;
+}
+.event-master strong { color: var(--black); font-weight: 600; }
+.event-card.featured .event-master strong { color: var(--white); }
+
+.event-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.event-price {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  text-align: right;
+  white-space: nowrap;
+}
+.event-price small { font-size: 12px; font-weight: 400; color: var(--gray-500); margin-left: 4px; }
+.event-card.featured .event-price small { color: rgba(255,255,255,0.5); }
+.event-spots {
+  font-size: 11px;
+  color: var(--gray-500);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.event-card.featured .event-spots { color: rgba(255,255,255,0.5); }
+.event-spots strong { color: var(--pink); font-weight: 700; }
+.event-btn {
+  background: var(--black);
+  color: var(--white);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.event-btn:hover { background: var(--pink); }
+.event-card.featured .event-btn { background: var(--pink); }
+.event-card.featured .event-btn:hover { background: var(--white); color: var(--black); }
+
+.events-empty {
+  text-align: center;
+  padding: 64px 24px;
+  border: 1px dashed var(--gray-200);
+  border-radius: 12px;
+  display: none;
+}
+.events-empty.show { display: block; }
+.events-empty .em-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 56px;
+  color: var(--gray-300);
+  margin-bottom: 12px;
+  line-height: 1;
+}
+.events-empty h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.events-empty p { color: var(--gray-500); font-size: 14px; }
+
+/* ─── PROGRAMS ─── */
+.programs {
+  background: var(--gray-50);
+}
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.program {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.program:hover { transform: translateY(-4px); border-color: var(--black); box-shadow: 0 24px 48px rgba(0,0,0,0.08); }
+.program-img {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+.program-img-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s ease;
+}
+.program:hover .program-img-bg { transform: scale(1.05); }
+.program-art-letter {
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 200px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.25);
+  bottom: -40px; right: -10px;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+.program-level {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  z-index: 2;
+}
+.program-level.mid { background: var(--pink); color: var(--white); }
+.program-level.pro { background: var(--black); color: var(--white); }
+.program-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.program-master {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 14px;
+}
+.program-master strong { color: var(--black); font-weight: 600; }
+.program-master-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-soft), var(--pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--white);
+  font-weight: 700;
+}
+.program-name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.program-name em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+}
+.program-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.program-feature {
+  font-size: 11px;
+  background: var(--gray-100);
+  color: var(--gray-700);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.program-desc {
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.65;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.program-footer {
+  padding-top: 18px;
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.program-price {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.program-price small { font-size: 11px; color: var(--gray-500); font-weight: 400; }
+.program-btn {
+  border: 1px solid var(--black);
+  color: var(--black);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all 0.2s;
+}
+.program-btn:hover { background: var(--black); color: var(--white); }
+
+/* ─── POPUP ПРОГРАММЫ ─── */
+.pgm-modal-bg { position: fixed; inset: 0; background: rgba(10,10,10,0.55); backdrop-filter: blur(5px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; }
+.pgm-modal-bg.show { display: flex; animation: pgmFade 0.25s ease; }
+@keyframes pgmFade { from { opacity: 0; } to { opacity: 1; } }
+.pgm-modal { background: var(--white); width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; position: relative; animation: pgmUp 0.32s cubic-bezier(0.4,0,0.2,1); }
+@keyframes pgmUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.pgm-modal-hero { height: 168px; position: relative; display: flex; align-items: flex-end; padding: 24px 32px; overflow: hidden; }
+.pgm-modal-hero-letter { position: absolute; right: -10px; bottom: -50px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 220px; line-height: 0.8; color: rgba(255,255,255,0.22); pointer-events: none; }
+.pgm-modal-level { position: relative; z-index: 2; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; background: var(--white); color: var(--black); padding: 6px 14px; border-radius: 999px; }
+.pgm-modal-close { position: absolute; top: 18px; right: 18px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; color: var(--black); transition: all 0.2s; }
+.pgm-modal-close:hover { background: var(--pink); color: var(--white); }
+.pgm-modal-close svg { width: 18px; height: 18px; }
+.pgm-modal-body { padding: 32px; }
+.pgm-modal-master { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--gray-500); margin-bottom: 16px; }
+.pgm-modal-master strong { color: var(--black); font-weight: 600; }
+.pgm-modal-master-av { width: 36px; height: 36px; border-radius: 50%; background: var(--pink-soft); color: var(--pink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.pgm-modal-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 8px; }
+.pgm-modal-title em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink); }
+.pgm-modal-features { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.pgm-modal-features span { font-size: 12px; background: var(--gray-100); color: var(--gray-700); padding: 6px 12px; border-radius: 999px; font-weight: 500; }
+.pgm-modal-lead { font-size: 15.5px; color: var(--gray-700); line-height: 1.7; }
+.pgm-modal-sec-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink); font-weight: 600; margin: 26px 0 14px; }
+.pgm-modal-list { list-style: none; padding: 0; margin: 0; }
+.pgm-modal-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gray-100); font-size: 14.5px; color: var(--gray-700); line-height: 1.5; }
+.pgm-modal-list li:last-child { border-bottom: none; }
+.pgm-modal-list .num { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--black); color: var(--white); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.pgm-modal-list .chk { flex-shrink: 0; color: var(--pink); }
+.pgm-modal-list .chk svg { width: 18px; height: 18px; }
+.pgm-modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--gray-200); flex-wrap: wrap; }
+.pgm-modal-price { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.pgm-modal-price small { font-size: 13px; color: var(--gray-500); font-weight: 400; }
+
+/* ─── PACKAGES ─── */
+.packages {
+  background: var(--black);
+  color: var(--white);
+}
+.packages-head .section-label { color: rgba(255,255,255,0.5); }
+.packages-head .section-label::before { background: var(--pink); }
+.packages-head .section-title { color: var(--white); }
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.package {
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 40px 36px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s;
+}
+.package:hover { border-color: var(--pink); transform: translateY(-4px); }
+.package.featured {
+  background: linear-gradient(180deg, rgba(255,45,107,0.08) 0%, transparent 100%);
+  border-color: var(--pink);
+}
+.package-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pink);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 6px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.package-name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.package-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--pink);
+  margin-bottom: 32px;
+  letter-spacing: -0.01em;
+}
+.package-price {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 56px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 4px;
+  color: var(--white);
+}
+.package-price small {
+  font-size: 20px;
+  color: var(--gray-400);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.package-price-meta {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.04em;
+  margin-bottom: 32px;
+}
+.package-features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+  flex: 1;
+}
+.package-feat {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+}
+.package-feat-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.package-feat-check svg { width: 10px; height: 10px; }
+.package-feat-cross {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  color: rgba(255,255,255,0.3);
+}
+.package-feat-cross::before {
+  content: '×';
+  font-size: 14px;
+  line-height: 1;
+}
+.package-feat.disabled { color: rgba(255,255,255,0.4); text-decoration: line-through; }
+.package-cta {
+  background: var(--pink);
+  color: var(--white);
+  padding: 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: background 0.2s;
+}
+.package-cta:hover { background: var(--white); color: var(--black); }
+.package:not(.featured) .package-cta { background: transparent; border: 1px solid rgba(255,255,255,0.2); }
+.package:not(.featured) .package-cta:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+
+/* ─── CERTIFICATES ─── */
+.certs {
+  background: var(--white);
+}
+.certs-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.cert-showcase {
+  position: relative;
+  height: 540px;
+}
+.cert-card {
+  position: absolute;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  padding: 40px 36px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  width: 320px;
+  aspect-ratio: 7/10;
+}
+.cert-card-1 {
+  left: 0; top: 0;
+  transform: rotate(-6deg);
+  z-index: 1;
+}
+.cert-card-2 {
+  left: 90px; top: 30px;
+  transform: rotate(0deg);
+  z-index: 3;
+  border-top: 4px solid var(--pink);
+}
+.cert-card-3 {
+  left: 180px; top: 60px;
+  transform: rotate(5deg);
+  z-index: 2;
+}
+.cert-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+.cert-logo-mark { width: 22px; height: 22px; }
+.cert-stamp {
+  position: absolute;
+  right: 36px; top: 36px;
+  width: 56px; height: 56px;
+  border: 1.5px solid var(--pink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cert-stamp-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pink);
+  text-align: center;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.cert-sub {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.cert-recipient {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 26px;
+  color: var(--black);
+  margin-bottom: 28px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.cert-meta {
+  margin-bottom: 28px;
+}
+.cert-meta-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.cert-meta-value {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--black);
+}
+.cert-footer {
+  position: absolute;
+  left: 36px; right: 36px; bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-200);
+}
+.cert-sign {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 500;
+}
+.cert-sign-label {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+.cert-date {
+  text-align: right;
+  font-size: 11px;
+  color: var(--gray-500);
+}
+
+.cert-text { }
+.cert-features {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cert-feature {
+  display: flex;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--gray-200);
+  align-items: flex-start;
+}
+.cert-feature:last-child { border-bottom: none; }
+.cert-feature-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 32px;
+  color: var(--pink);
+  line-height: 1;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+.cert-feature-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.cert-feature-desc { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+
+/* ─── GIFT CARDS ─── */
+.gifts {
+  background: var(--black);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.gifts-bg-word {
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(180px, 22vw, 420px);
+  font-weight: 400;
+  color: rgba(255,255,255,0.04);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.gifts-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.gifts-head .section-label { color: rgba(255,255,255,0.5); }
+.gifts-head .section-label::before { background: var(--pink); }
+.gifts-head .section-title { color: var(--white); }
+.gifts-desc {
+  margin-top: 24px;
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  max-width: 460px;
+  font-weight: 300;
+}
+.gifts-options {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.gift-option {
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 22px 18px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.gift-option:hover { border-color: var(--pink); background: rgba(255,45,107,0.05); }
+.gift-option.active {
+  border-color: var(--pink);
+  background: rgba(255,45,107,0.12);
+}
+.gift-option-amount {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--pink);
+  letter-spacing: -0.02em;
+}
+.gift-option-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+.gifts-actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* gift cards stack */
+.gifts-cards {
+  position: relative;
+  height: 480px;
+}
+.gift-card {
+  position: absolute;
+  width: 360px;
+  height: 220px;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.gift-card-1 {
+  background: linear-gradient(135deg, #ffe5ec 0%, #ff7095 100%);
+  color: var(--black);
+  top: 0; left: 20px;
+  transform: rotate(-6deg);
+  z-index: 1;
+}
+.gift-card-2 {
+  background: linear-gradient(135deg, var(--pink) 0%, #d62455 100%);
+  color: var(--white);
+  top: 70px; left: 100px;
+  transform: rotate(0deg);
+  z-index: 3;
+}
+.gift-card-3 {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.1);
+  top: 160px; left: 180px;
+  transform: rotate(5deg);
+  z-index: 2;
+}
+.gift-card-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gift-card-mark { width: 18px; height: 18px; }
+.gift-card-amount {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 42px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.gift-card-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+/* ─── REVIEWS ─── */
+.reviews {
+  background: var(--gray-50);
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.review {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.review-stars { color: var(--pink); font-size: 14px; letter-spacing: 2px; margin-bottom: 18px; }
+.review-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--black);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.review-text::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 64px;
+  color: var(--pink);
+  line-height: 0.4;
+  vertical-align: -16px;
+  margin-right: 6px;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--gray-200);
+}
+.review-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-soft), var(--pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.review-name { font-size: 14px; font-weight: 600; color: var(--black); }
+.review-course { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+
+/* ─── CTA ─── */
+.cta {
+  background: var(--pink);
+  color: var(--white);
+  padding: 96px 0;
+}
+.cta-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.cta-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 4.5vw, 72px);
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  color: var(--white);
+}
+.cta-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--white);
+  opacity: 0.7;
+}
+.cta-sub {
+  margin-top: 16px;
+  color: rgba(255,255,255,0.85);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 480px;
+}
+.cta-actions { display: flex; gap: 12px; flex-direction: column; align-items: flex-end; flex-wrap: wrap; }
+.btn-white { background: var(--white); color: var(--black); padding: 18px 36px; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; transition: all 0.2s; white-space: nowrap; }
+.btn-white:hover { background: var(--black); color: var(--white); }
+.btn-ghost { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.4); padding: 18px 36px; border-radius: 999px; font-weight: 600; font-size: 14px; transition: all 0.2s; white-space: nowrap; }
+.btn-ghost:hover { border-color: var(--white); background: var(--white); color: var(--black); }
+
+/* ─── FOOTER (mini) ─── */
+footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
+.footer-top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 56px; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-brand .logo { color: var(--white); margin-bottom: 24px; }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 320px; margin-bottom: 28px; }
+.footer-socials { display: flex; gap: 12px; }
+.footer-social { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.footer-social:hover { background: var(--pink); border-color: var(--pink); }
+.footer-social svg { width: 16px; height: 16px; }
+.footer-col h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); margin-bottom: 24px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a { font-size: 14px; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+.footer-col a:hover { color: var(--pink); }
+.footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 12px; color: rgba(255,255,255,0.35); }
+.footer-bottom a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
+.footer-bottom a:hover { color: var(--pink); }
+@media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 600px) { .footer-top { grid-template-columns: 1fr; } }
+
+/* ─── FADE-IN ─── */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── MOBILE ─── */
+@media (max-width: 1100px) {
+  :root { --gutter: 24px; }
+  .header-inner { grid-template-columns: auto 1fr auto; gap: 16px; }
+  .nav { display: none; }
+  .topbar-left { gap: 16px; font-size: 11px; }
+  .topbar-item:nth-child(3) { display: none; }
+  .topbar-socials { display: none; }
+
+  section { padding: 80px 0; }
+  .hero { padding: 80px 0 64px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-stats { max-width: 480px; }
+
+  .calendar-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .calendar { position: static; }
+
+  .programs-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .packages-grid { grid-template-columns: 1fr; gap: 32px; }
+
+  .certs-inner { grid-template-columns: 1fr; gap: 56px; }
+  .cert-showcase { height: 480px; max-width: 480px; margin: 0 auto; }
+  .cert-card { width: 260px; }
+
+  .gifts-inner { grid-template-columns: 1fr; gap: 56px; }
+  .gifts-cards { height: 380px; max-width: 480px; margin: 0 auto; }
+  .gift-card { width: 280px; height: 180px; }
+  .gift-card-amount { font-size: 32px; }
+
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  .cta-inner { grid-template-columns: 1fr; gap: 32px; }
+  .cta-actions { align-items: flex-start; }
+
+  .section-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .section-side { text-align: left; }
+}
+
+@media (max-width: 720px) {
+  .event-card { grid-template-columns: 80px 1fr; gap: 16px; padding: 20px; }
+  .event-action { grid-column: span 2; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--gray-200); }
+  .event-card.featured .event-action { border-color: rgba(255,255,255,0.15); }
+  .event-time-num { font-size: 28px; }
+  .event-name { font-size: 17px; }
+  .event-price { font-size: 20px; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .topbar { display: none; }
+}
+
+@media (max-width: 480px) {
+  .gifts-options { grid-template-columns: 1fr; }
+  .cert-showcase { height: 380px; }
+  .cert-card { width: 220px; padding: 24px; }
+  .cert-recipient { font-size: 20px; }
+}
+</style>
+<!-- Общие модули -->
+<script src="site-chrome.js" defer></script>
+<script src="cart.js" defer></script>
+<script src="enroll.js" defer></script>
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<!-- ─── ШАПКА (site-chrome.js) ─── -->
+<div id="lep-header"></div>
+
+<!-- ─── HERO ─── -->
+<section class="hero" style="padding-top: 100px;">
+  <div class="hero-bg-word">флористика</div>
+  <div class="container">
+    <nav class="breadcrumbs">
+      <a href="index.html">Главная</a>
+      <span class="sep">/</span>
+      <span class="current">Мастер-классы</span>
+    </nav>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Школа Лепестории · Москва</div>
+        <h1 class="hero-title">Учитесь<br/>делать <em>букеты</em><br/>как мастера</h1>
+        <p class="hero-desc">Авторские мастер-классы и курсы флористики от профессионалов с опытом 5+ лет. Группы до 8 человек, все материалы — наши.</p>
+        <div class="hero-actions">
+          <a href="#calendar" class="btn btn-pink">Ближайшие занятия →</a>
+          <a href="#programs" class="btn btn-outline-light">Все программы</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">42</div>
+          <div class="hero-stat-label">Мастер-классов в месяц</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">8</div>
+          <div class="hero-stat-label">Максимум в группе</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-label">Преподавателей</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">5+</div>
+          <div class="hero-stat-label">Лет опыта у каждого</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Свадебная флористика</span>
+    <span class="marquee-item">Интерьерные композиции</span>
+    <span class="marquee-item">Сухоцветы</span>
+    <span class="marquee-item">Букет невесты</span>
+    <span class="marquee-item">Бизнес флориста</span>
+    <span class="marquee-item">Сезонные тренды</span>
+    <span class="marquee-item">Свадебная флористика</span>
+    <span class="marquee-item">Интерьерные композиции</span>
+    <span class="marquee-item">Сухоцветы</span>
+    <span class="marquee-item">Букет невесты</span>
+    <span class="marquee-item">Бизнес флориста</span>
+    <span class="marquee-item">Сезонные тренды</span>
+  </div>
+</div>
+
+<!-- ─── CALENDAR + EVENTS ─── -->
+<section id="calendar">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-label">Расписание</div>
+        <h2 class="section-title">Ближайшие <em>занятия</em></h2>
+      </div>
+      <div class="section-side">
+        <p>Выберите дату в календаре — покажем занятия, которые пройдут в этот день. Записывайтесь онлайн.</p>
+      </div>
+    </div>
+
+    <div class="calendar-wrap fade-in">
+
+      <!-- Calendar -->
+      <div class="calendar">
+        <div class="cal-header">
+          <div class="cal-month" id="calMonth">Май <em>2026</em></div>
+          <div class="cal-nav">
+            <button class="cal-arrow" onclick="calNav(-1)" aria-label="Назад">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="cal-arrow" onclick="calNav(1)" aria-label="Вперёд">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <div class="cal-weekday">ПН</div>
+          <div class="cal-weekday">ВТ</div>
+          <div class="cal-weekday">СР</div>
+          <div class="cal-weekday">ЧТ</div>
+          <div class="cal-weekday">ПТ</div>
+          <div class="cal-weekday">СБ</div>
+          <div class="cal-weekday">ВС</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+        <div class="cal-legend">
+          <div class="cal-legend-item">
+            <span class="cal-legend-dot"></span>
+            <span>В этот день есть мастер-классы</span>
+          </div>
+          <div class="cal-legend-item">
+            <span class="cal-legend-dot empty"></span>
+            <span>Свободный день</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events for selected day -->
+      <div class="events">
+        <div class="events-head">
+          <div class="events-date">
+            <em id="eventsDay">23</em>
+            <span id="eventsMonth">мая</span>
+          </div>
+          <div class="events-count" id="eventsCount">3 занятия</div>
+        </div>
+        <div class="events-list" id="eventsList">
+          <!-- rendered by JS -->
+        </div>
+        <div class="events-empty" id="eventsEmpty">
+          <div class="em-icon">✦</div>
+          <h4>В этот день занятий нет</h4>
+          <p>Выберите другую дату в календаре или посмотрите все программы ниже.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROGRAMS ─── -->
+<section class="programs" id="programs">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-label">Программы</div>
+        <h2 class="section-title">Курсы <em>мастеров</em></h2>
+      </div>
+      <div class="section-side">
+        <p>Полные программы обучения от 1 дня до 3 месяцев. От азов до собственного флористического бизнеса.</p>
+      </div>
+    </div>
+
+    <div class="programs-grid fade-in">
+
+      <article class="program">
+        <div class="program-img">
+          <div class="program-img-bg" style="background:url('img/peony-market.jpg') center/cover no-repeat;"></div>
+          <span class="program-level">Старт</span>
+        </div>
+        <div class="program-body">
+          <div class="program-master">
+            <div class="program-master-avatar">АБ</div>
+            <div><strong>Анна Белова</strong> · флорист 8 лет</div>
+          </div>
+          <h3 class="program-name">Флористика <em>с нуля</em></h3>
+          <div class="program-features">
+            <span class="program-feature">4 занятия</span>
+            <span class="program-feature">Офлайн</span>
+            <span class="program-feature">Москва</span>
+          </div>
+          <p class="program-desc">Основы флористики: инструменты, техники вязки, уход за цветами. Для абсолютных новичков.</p>
+          <div class="program-footer">
+            <div class="program-price">12 000 ₽ <small>/ курс</small></div>
+            <a href="#" class="program-btn">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="program">
+        <div class="program-img">
+          <div class="program-img-bg" style="background:url('img/peony-wrap.jpg') center/cover no-repeat;"></div>
+          <span class="program-level mid">Средний</span>
+        </div>
+        <div class="program-body">
+          <div class="program-master">
+            <div class="program-master-avatar">ЕС</div>
+            <div><strong>Елена Смирнова</strong> · свадебный флорист 12 лет</div>
+          </div>
+          <h3 class="program-name">Свадебная <em>флористика</em></h3>
+          <div class="program-features">
+            <span class="program-feature">8 занятий</span>
+            <span class="program-feature">Офлайн</span>
+            <span class="program-feature">Сертификат</span>
+          </div>
+          <p class="program-desc">Букеты невесты, арки, столовые украшения. Реальный свадебный проект в конце.</p>
+          <div class="program-footer">
+            <div class="program-price">28 000 ₽ <small>/ курс</small></div>
+            <a href="#" class="program-btn">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="program">
+        <div class="program-img">
+          <div class="program-img-bg" style="background:url('img/market-roses.jpg') center/cover no-repeat;"></div>
+          <span class="program-level pro">Про</span>
+        </div>
+        <div class="program-body">
+          <div class="program-master">
+            <div class="program-master-avatar">ДК</div>
+            <div><strong>Дарья Куликова</strong> · ивент-декоратор 10 лет</div>
+          </div>
+          <h3 class="program-name">Ивент-<em>оформление</em></h3>
+          <div class="program-features">
+            <span class="program-feature">12 занятий</span>
+            <span class="program-feature">Офлайн + онлайн</span>
+            <span class="program-feature">Диплом</span>
+          </div>
+          <p class="program-desc">Оформление мероприятий: корпоративы, светские вечера. Работа с большими объёмами.</p>
+          <div class="program-footer">
+            <div class="program-price">52 000 ₽ <small>/ курс</small></div>
+            <a href="#" class="program-btn">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="program">
+        <div class="program-img">
+          <div class="program-img-bg" style="background:url('img/detail-mix.jpg') center/cover no-repeat;"></div>
+          <span class="program-level">Старт</span>
+        </div>
+        <div class="program-body">
+          <div class="program-master">
+            <div class="program-master-avatar">МС</div>
+            <div><strong>Мария Соколова</strong> · флорист-дизайнер 7 лет</div>
+          </div>
+          <h3 class="program-name">Мастер-класс <em>на день</em></h3>
+          <div class="program-features">
+            <span class="program-feature">1 день</span>
+            <span class="program-feature">Офлайн</span>
+            <span class="program-feature">До 10 чел.</span>
+          </div>
+          <p class="program-desc">Интенсив на один день. Сезонный букет в подарок. Идеален для знакомства с флористикой.</p>
+          <div class="program-footer">
+            <div class="program-price">6 500 ₽ <small>/ чел.</small></div>
+            <a href="#" class="program-btn">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="program">
+        <div class="program-img">
+          <div class="program-img-bg" style="background:url('img/wild-sky.jpg') center/cover no-repeat;"></div>
+          <span class="program-level mid">Средний</span>
+        </div>
+        <div class="program-body">
+          <div class="program-master">
+            <div class="program-master-avatar">ОИ</div>
+            <div><strong>Ольга Иванова</strong> · флорист-бутонье 6 лет</div>
+          </div>
+          <h3 class="program-name">Сухоцветы <em>и тренды</em></h3>
+          <div class="program-features">
+            <span class="program-feature">5 занятий</span>
+            <span class="program-feature">Онлайн</span>
+            <span class="program-feature">Запись навсегда</span>
+          </div>
+          <p class="program-desc">Работа с сухоцветами, бохо-стиль, современные техники. Удобный онлайн-формат.</p>
+          <div class="program-footer">
+            <div class="program-price">9 800 ₽ <small>/ курс</small></div>
+            <a href="#" class="program-btn">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="program">
+        <div class="program-img">
+          <div class="program-img-bg" style="background:url('img/shop-dark.jpg') center/cover no-repeat;"></div>
+          <span class="program-level pro">Про</span>
+        </div>
+        <div class="program-body">
+          <div class="program-master">
+            <div class="program-master-avatar">АП</div>
+            <div><strong>Александр Петров</strong> · основатель Лепестории</div>
+          </div>
+          <h3 class="program-name">Бизнес <em>флориста</em></h3>
+          <div class="program-features">
+            <span class="program-feature">6 модулей</span>
+            <span class="program-feature">Онлайн</span>
+            <span class="program-feature">Менторинг</span>
+          </div>
+          <p class="program-desc">Как открыть и масштабировать цветочный бизнес. Поставщики, цены, Instagram, клиенты.</p>
+          <div class="program-footer">
+            <div class="program-price">38 000 ₽ <small>/ курс</small></div>
+            <a href="#" class="program-btn">Подробнее</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── PACKAGES ─── -->
+<section class="packages" id="packages">
+  <div class="container">
+    <div class="section-head packages-head fade-in">
+      <div>
+        <div class="section-label">Стоимость</div>
+        <h2 class="section-title light">Пакеты <em>и цены</em></h2>
+      </div>
+      <div class="section-side">
+        <p style="color: rgba(255,255,255,0.55);">Выберите формат и интенсивность обучения. Возможна оплата частями.</p>
+      </div>
+    </div>
+
+    <div class="packages-grid fade-in">
+
+      <div class="package">
+        <div class="package-name">СТАРТ</div>
+        <div class="package-sub">Для новичков</div>
+        <div class="package-price">от 6 500<small> ₽</small></div>
+        <div class="package-price-meta">за одно занятие</div>
+        <ul class="package-features-list">
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> 1 мастер-класс на выбор</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Все материалы включены</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Готовая работа с собой</li>
+          <li class="package-feat disabled"><span class="package-feat-cross"></span> Сертификат школы</li>
+          <li class="package-feat disabled"><span class="package-feat-cross"></span> Скидка на цветы</li>
+          <li class="package-feat disabled"><span class="package-feat-cross"></span> Личный менторинг</li>
+        </ul>
+        <a href="#" class="package-cta">Выбрать пакет →</a>
+      </div>
+
+      <div class="package featured">
+        <div class="package-badge">ПОПУЛЯРНЫЙ</div>
+        <div class="package-name">ПРОФИ</div>
+        <div class="package-sub">Серьёзный старт</div>
+        <div class="package-price">от 28 000<small> ₽</small></div>
+        <div class="package-price-meta">за полный курс</div>
+        <ul class="package-features-list">
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Полный курс 8–12 занятий</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Все материалы и живые цветы</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Именной сертификат</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Скидка 15% на цветы Лепестории</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Портфолио работ</li>
+          <li class="package-feat disabled"><span class="package-feat-cross"></span> Личный менторинг</li>
+        </ul>
+        <a href="#" class="package-cta">Записаться →</a>
+      </div>
+
+      <div class="package">
+        <div class="package-name">МАСТЕР</div>
+        <div class="package-sub">Бизнес и масштаб</div>
+        <div class="package-price">от 52 000<small> ₽</small></div>
+        <div class="package-price-meta">за полную программу</div>
+        <ul class="package-features-list">
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Pro-курс + бизнес-программа</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Все материалы и инструменты</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Диплом флориста</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Скидка 25% на опт Лепестории</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> 3 сессии менторинга</li>
+          <li class="package-feat"><span class="package-feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span> Размещение в каталоге мастеров</li>
+        </ul>
+        <a href="#" class="package-cta">Выбрать пакет →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CERTIFICATES ─── -->
+<section class="certs" id="certs">
+  <div class="container">
+    <div class="certs-inner">
+      <div class="cert-showcase fade-in">
+        <div class="cert-card cert-card-1">
+          <div class="cert-logo">
+            <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ff2d6b" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#ff2d6b"/>
+            </svg>
+            Лепестория
+          </div>
+        </div>
+        <div class="cert-card cert-card-2">
+          <div class="cert-logo">
+            <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ff2d6b" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#ff2d6b"/>
+            </svg>
+            Лепестория
+          </div>
+          <div class="cert-stamp">
+            <div class="cert-stamp-text">2026</div>
+          </div>
+          <div class="cert-sub">Сертификат вручается</div>
+          <div class="cert-recipient">Марии<br/>Ивановой</div>
+          <div class="cert-meta">
+            <div class="cert-meta-label">Курс</div>
+            <div class="cert-meta-value">Свадебная флористика<br/>8 занятий, 48 часов</div>
+          </div>
+          <div class="cert-footer">
+            <div>
+              <div class="cert-sign">А. Петров</div>
+              <div class="cert-sign-label">Основатель</div>
+            </div>
+            <div class="cert-date">15 мая<br/>2026 г.</div>
+          </div>
+        </div>
+        <div class="cert-card cert-card-3"></div>
+      </div>
+
+      <div class="cert-text fade-in">
+        <div class="section-label">Документ</div>
+        <h2 class="section-title">Сертификат <em>школы</em></h2>
+        <p style="margin-top:20px;font-size:16px;color:var(--gray-500);line-height:1.7;max-width:460px;">Каждый выпускник Лепестории получает именной сертификат с подписью основателя и печатью школы.</p>
+
+        <div class="cert-features">
+          <div class="cert-feature">
+            <div class="cert-feature-num">01</div>
+            <div>
+              <div class="cert-feature-title">Именной документ</div>
+              <div class="cert-feature-desc">Сертификат с вашим именем, датой и подписью руководителя. Подходит для портфолио.</div>
+            </div>
+          </div>
+          <div class="cert-feature">
+            <div class="cert-feature-num">02</div>
+            <div>
+              <div class="cert-feature-title">Признание работодателями</div>
+              <div class="cert-feature-desc">Лепестория — школа, которую знают. Наши выпускники работают в топ-студиях Москвы.</div>
+            </div>
+          </div>
+          <div class="cert-feature">
+            <div class="cert-feature-num">03</div>
+            <div>
+              <div class="cert-feature-title">PDF и оригинал</div>
+              <div class="cert-feature-desc">Цифровая версия для соцсетей плюс оригинал на фирменной бумаге с подписью.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GIFT CARDS ─── -->
+<section class="gifts" id="gifts">
+  <div class="gifts-bg-word">Gift</div>
+  <div class="container">
+    <div class="gifts-inner">
+
+      <div class="gifts-cards fade-in">
+        <div class="gift-card gift-card-1">
+          <div class="gift-card-logo">
+            <svg class="gift-card-mark" viewBox="0 0 32 32" fill="none">
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#0a0a0a" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#0a0a0a"/>
+            </svg>
+            Лепестория
+          </div>
+          <div>
+            <div class="gift-card-amount">5 000 ₽</div>
+            <div class="gift-card-label">Подарочный сертификат</div>
+          </div>
+        </div>
+        <div class="gift-card gift-card-2">
+          <div class="gift-card-logo">
+            <svg class="gift-card-mark" viewBox="0 0 32 32" fill="none">
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ffffff" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#ffffff"/>
+            </svg>
+            Лепестория
+          </div>
+          <div>
+            <div class="gift-card-amount">15 000 ₽</div>
+            <div class="gift-card-label">Подарочный сертификат</div>
+          </div>
+        </div>
+        <div class="gift-card gift-card-3">
+          <div class="gift-card-logo">
+            <svg class="gift-card-mark" viewBox="0 0 32 32" fill="none">
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ff2d6b" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#ff2d6b"/>
+            </svg>
+            <span style="color:#ff2d6b">Лепестория</span>
+          </div>
+          <div>
+            <div class="gift-card-amount" style="color: #ff2d6b">30 000 ₽</div>
+            <div class="gift-card-label">Подарочный сертификат</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gifts-head fade-in">
+        <div class="section-label">Подарок с любовью</div>
+        <h2 class="section-title light">Подарочный <em>сертификат</em></h2>
+        <p class="gifts-desc">Подарите близкому человеку урок флористики. Сертификат действует 12 месяцев и подходит для любого курса или мастер-класса.</p>
+
+        <div class="gifts-options">
+          <div class="gift-option" onclick="selectGift(this)">
+            <div class="gift-option-amount">5 000 ₽</div>
+            <div class="gift-option-label">1 мастер-класс</div>
+          </div>
+          <div class="gift-option active" onclick="selectGift(this)">
+            <div class="gift-option-amount">15 000 ₽</div>
+            <div class="gift-option-label">Мини-курс</div>
+          </div>
+          <div class="gift-option" onclick="selectGift(this)">
+            <div class="gift-option-amount">30 000 ₽</div>
+            <div class="gift-option-label">Полный курс</div>
+          </div>
+          <div class="gift-option" onclick="selectGift(this)" style="border-style: dashed;">
+            <div class="gift-option-amount" style="font-size: 18px;">Своя сумма</div>
+            <div class="gift-option-label">Любой номинал</div>
+          </div>
+        </div>
+
+        <div class="gifts-actions">
+          <a href="#" class="btn btn-white" style="background: var(--pink); color: var(--white);" onclick="event.preventDefault(); buyGift();">Купить сертификат →</a>
+          <a href="#faq" class="btn btn-outline-light">Как работает</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-label">Отзывы</div>
+        <h2 class="section-title">Говорят <em>выпускники</em></h2>
+      </div>
+      <div class="section-side">
+        <p>Более 800 человек прошли наши курсы. Многие открыли свой бизнес.</p>
+      </div>
+    </div>
+
+    <div class="reviews-grid fade-in">
+
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">После курса свадебной флористики сразу получила первого клиента. Анна объясняет так, что понимаешь с первого раза.</p>
+        <div class="review-author">
+          <div class="review-avatar">ЮМ</div>
+          <div>
+            <div class="review-name">Юлия Морозова</div>
+            <div class="review-course">Курс «Свадебная флористика»</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Пришла просто попробовать — влюбилась в флористику. Сейчас веду свой бизнес. Цветы от Лепестории, знания из их школы!</p>
+        <div class="review-author">
+          <div class="review-avatar">КБ</div>
+          <div>
+            <div class="review-name">Ксения Белова</div>
+            <div class="review-course">Курс «Бизнес флориста»</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Мастер-класс как подарок на День Рождения — лучшая идея! Красиво, необычно, познавательно. Всем рекомендую.</p>
+        <div class="review-author">
+          <div class="review-avatar">АК</div>
+          <div>
+            <div class="review-name">Анастасия Козлова</div>
+            <div class="review-course">Мастер-класс «На день»</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ (как на странице «Подписка») ─── -->
+<style>
+.faq-sec { background: var(--white); }
+.faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+.faq-list { border-top: 1px solid var(--gray-200); }
+.faq-item { border-bottom: 1px solid var(--gray-200); }
+.faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; text-align: left; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--black); transition: color 0.2s; }
+.faq-q:hover { color: var(--pink); }
+.faq-icon { width: 26px; height: 26px; flex-shrink: 0; position: relative; }
+.faq-icon::before, .faq-icon::after { content: ''; position: absolute; background: var(--pink); transition: transform 0.3s; }
+.faq-icon::before { top: 50%; left: 4px; right: 4px; height: 2px; transform: translateY(-50%); }
+.faq-icon::after { left: 50%; top: 4px; bottom: 4px; width: 2px; transform: translateX(-50%); }
+.faq-item.open .faq-icon::after { transform: translateX(-50%) scaleY(0); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-a-inner { padding-bottom: 26px; font-size: 15.5px; color: var(--gray-500); line-height: 1.7; max-width: 620px; }
+@media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; gap: 32px; } }
+</style>
+<section class="faq-sec" id="faq">
+  <div class="container">
+    <div class="faq-wrap">
+      <div class="fade-in">
+        <div class="section-label">Вопросы</div>
+        <h2 class="section-title">Частые <em>вопросы</em></h2>
+        <p style="margin-top:24px;color:var(--gray-500);font-size:15px;max-width:300px;">Не нашли ответ? Напишите нам — менеджер школы на связи ежедневно с 9:00 до 22:00.</p>
+      </div>
+      <div class="faq-list fade-in">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">Нужен ли опыт, чтобы прийти на мастер-класс?<span class="faq-icon"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Нет. Большинство наших занятий рассчитаны на новичков — флорист покажет каждый шаг. Для продвинутых программ уровень указан на карточке курса.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Что входит в стоимость занятия?<span class="faq-icon"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Всё необходимое: живые цветы и материалы, инструмент на время занятия, упаковка готовой работы, а также чай, кофе и приятная атмосфера. Доплачивать на месте ничего не нужно.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Заберу ли я букет с собой?<span class="faq-icon"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Да, всё, что вы соберёте на занятии, остаётся с вами. Мы поможем красиво упаковать букет и расскажем, как ухаживать за ним дома.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Как записаться и оплатить?<span class="faq-icon"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Выберите занятие в расписании или пакет и нажмите «Записаться» — оставьте имя и контакт. Мы сразу заводим вам личный кабинет и свяжемся в течение 15 минут, чтобы подтвердить запись и принять оплату удобным способом.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Можно ли перенести или отменить запись?<span class="faq-icon"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Да. Перенести или отменить занятие можно бесплатно не позднее чем за 24 часа до начала. Напишите менеджеру — подберём другую дату.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Сколько человек в группе?<span class="faq-icon"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">До 8 человек на очных занятиях (на некоторых мастер-классах — до 10). Так у каждого хватает внимания преподавателя.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Даёте ли сертификат об окончании?<span class="faq-icon"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Да. Выпускники полных курсов получают именной сертификат школы с подписью основателя — в цифровом виде и оригиналом на фирменной бумаге.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">На что действует подарочный сертификат?<span class="faq-icon"></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Подарочный сертификат действует 12 месяцев и подходит для любого мастер-класса или курса. Его можно оформить на любую сумму — остаток на балансе сохраняется для следующих занятий.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta" id="cta">
+  <div class="container">
+    <div class="cta-inner fade-in">
+      <div>
+        <h2 class="cta-title">Записаться<br/>на <em>курс</em></h2>
+        <p class="cta-sub">Подберём подходящий курс и ответим на все вопросы в течение 15 минут.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="#" class="btn-white">Написать в WhatsApp →</a>
+        <a href="#calendar" class="btn-ghost">Смотреть расписание</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<!-- ─── ПОДВАЛ (site-chrome.js) ─── -->
+<div id="lep-footer"></div>
+
+<!-- ─── POPUP ПРОГРАММЫ ─── -->
+<div class="pgm-modal-bg" id="pgmModal" onclick="if(event.target===this)closePgm()">
+  <div class="pgm-modal">
+    <div class="pgm-modal-hero" id="pgmHero">
+      <button class="pgm-modal-close" onclick="closePgm()" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <span class="pgm-modal-hero-letter" id="pgmLetter"></span>
+      <span class="pgm-modal-level" id="pgmLevel"></span>
+    </div>
+    <div class="pgm-modal-body" id="pgmBody"></div>
+  </div>
+</div>
+
+<script src="store.js"></script>
+<script>
+// ─── CALENDAR ───
+const MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const MONTHS_GENITIVE = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+// Расписание занятий — из общего хранилища (store.js):
+// админка («Мастер-классы») пишет, сайт читает. Скрытые не показываются.
+const EVENTS = LepStore.getEventsByDate();
+
+// Старт: сегодняшний месяц, выбран ближайший день с занятиями
+const _t = new Date();
+const _todayISO = _t.getFullYear() + '-' + String(_t.getMonth() + 1).padStart(2, '0') + '-' + String(_t.getDate()).padStart(2, '0');
+const _future = Object.keys(EVENTS).filter(d => d >= _todayISO).sort();
+let selectedDate = _future.length ? _future[0] : _todayISO;
+let curYear = parseInt(selectedDate.slice(0, 4), 10);
+let curMonth = parseInt(selectedDate.slice(5, 7), 10) - 1;
+
+function renderCalendar() {
+  document.getElementById('calMonth').innerHTML = MONTHS[curMonth] + ' <em>' + curYear + '</em>';
+  const firstDay = new Date(curYear, curMonth, 1);
+  const lastDay = new Date(curYear, curMonth + 1, 0);
+  const daysInMonth = lastDay.getDate();
+  // Russian: Monday = 0
+  let startWeekday = firstDay.getDay() - 1;
+  if (startWeekday < 0) startWeekday = 6;
+
+  const prevLastDay = new Date(curYear, curMonth, 0).getDate();
+  const today = new Date();
+  const todayISO = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+
+  const daysEl = document.getElementById('calDays');
+  let html = '';
+
+  // Previous month muted days
+  for (let i = startWeekday - 1; i >= 0; i--) {
+    html += `<div class="cal-day muted">${prevLastDay - i}</div>`;
+  }
+
+  // Current month days
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${curYear}-${String(curMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const hasEvent = !!EVENTS[iso];
+    const isPast = new Date(iso) < new Date(todayISO);
+    const classes = ['cal-day'];
+    if (hasEvent) classes.push('has-event');
+    if (iso === todayISO) classes.push('today');
+    if (iso === selectedDate) classes.push('selected');
+    if (isPast) classes.push('past');
+
+    html += `<div class="${classes.join(' ')}" data-date="${iso}" onclick="selectDate('${iso}')">${d}</div>`;
+  }
+
+  // Fill to complete grid (6 weeks = 42 cells)
+  const total = startWeekday + daysInMonth;
+  const remaining = (7 - (total % 7)) % 7;
+  for (let i = 1; i <= remaining; i++) {
+    html += `<div class="cal-day muted">${i}</div>`;
+  }
+
+  daysEl.innerHTML = html;
+}
+
+function selectDate(iso) {
+  selectedDate = iso;
+  renderCalendar();
+  renderEvents();
+}
+
+function calNav(dir) {
+  curMonth += dir;
+  if (curMonth > 11) { curMonth = 0; curYear++; }
+  if (curMonth < 0) { curMonth = 11; curYear--; }
+  renderCalendar();
+}
+
+function renderEvents() {
+  const [y, m, d] = selectedDate.split('-').map(Number);
+  document.getElementById('eventsDay').textContent = d;
+  document.getElementById('eventsMonth').textContent = MONTHS_GENITIVE[m-1];
+
+  const events = EVENTS[selectedDate] || [];
+  const list = document.getElementById('eventsList');
+  const empty = document.getElementById('eventsEmpty');
+  const count = document.getElementById('eventsCount');
+
+  count.textContent = events.length > 0
+    ? `${events.length} ${declOf(events.length, ['занятие', 'занятия', 'занятий'])}`
+    : 'нет занятий';
+
+  if (events.length === 0) {
+    list.innerHTML = '';
+    empty.classList.add('show');
+    return;
+  }
+  empty.classList.remove('show');
+
+  list.innerHTML = events.map(ev => `
+    <article class="event-card${ev.featured ? ' featured' : ''}">
+      <div class="event-time">
+        <div class="event-time-num">${d}</div>
+        <div class="event-time-day">${MONTHS_GENITIVE[m-1]}</div>
+        <div class="event-time-hour">${ev.time}</div>
+      </div>
+      <div class="event-body">
+        <div class="event-meta">
+          <span class="event-tag ${ev.tagClass || ''}">${ev.tag}</span>
+        </div>
+        <div class="event-name">${ev.title}</div>
+        <div class="event-info">
+          <span class="event-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            ${ev.duration}
+          </span>
+          <span class="event-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${ev.location}
+          </span>
+        </div>
+        <div class="event-master">
+          <div class="event-master-avatar">${ev.masterInit}</div>
+          <div><strong>${ev.master}</strong></div>
+        </div>
+      </div>
+      <div class="event-action">
+        <div class="event-price">${ev.price.toLocaleString('ru')}<small>₽</small></div>
+        <div class="event-spots">осталось <strong>${ev.spots} ${declOf(ev.spots, ['место', 'места', 'мест'])}</strong></div>
+        <button class="event-btn">Записаться →</button>
+      </div>
+    </article>
+  `).join('');
+
+  // Запись на занятие → модалка + автосоздание ЛК
+  list.querySelectorAll('.event-btn').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      const ev = events[i]; if (!ev || !window.LepEnroll) return;
+      const plain = (ev.title || '').replace(/<[^>]+>/g, '');
+      LepEnroll.enroll({
+        title: 'Запись на <em>занятие</em>',
+        subtitle: 'Оставьте контакты — подтвердим запись и заведём вам личный кабинет.',
+        context: plain + ' · ' + d + ' ' + MONTHS_GENITIVE[m-1] + ', ' + ev.time,
+        contextLabel: 'Занятие',
+        appType: 'Запись на мастер-класс',
+      });
+    });
+  });
+}
+
+function declOf(n, forms) {
+  // ['место', 'места', 'мест']
+  n = Math.abs(n) % 100;
+  const n1 = n % 10;
+  if (n > 10 && n < 20) return forms[2];
+  if (n1 > 1 && n1 < 5) return forms[1];
+  if (n1 === 1) return forms[0];
+  return forms[2];
+}
+
+renderCalendar();
+renderEvents();
+
+// ─── POPUP «Подробнее» для программ курсов ───
+const PROGRAMS = [
+  { letter:'A', grad:'linear-gradient(135deg,#ffe5ec 0%,#ffa8c0 100%)', dark:false, level:'Старт',
+    master:'Анна Белова', init:'АБ', exp:'флорист 8 лет', title:'Флористика <em>с нуля</em>', price:'12 000 ₽', unit:'/ курс',
+    features:['4 занятия','Офлайн','Москва','Материалы включены'],
+    lead:'Базовый курс для тех, кто впервые берёт в руки секатор. За 4 встречи вы освоите инструменты, технику спиральной сборки и уход за срезанными цветами — и соберёте свой первый полноценный букет.',
+    program:['Знакомство с инструментом, видами цветов и зеленью','Спиральная сборка: круглый букет','Цвет и композиция: сочетания и акценты','Упаковка, уход и оформление готовой работы'],
+    gives:['Готовый букет с каждого занятия','Конспект с техниками и поставщиками','Скидка 10% на цветы в Лепестории'] },
+  { letter:'W', grad:'linear-gradient(135deg,#f4d4dc 0%,#d48ea0 100%)', dark:false, level:'Средний',
+    master:'Елена Смирнова', init:'ЕС', exp:'свадебный флорист 12 лет', title:'Свадебная <em>флористика</em>', price:'28 000 ₽', unit:'/ курс',
+    features:['8 занятий','Офлайн','Сертификат','Реальный проект'],
+    lead:'Полноценная программа для тех, кто хочет работать со свадьбами. Букет невесты, бутоньерки, оформление арки и президиума — каждую тему отрабатываем на живых цветах и завершаем реальным свадебным проектом.',
+    program:['Каскадный и круглый букет невесты','Бутоньерки и цветочные браслеты','Оформление арки и фотозоны','Композиции на столы гостей','Президиум и тренды сезона','Логистика и работа с парой','Ценообразование свадебного проекта','Итоговый проект: оформление под ключ'],
+    gives:['Именной сертификат школы','Портфолио из реальных работ','Шаблоны смет и договоров'] },
+  { letter:'E', grad:'linear-gradient(135deg,#1a1a1a 0%,#4a2a30 100%)', dark:true, level:'Про',
+    master:'Дарья Куликова', init:'ДК', exp:'ивент-декоратор 10 лет', title:'Ивент-<em>оформление</em>', price:'52 000 ₽', unit:'/ курс',
+    features:['12 занятий','Офлайн + онлайн','Диплом','Большие объёмы'],
+    lead:'Продвинутый курс для работы с мероприятиями: корпоративы, светские вечера, конференции. Учимся мыслить пространствами, считать большие объёмы и управлять командой на монтаже.',
+    program:['Концепция и мудборд мероприятия','Каркасы и крупные конструкции','Флористика в высоту и объём','Свет, текстиль и нефлоральный декор','Смета и закупка на большой объём','Монтаж, команда и тайминг'],
+    gives:['Диплом о профессиональной программе','Доступ к записям онлайн-модулей','Менторская поддержка первого заказа'] },
+  { letter:'M', grad:'linear-gradient(135deg,#ffdce4 0%,#ff95a8 100%)', dark:false, level:'Старт',
+    master:'Мария Соколова', init:'МС', exp:'флорист-дизайнер 7 лет', title:'Мастер-класс <em>на день</em>', price:'6 500 ₽', unit:'/ чел.',
+    features:['1 день','Офлайн','До 10 человек','Букет в подарок'],
+    lead:'Однодневный интенсив для знакомства с флористикой — идеальный подарок или первый шаг в профессию. За один вечер вы соберёте сезонный букет под руководством флориста и заберёте его с собой.',
+    program:['Разбор сезонных цветов и сочетаний','Сборка авторского букета','Упаковка и финальное оформление','Фотосессия готовой работы'],
+    gives:['Готовый сезонный букет','Все материалы и инструменты на занятии','Чай, кофе и приятная атмосфера'] },
+  { letter:'D', grad:'linear-gradient(135deg,#e8d0c0 0%,#b8896a 100%)', dark:false, level:'Средний',
+    master:'Ольга Иванова', init:'ОИ', exp:'флорист-бутонье 6 лет', title:'Сухоцветы <em>и тренды</em>', price:'9 800 ₽', unit:'/ курс',
+    features:['5 занятий','Онлайн','Запись навсегда','Бохо-стиль'],
+    lead:'Онлайн-курс о долговечной флористике: сухоцветы, пампас, стабилизированные растения и современный бохо-стиль. Удобный формат с доступом к записям навсегда.',
+    program:['Виды сухоцветов и их подготовка','Композиция и баланс в бохо-стиле','Настольная композиция и венок','Интерьерные панно и инсталляции','Уход, хранение и продажа работ'],
+    gives:['Доступ к записям без ограничения по времени','Список проверенных поставщиков','Обратная связь по домашним работам'] },
+  { letter:'B', grad:'linear-gradient(135deg,#2a1a20 0%,#6b2a40 100%)', dark:true, level:'Про',
+    master:'Александр Петров', init:'АП', exp:'основатель Лепестории', title:'Бизнес <em>флориста</em>', price:'38 000 ₽', unit:'/ курс',
+    features:['6 модулей','Онлайн','Менторинг','Кейсы'],
+    lead:'Программа о том, как превратить любовь к цветам в прибыльное дело. Поставщики, юнит-экономика, продвижение в соцсетях и удержание клиентов — на реальных кейсах Лепестории.',
+    program:['Бизнес-модель и юнит-экономика','Закупки, поставщики и склад','Ценообразование и ассортимент','Соцсети, контент и реклама','Сервис и удержание клиентов','Масштабирование и команда'],
+    gives:['Личный менторинг от основателя','Готовые таблицы и калькуляторы','Разбор вашего проекта в группе'] },
+];
+
+function openPgm(i){
+  const p = PROGRAMS[i]; if(!p) return;
+  const hero = document.getElementById('pgmHero');
+  hero.style.background = p.grad;
+  const letter = document.getElementById('pgmLetter');
+  letter.textContent = p.letter;
+  letter.style.color = p.dark ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.28)';
+  document.getElementById('pgmLevel').textContent = p.level;
+  document.getElementById('pgmBody').innerHTML = `
+    <div class="pgm-modal-master"><div class="pgm-modal-master-av">${p.init}</div><div><strong>${p.master}</strong> · ${p.exp}</div></div>
+    <h3 class="pgm-modal-title">${p.title}</h3>
+    <div class="pgm-modal-features">${p.features.map(f=>`<span>${f}</span>`).join('')}</div>
+    <p class="pgm-modal-lead">${p.lead}</p>
+    <div class="pgm-modal-sec-label">Программа курса</div>
+    <ul class="pgm-modal-list">${p.program.map((s,n)=>`<li><span class="num">${n+1}</span><span>${s}</span></li>`).join('')}</ul>
+    <div class="pgm-modal-sec-label">Что вы получите</div>
+    <ul class="pgm-modal-list">${p.gives.map(s=>`<li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span>${s}</span></li>`).join('')}</ul>
+    <div class="pgm-modal-foot">
+      <div class="pgm-modal-price">${p.price} <small>${p.unit}</small></div>
+      <a href="#calendar" class="btn btn-pink" onclick="closePgm()">Записаться →</a>
+    </div>`;
+  document.getElementById('pgmModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closePgm(){ document.getElementById('pgmModal').classList.remove('show'); document.body.style.overflow=''; }
+document.querySelectorAll('.programs-grid .program-btn').forEach((btn,i)=>{
+  btn.addEventListener('click', e=>{ e.preventDefault(); openPgm(i); });
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closePgm(); });
+
+// ─── Gift option selection ───
+function selectGift(el) {
+  document.querySelectorAll('.gift-option').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── Fade-in observer ───
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// ─── FAQ аккордеон ───
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const ans = item.querySelector('.faq-a');
+  const isOpen = item.classList.contains('open');
+  item.closest('.faq-list').querySelectorAll('.faq-item.open').forEach(other=>{
+    if(other!==item){ other.classList.remove('open'); const a=other.querySelector('.faq-a'); if(a) a.style.maxHeight = null; }
+  });
+  if(isOpen){ item.classList.remove('open'); ans.style.maxHeight = null; }
+  else { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+}
+window.addEventListener('load', ()=>{
+  const first = document.querySelector('.faq-item.open .faq-a');
+  if(first) first.style.maxHeight = first.scrollHeight + 'px';
+});
+
+// ─── Подарочный сертификат → заявка ───
+function buyGift(){
+  if(!window.LepEnroll) return;
+  const active = document.querySelector('.gift-option.active .gift-option-amount');
+  const amount = active ? active.textContent.trim() : '';
+  LepEnroll.request({
+    title: 'Подарочный <em>сертификат</em>',
+    subtitle: 'Оставьте контакты — поможем оформить сертификат и пришлём красивый макет для подарка.',
+    context: amount && !/сумм/i.test(amount) ? ('Номинал ' + amount) : 'Подарочный сертификат',
+    contextLabel: 'Подарок',
+    appType: 'Заявка на подарочный сертификат',
+  });
+}
+
+// ─── Пакеты и цены → запись + автосоздание ЛК ───
+document.querySelectorAll('.package').forEach(pkg => {
+  const cta = pkg.querySelector('.package-cta');
+  if(!cta) return;
+  cta.addEventListener('click', e => {
+    e.preventDefault();
+    if(!window.LepEnroll) return;
+    const name = (pkg.querySelector('.package-name')||{}).textContent || '';
+    const sub = (pkg.querySelector('.package-sub')||{}).textContent || '';
+    const price = (pkg.querySelector('.package-price')||{}).textContent.replace(/\s+/g,' ').trim();
+    LepEnroll.enroll({
+      title: 'Запись на <em>обучение</em>',
+      subtitle: 'Оставьте контакты — подберём программу под пакет и заведём вам личный кабинет.',
+      context: 'Пакет «' + name.trim() + '» · ' + sub.trim() + (price ? ' · ' + price : ''),
+      contextLabel: 'Пакет',
+      appType: 'Запись (пакет обучения)',
+    });
+  });
+});
+</script>
+
+</body>
+</html>

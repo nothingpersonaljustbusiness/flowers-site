@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Доставка и оплата — Лепестория</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<script src="store.js" defer></script>
+<script src="site-chrome.js" defer></script>
+<script src="cart.js" defer></script>
+</head>
+<body data-page="delivery">
+
+<div id="lep-header"></div>
+
+<section class="page-hero">
+  <div class="page-hero-word">Д</div>
+  <div class="container">
+    <nav class="crumbs"><a href="index.html">Главная</a> / <span>Доставка и оплата</span></nav>
+    <div class="section-label">Условия</div>
+    <h1>Доставка<br/>и <em>оплата</em></h1>
+    <p>Привозим свежие букеты по всей Москве от 60 минут. Перед отправкой присылаем фото готовой работы — вы платите удобным способом и точно знаете, что получите.</p>
+  </div>
+</section>
+
+<div class="page-body">
+  <div class="prose">
+    <p class="prose-lead">Доставка работает <em>ежедневно с 09:00 до 22:00</em>. Заказы на ближайшее время собираем в порядке очереди, на конкретную дату — резервируем заранее.</p>
+
+    <h2>Как проходит <em>доставка</em></h2>
+  </div>
+
+  <div class="container">
+    <div class="steps">
+      <div class="step-line"><div class="n">1</div><div><h3>Оформляете заказ</h3><p>Выбираете букет, дату и удобное окно доставки. Можно добавить открытку и пожелания по составу.</p></div></div>
+      <div class="step-line"><div class="n">2</div><div><h3>Собираем и согласуем</h3><p>Флорист собирает букет в день доставки и присылает фото в WhatsApp — до того, как курьер выедет.</p></div></div>
+      <div class="step-line"><div class="n">3</div><div><h3>Привозим вовремя</h3><p>Курьер на тёплом транспорте доставляет букет в выбранное окно — домой, в офис или прямо в руки получателю.</p></div></div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h2>Стоимость и <em>сроки</em></h2>
+    <table class="info-table">
+      <thead><tr><th>Зона</th><th>Срок</th><th>Стоимость</th></tr></thead>
+      <tbody>
+        <tr><td>Самовывоз из магазина</td><td>от 30 минут</td><td>Бесплатно</td></tr>
+        <tr><td>В пределах ТТК</td><td>от 60 минут</td><td>290 ₽</td></tr>
+        <tr><td>Между ТТК и МКАД</td><td>от 2 часов</td><td>490 ₽</td></tr>
+        <tr><td>За МКАД (до 10 км)</td><td>в течение дня</td><td>от 690 ₽</td></tr>
+        <tr><td>Заказ от 6 000 ₽ в пределах МКАД</td><td>—</td><td>Бесплатно</td></tr>
+      </tbody>
+    </table>
+    <p>Точную стоимость доставки за МКАД менеджер уточняет при подтверждении заказа. На срочную доставку «к точному времени» возможна доплата.</p>
+
+    <h2>Способы <em>оплаты</em></h2>
+    <div class="pay-grid">
+      <div class="pay-chip"><div class="pc-name">Картой онлайн</div><div class="pc-sub">Visa, Mastercard, МИР</div></div>
+      <div class="pay-chip"><div class="pc-name">СБП</div><div class="pc-sub">По QR-коду со счёта</div></div>
+      <div class="pay-chip"><div class="pc-name">Наличными курьеру</div><div class="pc-sub">При самовывозе и доставке</div></div>
+      <div class="pay-chip"><div class="pc-name">Счёт для бизнеса</div><div class="pc-sub">Безнал с НДС по договору</div></div>
+    </div>
+    <p>Подключение онлайн-оплаты на сайте мы завершаем — пока заказ можно подтвердить и оплатить через менеджера. Для оптовых клиентов работаем по <a href="opt.html">договору</a>.</p>
+  </div>
+
+  <div class="prose" style="margin-top:64px;">
+    <div class="section-label" style="margin-bottom:16px;">Вопросы</div>
+    <h2 style="margin-top:0;">Частые <em>вопросы</em></h2>
+  </div>
+  <div class="faq" id="faq">
+    <div class="faq-item open">
+      <button class="faq-q" onclick="toggleFaq(this)">Можно ли заказать доставку на точное время?<span class="faq-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Да. Выберите узкое окно при оформлении — мы доставим букет к нужному моменту. На доставку «минута в минуту» возможна небольшая доплата за приоритет.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Покажете букет перед отправкой?<span class="faq-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Обязательно. Перед тем как курьер выедет, флорист присылает фото готового букета в WhatsApp. Если что-то хочется поправить — успеем до доставки.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Доставляете анонимно и сюрпризом?<span class="faq-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Да. Можем не указывать отправителя и предварительно созвониться с получателем, чтобы согласовать удобное время и не испортить сюрприз.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Что с оплатой, если получатель за городом?<span class="faq-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Заказ оплачивает отправитель онлайн или через менеджера — получателю платить не нужно. Стоимость доставки за МКАД мы озвучиваем заранее.</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="page-cta">
+  <div class="container">
+    <div class="page-cta-inner">
+      <div>
+        <h2>Остались <em>вопросы?</em></h2>
+        <p>Напишите в WhatsApp или позвоните — менеджер на связи ежедневно 09:00–22:00.</p>
+      </div>
+      <div class="page-cta-actions">
+        <a href="catalog.html" class="btn btn-pink">Выбрать букет →</a>
+        <a href="tel:+74951234567" class="btn btn-ghost">+7 495 123-45-67</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="lep-footer"></div>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const ans = item.querySelector('.faq-a');
+  const open = item.classList.contains('open');
+  document.querySelectorAll('#faq .faq-item.open').forEach(o => {
+    if (o !== item) { o.classList.remove('open'); const a = o.querySelector('.faq-a'); if (a) a.style.maxHeight = null; }
+  });
+  if (open) { item.classList.remove('open'); ans.style.maxHeight = null; }
+  else { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+}
+window.addEventListener('load', () => {
+  const first = document.querySelector('#faq .faq-item.open .faq-a');
+  if (first) first.style.maxHeight = first.scrollHeight + 'px';
+});
+</script>
+</body>
+</html>

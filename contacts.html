@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Лепестория · 3 магазина в Москве</title>
+<meta name="description" content="Адреса и карты трёх магазинов Лепестории в Москве, телефоны, часы работы и общие контакты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<script src="store.js" defer></script>
+<script src="site-chrome.js" defer></script>
+<script src="cart.js" defer></script>
+<style>
+/* ─── CONTACTS PAGE ─── */
+.cnt-top { padding: 72px 0 0; }
+.cnt-top-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+.cnt-lead { font-size: clamp(20px, 2.2vw, 26px); font-weight: 300; line-height: 1.5; letter-spacing: -0.01em; }
+.cnt-lead em { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--pink); }
+.cnt-quick { display: grid; gap: 2px; border: 1px solid var(--gray-200); border-radius: 14px; overflow: hidden; }
+.cnt-quick-row { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; padding: 22px 24px; background: var(--white); }
+.cnt-quick-row + .cnt-quick-row { border-top: 1px solid var(--gray-200); }
+.cnt-quick-ic { width: 44px; height: 44px; border-radius: 50%; background: var(--pink-soft); color: var(--pink); display: flex; align-items: center; justify-content: center; }
+.cnt-quick-ic svg { width: 20px; height: 20px; }
+.cnt-quick-l { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-500); font-weight: 600; margin-bottom: 3px; }
+.cnt-quick-v { font-size: 17px; font-weight: 600; color: var(--black); letter-spacing: -0.01em; }
+.cnt-quick-v a:hover { color: var(--pink); }
+.cnt-socials { display: flex; gap: 10px; margin-top: 24px; }
+.cnt-social { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center; color: var(--black); transition: all 0.2s; }
+.cnt-social:hover { background: var(--pink); border-color: var(--pink); color: var(--white); }
+.cnt-social svg { width: 18px; height: 18px; }
+
+/* ─── STORES ─── */
+.stores { padding: 96px 0 40px; }
+.stores-head { margin-bottom: 48px; }
+.stores-head h2 { font-size: clamp(30px, 3.4vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.stores-head h2 em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink); }
+.store { border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; margin-bottom: 32px; transition: box-shadow 0.3s, border-color 0.3s; }
+.store:hover { border-color: var(--gray-300); box-shadow: 0 30px 70px rgba(0,0,0,0.07); }
+.store-info { padding: 36px 40px; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) auto; gap: 32px; align-items: center; }
+.store-name { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.store-name em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink); }
+.store-tag { display: inline-block; margin-top: 10px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--pink); background: var(--pink-soft); padding: 5px 12px; border-radius: 999px; }
+.store-field-l { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-500); font-weight: 600; margin-bottom: 6px; }
+.store-field-v { font-size: 15.5px; font-weight: 500; color: var(--black); line-height: 1.5; }
+.store-field-v a:hover { color: var(--pink); }
+.store-metro { display: inline-flex; align-items: center; gap: 7px; }
+.store-metro::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+.store-cta { display: flex; flex-direction: column; gap: 10px; }
+.store-map { height: 380px; border-top: 1px solid var(--gray-200); position: relative; background: var(--gray-100); }
+.store-map iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(0.2) contrast(1.02); }
+.store-map-pin { position: absolute; top: 18px; left: 18px; z-index: 2; background: var(--white); border-radius: 999px; padding: 9px 16px 9px 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
+.store-map-pin svg { width: 16px; height: 16px; color: var(--pink); }
+
+@media (max-width: 1100px) {
+  .cnt-top-grid { grid-template-columns: 1fr; gap: 40px; }
+  .store-info { grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+  .store-cta { grid-column: span 2; flex-direction: row; }
+}
+@media (max-width: 640px) {
+  .store-info { grid-template-columns: 1fr; padding: 28px 24px; }
+  .store-cta { grid-column: auto; flex-direction: column; }
+  .store-map { height: 300px; }
+}
+</style>
+</head>
+<body data-page="contacts">
+
+<div id="lep-header"></div>
+
+<section class="page-hero">
+  <div class="page-hero-word">К</div>
+  <div class="container">
+    <nav class="crumbs"><a href="index.html">Главная</a> / <span>Контакты</span></nav>
+    <div class="section-label">Контакты</div>
+    <h1>Три магазина<br/>в <em>Москве</em></h1>
+    <p>Приходите за букетом, на мастер-класс или просто за советом флориста. Ниже — адреса, телефоны и карты каждого магазина.</p>
+  </div>
+</section>
+
+<div class="page-body cnt-top">
+  <div class="container">
+    <div class="cnt-top-grid">
+      <div>
+        <p class="cnt-lead">Мы на связи <em>ежедневно</em> с 9:00 до 22:00 — звоните, пишите в мессенджеры или заходите в любой из магазинов. Доставка по Москве — от 60 минут.</p>
+        <div class="cnt-socials">
+          <a class="cnt-social" href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.6 8.2-1.9 8.9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.2 5.8-5.2c.3-.2-.1-.4-.4-.2l-7.1 4.5-3.1-1c-.7-.2-.7-.7.1-1l12-4.6c.5-.2 1 .1.5 1.8z"/></svg></a>
+          <a class="cnt-social" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.8L2 22l5.4-1.4C8.8 21.5 10.4 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm5.2 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.4-1-4-3.4-4.1-3.6-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.6.7 1.9.8 2 .1.1.1.3 0 .5-.1.2-.1.3-.3.4-.1.2-.3.3-.4.5-.1.1-.3.3-.1.5.1.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-.9c.2-.2.3-.2.5-.1.2.1 1.4.7 1.7.8.3.1.4.2.5.4.1.1.1.7-.1 1z"/></svg></a>
+          <a class="cnt-social" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0 3.7c-3.4 0-6.1 2.7-6.1 6.1s2.7 6.1 6.1 6.1 6.1-2.7 6.1-6.1-2.7-6.1-6.1-6.1zm0 10c-2.1 0-3.9-1.7-3.9-3.9S9.9 8.1 12 8.1s3.9 1.7 3.9 3.9-1.8 3.9-3.9 3.9zm6.3-10.2c0 .8-.6 1.4-1.4 1.4s-1.4-.6-1.4-1.4.6-1.4 1.4-1.4 1.4.6 1.4 1.4z"/></svg></a>
+          <a class="cnt-social" href="#" aria-label="VK"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 18.5h-1c-.5 0-.7-.4-.7-.9 0-1.7-1.4-1.6-2-1.6V18c0 .3-.2.5-.5.5h-.5c-2.4-.2-4.5-1.6-5.6-3.8C1 12.7.6 11 .5 9.5c0-.3.2-.5.5-.5h2.4c.2 0 .4.2.5.4.6 2 1.3 3.7 2.3 4.2.1 0 .2-.1.2-.3v-3c0-.5-.2-.6-.5-.9-.2-.2-.5-.4-.5-.7 0-.2.1-.4.5-.4h3.7c.4 0 .5.2.5.7v3.7c0 .2.1.4.2.4.3 0 1.4-1.5 2.3-3.7.1-.3.3-.4.5-.4H15c.4 0 .6.2.5.6-.3 1.4-1.6 3.4-2.2 4.3-.2.3-.2.5.1.8.3.3 1.5 1.3 1.9 1.9.5.7.8 1.3.8 1.5 0 .2-.1.3-.4.3l-2.2.2c-.4 0-.7-.1-.9-.3-.5-.6-.8-1.2-1.6-1.9-.2-.2-.4-.3-.5-.3-.3 0-.3.6-.3 1v.5c0 .3 0 .5-.5.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="cnt-quick">
+        <div class="cnt-quick-row">
+          <div class="cnt-quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><div class="cnt-quick-l">Телефон</div><div class="cnt-quick-v"><a href="tel:+74951234567">+7 495 123-45-67</a></div></div>
+        </div>
+        <div class="cnt-quick-row">
+          <div class="cnt-quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><div class="cnt-quick-l">Почта</div><div class="cnt-quick-v"><a href="mailto:hello@lepestoria.ru">hello@lepestoria.ru</a></div></div>
+        </div>
+        <div class="cnt-quick-row">
+          <div class="cnt-quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="cnt-quick-l">Время работы</div><div class="cnt-quick-v">Ежедневно 09:00 — 22:00</div></div>
+        </div>
+        <div class="cnt-quick-row">
+          <div class="cnt-quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+          <div><div class="cnt-quick-l">Опт и сотрудничество</div><div class="cnt-quick-v"><a href="opt.html">opt@lepestoria.ru</a></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="stores">
+  <div class="container">
+    <div class="stores-head">
+      <div class="section-label">Магазины</div>
+      <h2 style="margin-top:18px;">Где нас <em>найти</em></h2>
+    </div>
+
+    <!-- STORE 1 -->
+    <div class="store">
+      <div class="store-info">
+        <div>
+          <div class="store-name">Лепестория · <em>Центр</em></div>
+          <span class="store-tag">Флагман · школа</span>
+        </div>
+        <div>
+          <div class="store-field-l">Адрес</div>
+          <div class="store-field-v">ул. Большая Дмитровка, 7/5<br/><span class="store-metro">м. Охотный Ряд</span></div>
+        </div>
+        <div>
+          <div class="store-field-l">Часы</div>
+          <div class="store-field-v">Ежедневно<br/>09:00 — 22:00</div>
+        </div>
+        <div>
+          <div class="store-field-l">Телефон</div>
+          <div class="store-field-v"><a href="tel:+74951234567">+7 495 123-45-67</a></div>
+        </div>
+        <div class="store-cta">
+          <a class="btn btn-pink" href="https://yandex.ru/maps/?text=Москва, Большая Дмитровка 7" target="_blank" rel="noopener">Маршрут →</a>
+          <a class="btn btn-ghost" href="tel:+74951234567">Позвонить</a>
+        </div>
+      </div>
+      <div class="store-map">
+        <div class="store-map-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Центр · Охотный Ряд</div>
+        <iframe loading="lazy" title="Карта · Лепестория Центр" src="https://www.openstreetmap.org/export/embed.html?bbox=37.6068%2C55.7555%2C37.6188%2C55.7615&layer=mapnik&marker=55.7585%2C37.6128"></iframe>
+      </div>
+    </div>
+
+    <!-- STORE 2 -->
+    <div class="store">
+      <div class="store-info">
+        <div>
+          <div class="store-name">Лепестория · <em>Пресня</em></div>
+          <span class="store-tag">Москва-Сити</span>
+        </div>
+        <div>
+          <div class="store-field-l">Адрес</div>
+          <div class="store-field-v">Пресненская наб., 10, БЦ «Башня»<br/><span class="store-metro">м. Выставочная</span></div>
+        </div>
+        <div>
+          <div class="store-field-l">Часы</div>
+          <div class="store-field-v">Ежедневно<br/>09:00 — 22:00</div>
+        </div>
+        <div>
+          <div class="store-field-l">Телефон</div>
+          <div class="store-field-v"><a href="tel:+74951234568">+7 495 123-45-68</a></div>
+        </div>
+        <div class="store-cta">
+          <a class="btn btn-pink" href="https://yandex.ru/maps/?text=Москва, Пресненская набережная 10" target="_blank" rel="noopener">Маршрут →</a>
+          <a class="btn btn-ghost" href="tel:+74951234568">Позвонить</a>
+        </div>
+      </div>
+      <div class="store-map">
+        <div class="store-map-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Пресня · Выставочная</div>
+        <iframe loading="lazy" title="Карта · Лепестория Пресня" src="https://www.openstreetmap.org/export/embed.html?bbox=37.5335%2C55.7467%2C37.5455%2C55.7527&layer=mapnik&marker=55.7497%2C37.5395"></iframe>
+      </div>
+    </div>
+
+    <!-- STORE 3 -->
+    <div class="store">
+      <div class="store-info">
+        <div>
+          <div class="store-name">Лепестория · <em>Юг</em></div>
+          <span class="store-tag">Дольше всех открыт</span>
+        </div>
+        <div>
+          <div class="store-field-l">Адрес</div>
+          <div class="store-field-v">Профсоюзная ул., 61<br/><span class="store-metro">м. Новые Черёмушки</span></div>
+        </div>
+        <div>
+          <div class="store-field-l">Часы</div>
+          <div class="store-field-v">Ежедневно<br/>08:00 — 23:00</div>
+        </div>
+        <div>
+          <div class="store-field-l">Телефон</div>
+          <div class="store-field-v"><a href="tel:+74951234569">+7 495 123-45-69</a></div>
+        </div>
+        <div class="store-cta">
+          <a class="btn btn-pink" href="https://yandex.ru/maps/?text=Москва, Профсоюзная 61" target="_blank" rel="noopener">Маршрут →</a>
+          <a class="btn btn-ghost" href="tel:+74951234569">Позвонить</a>
+        </div>
+      </div>
+      <div class="store-map">
+        <div class="store-map-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Юг · Новые Черёмушки</div>
+        <iframe loading="lazy" title="Карта · Лепестория Юг" src="https://www.openstreetmap.org/export/embed.html?bbox=37.5570%2C55.6650%2C37.5690%2C55.6710&layer=mapnik&marker=55.6680%2C37.5630"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-cta">
+  <div class="container">
+    <div class="page-cta-inner">
+      <div>
+        <h2>Не хотите <em>ехать</em>?<br/>Привезём букет сами</h2>
+        <p>Доставка по Москве от 60 минут — выберите букет в каталоге.</p>
+      </div>
+      <div class="page-cta-actions">
+        <a href="catalog.html" class="btn btn-pink">В каталог →</a>
+        <a href="courses.html" class="btn btn-ghost">На мастер-класс</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="lep-footer"></div>
+
+</body>
+</html>

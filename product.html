@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Розовый рассвет — авторский букет · Лепестория</title>
+<meta name="description" content="Авторский букет «Розовый рассвет» из пионов, роз и эустомы. Доставка по Москве от 60 минут.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --black-soft: #1a1a1a;
+  --white: #ffffff;
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f4;
+  --gray-200: #e8e8e8;
+  --gray-300: #d4d4d4;
+  --gray-400: #a3a3a3;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --pink: #ff2d6b;
+  --pink-hover: #e8245d;
+  --pink-soft: #fff0f4;
+  --green: #2e8a4e;
+
+  --container: 1640px;
+  --gutter: 48px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', sans-serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ─── TOPBAR + HEADER (consistent) ─── */
+.topbar { background: var(--black); color: var(--white); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; height: 36px; }
+.topbar-left { display: flex; gap: 28px; align-items: center; }
+.topbar-item { display: flex; align-items: center; gap: 8px; opacity: 0.78; }
+.topbar-item span { color: var(--pink); }
+.topbar-socials { display: flex; gap: 16px; }
+.topbar-socials a { opacity: 0.65; transition: opacity 0.2s; }
+.topbar-socials a:hover { opacity: 1; color: var(--pink); }
+.topbar-socials svg { width: 16px; height: 16px; }
+
+header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-200); }
+.header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; gap: 32px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; color: var(--black); }
+.logo-mark { width: 32px; height: 32px; flex-shrink: 0; }
+.nav { display: flex; justify-content: center; gap: 36px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.nav a { position: relative; padding: 6px 0; color: var(--black); transition: color 0.2s; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--pink); transition: right 0.3s ease; }
+.nav a:hover, .nav a.active { color: var(--pink); }
+.nav a:hover::after, .nav a.active::after { right: 0; }
+.header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+.header-icon { width: 22px; height: 22px; cursor: pointer; color: var(--black); transition: color 0.2s; }
+.header-icon:hover { color: var(--pink); }
+.header-cta { background: var(--pink); color: var(--white); font-weight: 600; font-size: 13px; letter-spacing: 0.04em; padding: 12px 22px; border-radius: 999px; transition: background 0.2s; }
+.header-cta:hover { background: var(--pink-hover); }
+
+/* ─── BREADCRUMBS ─── */
+.breadcrumbs {
+  padding: 20px 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+.breadcrumbs a { color: var(--gray-500); transition: color 0.2s; }
+.breadcrumbs a:hover { color: var(--pink); }
+.breadcrumbs .sep { margin: 0 8px; opacity: 0.4; }
+.breadcrumbs .current { color: var(--black); }
+
+/* ─── PRODUCT HERO ─── */
+.product-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  padding: 24px 0 96px;
+  align-items: flex-start;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 16px;
+  position: sticky;
+  top: 100px;
+}
+.thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.thumb {
+  width: 80px;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  opacity: 0.55;
+}
+.thumb:hover { opacity: 0.85; }
+.thumb.active {
+  border-color: var(--black);
+  opacity: 1;
+}
+.main-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--gray-100);
+  cursor: zoom-in;
+}
+.main-image-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+.main-image.zoomed .main-image-bg {
+  cursor: zoom-out;
+  transform: scale(1.4);
+  transition: transform 0.5s ease;
+}
+.main-image-badge {
+  position: absolute;
+  top: 20px; left: 20px;
+  background: var(--pink);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 999px;
+  z-index: 3;
+}
+.main-image-fav {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.main-image-fav:hover { background: var(--pink); color: var(--white); }
+.main-image-fav.on { background: var(--pink); color: var(--white); }
+.main-image-fav svg { width: 18px; height: 18px; }
+.main-image-zoom-hint {
+  position: absolute;
+  bottom: 16px; right: 16px;
+  background: rgba(0,0,0,0.55);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.main-image:hover .main-image-zoom-hint { opacity: 1; }
+.main-image.zoomed .main-image-zoom-hint { opacity: 0; }
+.main-image-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.25s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.main-image:hover .main-image-arrow { opacity: 0.95; }
+.main-image-arrow:hover { background: var(--black); color: var(--white); opacity: 1; }
+.main-image-arrow svg { width: 18px; height: 18px; }
+.main-image-arrow.prev { left: 16px; }
+.main-image-arrow.next { right: 16px; }
+
+/* Info panel */
+.info-cat {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.info-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 4.5vw, 56px);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin-bottom: 20px;
+}
+.info-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+  letter-spacing: -0.02em;
+}
+.info-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--gray-200);
+}
+.info-rating .stars { color: var(--pink); letter-spacing: 1px; font-size: 14px; }
+.info-rating .num { color: var(--black); font-weight: 600; }
+.info-rating .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--gray-300); }
+.info-rating a { text-decoration: underline; text-decoration-color: var(--gray-300); text-underline-offset: 3px; }
+.info-rating a:hover { color: var(--pink); text-decoration-color: var(--pink); }
+.info-stock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-weight: 600;
+}
+.info-stock::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.info-price-block {
+  margin-bottom: 36px;
+}
+.info-price {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 52px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+.info-old-price {
+  font-size: 22px;
+  color: var(--gray-400);
+  text-decoration: line-through;
+  font-weight: 400;
+  margin-left: 16px;
+  vertical-align: middle;
+}
+.info-discount {
+  background: var(--pink-soft);
+  color: var(--pink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-left: 14px;
+  vertical-align: middle;
+}
+.info-price-note {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-top: 8px;
+}
+
+/* Selectors */
+.selector { margin-bottom: 28px; }
+.selector-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.selector-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.selector-hint {
+  font-size: 13px;
+  color: var(--gray-500);
+}
+.selector-hint a { color: var(--pink); text-decoration: underline; text-decoration-color: var(--pink-soft); text-underline-offset: 3px; }
+
+.size-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.size {
+  padding: 16px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--white);
+}
+.size:hover { border-color: var(--black); }
+.size.active {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+.size-name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  display: block;
+}
+.size-dim {
+  font-size: 11px;
+  opacity: 0.65;
+  margin-top: 2px;
+  display: block;
+  letter-spacing: 0.04em;
+}
+.size-price {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 6px;
+  display: block;
+  letter-spacing: -0.01em;
+}
+.size.unavailable {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.size.unavailable:hover { border-color: var(--gray-200); }
+
+/* Composition tags */
+.compos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.compos-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--gray-100);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--black);
+  font-weight: 500;
+}
+.compos-tag .count {
+  color: var(--gray-500);
+  margin-left: 5px;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+/* Postcard */
+.postcard {
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 28px;
+}
+.postcard:hover { border-color: var(--black); }
+.postcard.on { border-color: var(--pink); background: var(--pink-soft); }
+.postcard-left { display: flex; align-items: center; gap: 12px; }
+.postcard-icon {
+  width: 38px; height: 38px;
+  border-radius: 8px;
+  background: var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.postcard.on .postcard-icon { background: var(--white); color: var(--pink); }
+.postcard-icon svg { width: 18px; height: 18px; }
+.postcard-title { font-size: 14px; font-weight: 600; }
+.postcard-sub { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+.postcard-toggle {
+  width: 40px; height: 22px;
+  background: var(--gray-200);
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.postcard-toggle::after {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  background: var(--white);
+  border-radius: 50%;
+  top: 2px; left: 2px;
+  transition: left 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.postcard.on .postcard-toggle { background: var(--pink); }
+.postcard.on .postcard-toggle::after { left: 20px; }
+
+/* Quantity + CTAs */
+.qty-cta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+  padding: 4px;
+}
+.qty button {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 500;
+  transition: background 0.15s;
+  color: var(--black);
+}
+.qty button:hover { background: var(--gray-100); }
+.qty input {
+  width: 40px;
+  text-align: center;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  background: transparent;
+}
+.cta-cart {
+  background: var(--black);
+  color: var(--white);
+  padding: 18px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s;
+}
+.cta-cart:hover { background: var(--pink); }
+.cta-cart svg { width: 16px; height: 16px; }
+.cta-fav {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.cta-fav:hover { border-color: var(--black); color: var(--pink); }
+.cta-fav.on { color: var(--pink); border-color: var(--pink); background: var(--pink-soft); }
+.cta-fav svg { width: 18px; height: 18px; }
+
+.cta-1click {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  color: var(--black);
+  padding: 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  margin-bottom: 28px;
+  transition: all 0.2s;
+}
+.cta-1click:hover { border-color: var(--pink); color: var(--pink); }
+
+/* Delivery icons */
+.benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 24px;
+  background: var(--gray-50);
+  border-radius: 12px;
+}
+.benefit {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.benefit-icon {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  background: var(--white);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pink);
+}
+.benefit-icon svg { width: 18px; height: 18px; }
+.benefit-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.benefit-text { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
+
+/* ─── DETAILS TABS ─── */
+.details {
+  padding: 96px 0 80px;
+  border-top: 1px solid var(--gray-200);
+}
+.tabs-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 56px;
+  position: sticky;
+  top: 84px;
+  background: var(--white);
+  z-index: 10;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 22px 32px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gray-500);
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.tab-btn:first-child { padding-left: 0; }
+.tab-btn:hover { color: var(--black); }
+.tab-btn.active { color: var(--black); }
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--pink);
+}
+.tab-btn:first-child.active::after { left: 0; right: 32px; }
+.tab-btn .count {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--gray-400);
+  font-weight: 500;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Description */
+.desc-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 80px;
+}
+.desc-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--gray-700);
+  font-weight: 300;
+}
+.desc-text p { margin-bottom: 16px; }
+.desc-text p:first-child::first-letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 76px;
+  float: left;
+  line-height: 0.85;
+  margin: 6px 12px 0 -2px;
+  color: var(--pink);
+}
+.desc-text strong { font-weight: 600; color: var(--black); }
+.desc-aside {
+  background: var(--gray-50);
+  border-radius: 12px;
+  padding: 32px;
+}
+.desc-aside-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.attr-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 14px;
+  gap: 16px;
+}
+.attr-row:last-child { border-bottom: none; }
+.attr-row .label { color: var(--gray-500); }
+.attr-row .value { font-weight: 600; text-align: right; }
+
+/* Composition */
+.composition-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.comp-card {
+  padding: 28px 24px;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+.comp-card:hover { border-color: var(--black); transform: translateY(-2px); }
+.comp-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.comp-card-name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.comp-card-name em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+  font-size: 0.85em;
+  display: block;
+  margin-top: 2px;
+}
+.comp-card-count {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  color: var(--pink);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.comp-card-count small { font-size: 13px; color: var(--gray-500); font-weight: 400; }
+.comp-card-info {
+  font-size: 13px;
+  color: var(--gray-500);
+  line-height: 1.6;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-200);
+}
+
+/* Delivery */
+.delivery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.delivery-col-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.delivery-col-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+}
+.delivery-item {
+  display: flex;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--gray-200);
+  align-items: flex-start;
+}
+.delivery-item:last-child { border-bottom: none; }
+.delivery-icon {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  background: var(--gray-100);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pink);
+}
+.delivery-icon svg { width: 20px; height: 20px; }
+.delivery-item-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.delivery-item-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--gray-500);
+}
+.delivery-item-meta strong { color: var(--black); font-weight: 600; }
+.delivery-item-meta .dot { color: var(--gray-300); }
+
+/* ─── REVIEWS ─── */
+.reviews-block {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 64px;
+  align-items: flex-start;
+}
+.rating-summary {
+  position: sticky;
+  top: 180px;
+  background: var(--gray-50);
+  border-radius: 12px;
+  padding: 32px;
+}
+.rating-big {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 64px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.rating-big .max { color: var(--gray-400); font-size: 24px; font-weight: 400; letter-spacing: -0.02em; }
+.rating-stars { color: var(--pink); font-size: 18px; letter-spacing: 2px; margin-bottom: 8px; }
+.rating-count { font-size: 13px; color: var(--gray-500); margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--gray-200); }
+.rating-row {
+  display: grid;
+  grid-template-columns: 16px 1fr 36px;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--gray-500);
+}
+.rating-row .num { color: var(--black); font-weight: 600; text-align: right; }
+.rating-bar {
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.rating-bar-fill { height: 100%; background: var(--pink); }
+.rating-write {
+  margin-top: 24px;
+  width: 100%;
+  background: var(--black);
+  color: var(--white);
+  padding: 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  transition: background 0.2s;
+}
+.rating-write:hover { background: var(--pink); }
+
+/* ─── REVIEW MODAL ─── */
+.rv-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10,10,10,0.55);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.rv-overlay.open { opacity: 1; pointer-events: auto; }
+.rv-modal {
+  background: var(--white); width: 100%; max-width: 520px;
+  padding: 40px; position: relative;
+  transform: translateY(16px); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  max-height: 90vh; overflow-y: auto;
+}
+.rv-overlay.open .rv-modal { transform: none; }
+.rv-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-500); transition: all 0.2s;
+}
+.rv-close:hover { background: var(--gray-100); color: var(--black); }
+.rv-close svg { width: 18px; height: 18px; }
+.rv-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); font-weight: 700; margin-bottom: 12px; }
+.rv-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 32px; letter-spacing: -0.01em; margin-bottom: 6px; line-height: 1.1; }
+.rv-sub { font-size: 14px; color: var(--gray-500); line-height: 1.6; margin-bottom: 24px; }
+.rv-product { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--gray-50); margin-bottom: 24px; }
+.rv-product-img { width: 56px; height: 56px; border-radius: 6px; background-size: cover; background-position: center; flex-shrink: 0; }
+.rv-product-name { font-weight: 700; font-size: 15px; }
+.rv-product-cat { font-size: 12px; color: var(--gray-500); letter-spacing: 0.04em; }
+.rv-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; color: var(--black); }
+.rv-stars { display: flex; gap: 6px; margin-bottom: 24px; }
+.rv-star { font-size: 32px; line-height: 1; color: var(--gray-300); cursor: pointer; transition: color 0.15s, transform 0.15s; }
+.rv-star:hover { transform: scale(1.12); }
+.rv-star.on { color: var(--pink); }
+.rv-field { margin-bottom: 22px; }
+.rv-field textarea, .rv-field input {
+  width: 100%; border: 1px solid var(--gray-300); padding: 13px 15px;
+  font-family: inherit; font-size: 15px; color: var(--black); background: var(--white);
+  transition: border-color 0.2s; resize: vertical;
+}
+.rv-field textarea { min-height: 110px; line-height: 1.6; }
+.rv-field textarea:focus, .rv-field input:focus { outline: none; border-color: var(--pink); }
+.rv-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.rv-tag {
+  font-size: 13px; padding: 8px 14px; border: 1px solid var(--gray-300);
+  border-radius: 999px; color: var(--gray-600); transition: all 0.2s; user-select: none;
+}
+.rv-tag.on { background: var(--pink-soft); border-color: var(--pink); color: var(--pink); font-weight: 600; }
+.rv-submit {
+  width: 100%; background: var(--black); color: var(--white);
+  padding: 16px; font-weight: 600; font-size: 14px; letter-spacing: 0.04em;
+  border-radius: 999px; transition: background 0.2s;
+}
+.rv-submit:hover { background: var(--pink); }
+.rv-gate-ic {
+  width: 64px; height: 64px; border-radius: 50%; background: var(--pink-soft);
+  color: var(--pink); display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+}
+.rv-gate-ic svg { width: 30px; height: 30px; }
+.rv-gate-actions { display: flex; gap: 12px; margin-top: 28px; }
+.rv-btn-pink { background: var(--pink); color: var(--white); padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 14px; transition: background 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+.rv-btn-pink:hover { background: var(--pink-hover, #e8245d); }
+.rv-btn-ghost { background: var(--gray-100); color: var(--black); padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 14px; transition: background 0.2s; }
+.rv-btn-ghost:hover { background: var(--gray-200); }
+.rv-success { text-align: center; padding: 16px 0; }
+.rv-success-ic { width: 72px; height: 72px; border-radius: 50%; background: var(--green, #1f8a5b); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+.rv-success-ic svg { width: 34px; height: 34px; }
+@media (max-width: 600px) { .rv-modal { padding: 28px 22px; } .rv-title { font-size: 26px; } }
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.review {
+  border-bottom: 1px solid var(--gray-200);
+  padding-bottom: 32px;
+}
+.review:last-child { border-bottom: none; padding-bottom: 0; }
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 24px;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.review-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-soft), var(--pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.review-name { font-size: 15px; font-weight: 700; }
+.review-meta { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+.review-meta .verified {
+  color: var(--green);
+  font-weight: 600;
+  margin-left: 6px;
+}
+.review-stars { color: var(--pink); font-size: 13px; letter-spacing: 1.5px; }
+.review-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--black);
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+.review-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.review-tag {
+  font-size: 11px;
+  background: var(--pink-soft);
+  color: var(--pink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.review-photos {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.review-photo {
+  width: 72px; height: 72px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.review-photo:hover { transform: scale(1.05); }
+
+.reviews-more {
+  margin-top: 32px;
+  width: 100%;
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  padding: 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  transition: all 0.2s;
+}
+.reviews-more:hover { border-color: var(--black); background: var(--gray-50); }
+
+/* ─── SIMILAR ─── */
+.similar {
+  padding: 96px 0;
+  background: var(--gray-50);
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+  gap: 40px;
+}
+.section-label {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--pink); }
+.section-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.section-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pink);
+  letter-spacing: -0.02em;
+}
+.similar-arrows {
+  display: flex;
+  gap: 8px;
+}
+.similar-arrow {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  background: var(--white);
+  transition: all 0.2s;
+}
+.similar-arrow:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.similar-arrow:disabled { opacity: 0.3; cursor: default; }
+.similar-arrow svg { width: 16px; height: 16px; }
+
+.similar-slider { overflow: hidden; }
+.similar-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sim-card {
+  flex: 0 0 calc((100% - 60px) / 4);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.2s;
+  cursor: pointer;
+}
+.sim-card:hover { transform: translateY(-4px); border-color: var(--black); }
+.sim-img {
+  aspect-ratio: 4/5;
+  background-size: cover;
+  background-position: center;
+}
+.sim-body { padding: 18px; }
+.sim-cat { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 6px; }
+.sim-name { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+.sim-row { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--gray-200); }
+.sim-price { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+.sim-add {
+  width: 34px; height: 34px;
+  background: var(--black);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.sim-add:hover { background: var(--pink); transform: scale(1.1); }
+.sim-add svg { width: 13px; height: 13px; }
+
+/* ─── FOOTER ─── */
+footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
+.footer-top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 56px; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-brand .logo { color: var(--white); margin-bottom: 24px; }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 320px; margin-bottom: 28px; }
+.footer-socials { display: flex; gap: 12px; }
+.footer-social { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.footer-social:hover { background: var(--pink); border-color: var(--pink); }
+.footer-social svg { width: 16px; height: 16px; }
+.footer-col h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); margin-bottom: 24px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a { font-size: 14px; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+.footer-col a:hover { color: var(--pink); }
+.footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 12px; color: rgba(255,255,255,0.35); }
+.footer-bottom a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
+.footer-bottom a:hover { color: var(--pink); }
+@media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 600px) { .footer-top { grid-template-columns: 1fr; } }
+
+/* ─── MOBILE ─── */
+@media (max-width: 1100px) {
+  :root { --gutter: 24px; }
+  .header-inner { grid-template-columns: auto 1fr auto; gap: 16px; }
+  .nav { display: none; }
+  .topbar-left { gap: 16px; font-size: 11px; }
+  .topbar-item:nth-child(3) { display: none; }
+  .topbar-socials { display: none; }
+
+  .product-hero { grid-template-columns: 1fr; gap: 48px; padding-bottom: 64px; }
+  .gallery { position: static; }
+  .info-title { font-size: 32px; }
+  .info-price { font-size: 40px; }
+
+  .tabs-nav { top: 60px; }
+  .desc-grid { grid-template-columns: 1fr; gap: 32px; }
+  .composition-list { grid-template-columns: repeat(2, 1fr); }
+  .delivery-grid { grid-template-columns: 1fr; gap: 32px; }
+  .reviews-block { grid-template-columns: 1fr; gap: 40px; }
+  .rating-summary { position: static; }
+
+  .sim-card { flex: 0 0 calc((100% - 20px) / 2); }
+}
+
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 60px 1fr; }
+  .thumb { width: 60px; }
+  .size-grid { grid-template-columns: repeat(2, 1fr); }
+  .qty-cta { grid-template-columns: 1fr; }
+  .qty { justify-content: center; }
+  .composition-list { grid-template-columns: 1fr; }
+  .sim-card { flex: 0 0 80%; }
+  .benefits { grid-template-columns: 1fr; }
+  .tab-btn { padding: 18px 18px; font-size: 13px; }
+  .topbar { display: none; }
+  footer { padding: 32px 0; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+<!-- Общие модули -->
+<script src="site-chrome.js" defer></script>
+<script src="cart.js" defer></script>
+<script src="enroll.js" defer></script>
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<!-- ─── ШАПКА (site-chrome.js) ─── -->
+<div id="lep-header"></div>
+
+<!-- ─── BREADCRUMBS ─── -->
+<div class="container">
+  <nav class="breadcrumbs">
+    <a href="index.html">Главная</a>
+    <span class="sep">/</span>
+    <a href="catalog.html">Каталог</a>
+    <span class="sep">/</span>
+    <a href="catalog.html" id="bcCat">Авторские букеты</a>
+    <span class="sep">/</span>
+    <span class="current" id="bcCurrent">Розовый рассвет</span>
+  </nav>
+</div>
+
+<!-- ─── PRODUCT HERO ─── -->
+<div class="container">
+  <div class="product-hero">
+
+    <!-- Gallery -->
+    <div class="gallery">
+      <div class="thumbs" id="thumbs">
+        <div class="thumb active" data-idx="0" style="background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%);"></div>
+        <div class="thumb" data-idx="1" style="background: linear-gradient(135deg, #ffd4e0 0%, #ff95a8 100%);"></div>
+        <div class="thumb" data-idx="2" style="background: linear-gradient(180deg, #fff0f4 0%, #f4a8c0 100%);"></div>
+        <div class="thumb" data-idx="3" style="background: linear-gradient(135deg, #ffe0e8 0%, #ff7095 100%);"></div>
+        <div class="thumb" data-idx="4" style="background: linear-gradient(135deg, #f4d4dc 0%, #d48ea0 100%);"></div>
+      </div>
+      <div class="main-image" id="mainImage" onclick="toggleZoom(event)">
+        <div class="main-image-bg" id="mainImageBg" style="background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%);"></div>
+        <div class="main-image-badge">−15%</div>
+        <div class="main-image-fav" onclick="event.stopPropagation(); this.classList.toggle('on');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="main-image-arrow prev" onclick="event.stopPropagation(); galleryNav(-1);" aria-label="Назад">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </div>
+        <div class="main-image-arrow next" onclick="event.stopPropagation(); galleryNav(1);" aria-label="Вперёд">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+        <div class="main-image-zoom-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 12px; height: 12px;"><circle cx="11" cy="11" r="7"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          Кликните для увеличения
+        </div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="info">
+      <div class="info-cat">Авторский букет · Артикул LF-2401</div>
+      <h1 class="info-title">Розовый <em>рассвет</em></h1>
+
+      <div class="info-rating">
+        <span class="stars">★★★★★</span>
+        <span class="num">4.9</span>
+        <span class="sep"></span>
+        <a href="#reviews">142 отзыва</a>
+        <span class="sep"></span>
+        <span class="info-stock">В наличии</span>
+      </div>
+
+      <div class="info-price-block">
+        <div>
+          <span class="info-price">7 565 ₽</span>
+          <span class="info-old-price">8 900 ₽</span>
+          <span class="info-discount">−15%</span>
+        </div>
+        <div class="info-price-note">или 4 платежа по 1 891 ₽ — рассрочка от Долями</div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="selector">
+        <div class="selector-head">
+          <div class="selector-label">Размер</div>
+          <div class="selector-hint"><a href="#">Что подойдёт?</a></div>
+        </div>
+        <div class="size-grid">
+          <button class="size">
+            <span class="size-name">S</span>
+            <span class="size-dim">22×28 см</span>
+            <span class="size-price">5 800 ₽</span>
+          </button>
+          <button class="size active">
+            <span class="size-name">M</span>
+            <span class="size-dim">28×35 см</span>
+            <span class="size-price">7 565 ₽</span>
+          </button>
+          <button class="size">
+            <span class="size-name">L</span>
+            <span class="size-dim">35×45 см</span>
+            <span class="size-price">9 200 ₽</span>
+          </button>
+          <button class="size unavailable">
+            <span class="size-name">XL</span>
+            <span class="size-dim">45×55 см</span>
+            <span class="size-price">12 800 ₽</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Composition shortcut -->
+      <div class="selector">
+        <div class="selector-head">
+          <div class="selector-label">Состав букета</div>
+          <div class="selector-hint">7 видов цветов</div>
+        </div>
+        <div class="compos">
+          <span class="compos-tag">Пионы<span class="count">5 шт</span></span>
+          <span class="compos-tag">Розы кустовые<span class="count">7 шт</span></span>
+          <span class="compos-tag">Эустома<span class="count">5 шт</span></span>
+          <span class="compos-tag">Ранункулюс<span class="count">4 шт</span></span>
+          <span class="compos-tag">Гипсофила<span class="count">3 шт</span></span>
+          <span class="compos-tag">Эвкалипт<span class="count">— </span></span>
+          <span class="compos-tag">Питтоспорум<span class="count">— </span></span>
+        </div>
+      </div>
+
+      <!-- Postcard add-on -->
+      <div class="postcard" onclick="this.classList.toggle('on');">
+        <div class="postcard-left">
+          <div class="postcard-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </div>
+          <div>
+            <div class="postcard-title">Открытка с надписью</div>
+            <div class="postcard-sub">Бесплатно · можно добавить текст в корзине</div>
+          </div>
+        </div>
+        <div class="postcard-toggle"></div>
+      </div>
+
+      <!-- Quantity + CTA -->
+      <div class="qty-cta">
+        <div class="qty">
+          <button onclick="qty(-1)">−</button>
+          <input type="text" id="qtyInput" value="1" readonly>
+          <button onclick="qty(1)">+</button>
+        </div>
+        <button class="cta-cart" onclick="addProductToCart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          В корзину · 7 565 ₽
+        </button>
+        <button class="cta-fav" onclick="this.classList.toggle('on');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <button class="cta-1click" onclick="buyOneClick()">Купить в 1 клик ⚡</button>
+
+      <!-- Benefits -->
+      <div class="benefits">
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div>
+            <div class="benefit-title">Доставка за 60 мин</div>
+            <div class="benefit-text">Сегодня, при заказе до 21:00</div>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <div class="benefit-title">Гарантия свежести</div>
+            <div class="benefit-text">Замена цветов до 5 дней</div>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="benefit-title">Оплата онлайн</div>
+            <div class="benefit-text">Карта, СБП, Долями</div>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div>
+            <div class="benefit-title">Фото перед доставкой</div>
+            <div class="benefit-text">Покажем готовый букет</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── DETAILS TABS ─── -->
+<section class="details">
+  <div class="container">
+    <nav class="tabs-nav" id="tabsNav">
+      <button class="tab-btn active" data-tab="desc">Описание</button>
+      <button class="tab-btn" data-tab="compos">Состав <span class="count">7</span></button>
+      <button class="tab-btn" data-tab="delivery">Доставка и оплата</button>
+      <button class="tab-btn" data-tab="reviews" id="reviewsTab">Отзывы <span class="count">142</span></button>
+    </nav>
+
+    <!-- Description -->
+    <div class="tab-content active" id="tab-desc">
+      <div class="desc-grid">
+        <div class="desc-text">
+          <p>Авторская композиция, в которой собрана нежнейшая весенняя гамма — от пыльно-розового до утреннего персика. Букет создавали наши флористы вручную, выбирая каждый стебель утром в день доставки.</p>
+          <p>В основе — <strong>сортовые пионы Sarah Bernhardt</strong>, обрамлённые кустовыми розами и эустомой. Лёгкие акценты задают ранункулюсы и гипсофила. Букет завершён фактурным эвкалиптом и питтоспорумом.</p>
+          <p>Подходит для дня рождения, поздравления коллеги или просто для того, чтобы порадовать без повода. В оформлении — крафтовая бумага с лентой и сезонная упаковка.</p>
+        </div>
+        <aside class="desc-aside">
+          <div class="desc-aside-title">Характеристики</div>
+          <div class="attr-row"><span class="label">Размер</span><span class="value">M · 28×35 см</span></div>
+          <div class="attr-row"><span class="label">Стиль</span><span class="value">Романтичный</span></div>
+          <div class="attr-row"><span class="label">Цветовая гамма</span><span class="value">Розово-персиковая</span></div>
+          <div class="attr-row"><span class="label">Свежесть</span><span class="value">5–7 дней</span></div>
+          <div class="attr-row"><span class="label">Упаковка</span><span class="value">Крафт + лента</span></div>
+          <div class="attr-row"><span class="label">Происхождение цветов</span><span class="value">Эквадор, Нидерланды</span></div>
+          <div class="attr-row"><span class="label">Артикул</span><span class="value">LF-2401</span></div>
+          <div class="attr-row"><span class="label">Флорист</span><span class="value">Анна Б.</span></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Composition -->
+    <div class="tab-content" id="tab-compos">
+      <div class="composition-list">
+        <div class="comp-card">
+          <div class="comp-card-head">
+            <div class="comp-card-name">Пион <em>Sarah Bernhardt</em></div>
+            <div class="comp-card-count">5<small> шт</small></div>
+          </div>
+          <div class="comp-card-info">Нежно-розовые крупные бутоны диаметром 12–14 см. Привезены с фермы в Нидерландах.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-head">
+            <div class="comp-card-name">Роза <em>кустовая</em></div>
+            <div class="comp-card-count">7<small> шт</small></div>
+          </div>
+          <div class="comp-card-info">Кустовые розы сорта Pink Mondial. Стебель 40 см, обильное ветвление.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-head">
+            <div class="comp-card-name">Эустома <em>розовая</em></div>
+            <div class="comp-card-count">5<small> шт</small></div>
+          </div>
+          <div class="comp-card-info">Нежные махровые цветы пыльно-розового оттенка. Долго стоят в букете.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-head">
+            <div class="comp-card-name">Ранункулюс <em>персиковый</em></div>
+            <div class="comp-card-count">4<small> шт</small></div>
+          </div>
+          <div class="comp-card-info">Сезонные ранункулюсы из Нидерландов. Многослойные бутоны, акцент букета.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-head">
+            <div class="comp-card-name">Гипсофила</div>
+            <div class="comp-card-count">3<small> ветки</small></div>
+          </div>
+          <div class="comp-card-info">Воздушная белая гипсофила добавляет лёгкость композиции.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-head">
+            <div class="comp-card-name">Эвкалипт<em> + питтоспорум</em></div>
+            <div class="comp-card-count">—</div>
+          </div>
+          <div class="comp-card-info">Декоративная зелень для фактуры и объёма. Естественный серебристо-зелёный оттенок.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery -->
+    <div class="tab-content" id="tab-delivery">
+      <div class="delivery-grid">
+        <div>
+          <h3 class="delivery-col-title">Доставка <em>по Москве</em></h3>
+          <div class="delivery-item">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <div class="delivery-item-title">Сегодня от 60 минут</div>
+              <div class="delivery-item-meta"><strong>от 290 ₽</strong> <span class="dot">·</span> в пределах ТТК</div>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="m3 6 9 6 9-6"/></svg>
+            </div>
+            <div>
+              <div class="delivery-item-title">К выбранному времени</div>
+              <div class="delivery-item-meta"><strong>от 490 ₽</strong> <span class="dot">·</span> интервал 1 час</div>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="delivery-item-title">Самовывоз</div>
+              <div class="delivery-item-meta"><strong>бесплатно</strong> <span class="dot">·</span> из любого магазина Лепестории</div>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="delivery-item-title">Доставка по области</div>
+              <div class="delivery-item-meta"><strong>от 690 ₽</strong> <span class="dot">·</span> до 50 км от МКАД</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="delivery-col-title">Способы <em>оплаты</em></h3>
+          <div class="delivery-item">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div>
+              <div class="delivery-item-title">Картой онлайн</div>
+              <div class="delivery-item-meta">Visa, MIR, Mastercard <span class="dot">·</span> без комиссии</div>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <div>
+              <div class="delivery-item-title">СБП — по QR-коду</div>
+              <div class="delivery-item-meta">Любой банк <span class="dot">·</span> кэшбэк</div>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+            </div>
+            <div>
+              <div class="delivery-item-title">Рассрочка от Долями</div>
+              <div class="delivery-item-meta"><strong>4 платежа</strong> <span class="dot">·</span> без процентов и переплат</div>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2s10 4.5 10 10z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+            </div>
+            <div>
+              <div class="delivery-item-title">Курьеру при получении</div>
+              <div class="delivery-item-meta">Наличные или карта <span class="dot">·</span> терминал у курьера</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="tab-content" id="tab-reviews">
+      <div class="reviews-block" id="reviews">
+        <aside class="rating-summary">
+          <div class="rating-big">4.9 <span class="max">/ 5</span></div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-count">На основе 142 отзывов</div>
+
+          <div class="rating-row"><span>5</span><span class="rating-bar"><span class="rating-bar-fill" style="width: 92%"></span></span><span class="num">131</span></div>
+          <div class="rating-row"><span>4</span><span class="rating-bar"><span class="rating-bar-fill" style="width: 7%"></span></span><span class="num">10</span></div>
+          <div class="rating-row"><span>3</span><span class="rating-bar"><span class="rating-bar-fill" style="width: 1%"></span></span><span class="num">1</span></div>
+          <div class="rating-row"><span>2</span><span class="rating-bar"><span class="rating-bar-fill" style="width: 0%"></span></span><span class="num">0</span></div>
+          <div class="rating-row"><span>1</span><span class="rating-bar"><span class="rating-bar-fill" style="width: 0%"></span></span><span class="num">0</span></div>
+
+          <button class="rating-write" onclick="openReviewModal()">Написать отзыв →</button>
+        </aside>
+
+        <div class="reviews-list">
+
+          <article class="review">
+            <div class="review-head">
+              <div class="review-author">
+                <div class="review-avatar">МК</div>
+                <div>
+                  <div class="review-name">Мария К.</div>
+                  <div class="review-meta">15 мая 2026<span class="verified">✓ Покупка подтверждена</span></div>
+                </div>
+              </div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+            <p class="review-text">Букет невероятный — даже красивее, чем на фото. Простоял 8 дней, ничего не вяло. Курьер привёз вовремя и с улыбкой, отдельное спасибо!</p>
+            <div class="review-tags">
+              <span class="review-tag">Свежие цветы</span>
+              <span class="review-tag">Точная доставка</span>
+              <span class="review-tag">Красивая упаковка</span>
+            </div>
+            <div class="review-photos">
+              <div class="review-photo" style="background: linear-gradient(135deg, #ffd4e0, #ff95a8)"></div>
+              <div class="review-photo" style="background: linear-gradient(135deg, #ffe5ec, #ffcad4)"></div>
+            </div>
+          </article>
+
+          <article class="review">
+            <div class="review-head">
+              <div class="review-author">
+                <div class="review-avatar">АР</div>
+                <div>
+                  <div class="review-name">Анна Р.</div>
+                  <div class="review-meta">8 мая 2026<span class="verified">✓ Покупка подтверждена</span></div>
+                </div>
+              </div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+            <p class="review-text">Заказывали на день рождения подруги. Букет приехал ровно в указанное время, выглядел так же, как на сайте. Подруга в восторге, мы тоже!</p>
+            <div class="review-tags">
+              <span class="review-tag">Совпало с фото</span>
+              <span class="review-tag">Подарок</span>
+            </div>
+          </article>
+
+          <article class="review">
+            <div class="review-head">
+              <div class="review-author">
+                <div class="review-avatar">ЕС</div>
+                <div>
+                  <div class="review-name">Елизавета С.</div>
+                  <div class="review-meta">2 мая 2026<span class="verified">✓ Покупка подтверждена</span></div>
+                </div>
+              </div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+            <p class="review-text">Покупаю Розовый рассвет уже третий раз — это мой любимый букет. Каждый раз свежий, душистый и тонко собранный. Спасибо вашим флористам!</p>
+            <div class="review-tags">
+              <span class="review-tag">Постоянный клиент</span>
+              <span class="review-tag">Свежие цветы</span>
+            </div>
+          </article>
+
+          <article class="review">
+            <div class="review-head">
+              <div class="review-author">
+                <div class="review-avatar">ОВ</div>
+                <div>
+                  <div class="review-name">Ольга В.</div>
+                  <div class="review-meta">28 апреля 2026<span class="verified">✓ Покупка подтверждена</span></div>
+                </div>
+              </div>
+              <div class="review-stars">★★★★☆</div>
+            </div>
+            <p class="review-text">Очень красивый букет, рассвет действительно нежный. Единственное — хотелось бы чуть больше пионов, но это субъективно. В целом — 5 из 5!</p>
+            <div class="review-tags">
+              <span class="review-tag">Романтичный</span>
+            </div>
+          </article>
+
+          <button class="reviews-more">Показать ещё 138 отзывов</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SIMILAR ─── -->
+<section class="similar">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Может понравиться</div>
+        <h2 class="section-title">Похожие <em>букеты</em></h2>
+      </div>
+      <div class="similar-arrows">
+        <button class="similar-arrow" onclick="simNav(-1)" id="simPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="similar-arrow" onclick="simNav(1)" id="simNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="similar-slider">
+      <div class="similar-track" id="simTrack">
+
+        <article class="sim-card">
+          <div class="sim-img" style="background: linear-gradient(135deg, #ffdbe8 0%, #ff95b5 100%);"></div>
+          <div class="sim-body">
+            <div class="sim-cat">Готовый букет</div>
+            <div class="sim-name">Розовое облако</div>
+            <div class="sim-row">
+              <div class="sim-price">3 800 ₽</div>
+              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-img" style="background: linear-gradient(135deg, #f4e5e0 0%, #d4b8a8 100%);"></div>
+          <div class="sim-body">
+            <div class="sim-cat">Монобукет</div>
+            <div class="sim-name">Пионы · 25 шт</div>
+            <div class="sim-row">
+              <div class="sim-price">5 200 ₽</div>
+              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-img" style="background: linear-gradient(135deg, #e8d5dc 0%, #b88a98 100%);"></div>
+          <div class="sim-body">
+            <div class="sim-cat">Авторский букет</div>
+            <div class="sim-name">Сирень и пион</div>
+            <div class="sim-row">
+              <div class="sim-price">9 200 ₽</div>
+              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-img" style="background: linear-gradient(135deg, #fff0f4 0%, #f4c8d4 100%);"></div>
+          <div class="sim-body">
+            <div class="sim-cat">Авторский букет</div>
+            <div class="sim-name">Утренний шёлк</div>
+            <div class="sim-row">
+              <div class="sim-price">8 900 ₽</div>
+              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-img" style="background: linear-gradient(135deg, #ffd8e0 0%, #ff95a8 100%);"></div>
+          <div class="sim-body">
+            <div class="sim-cat">Монобукет</div>
+            <div class="sim-name">Тюльпаны · 51 шт</div>
+            <div class="sim-row">
+              <div class="sim-price">4 400 ₽</div>
+              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-img" style="background: linear-gradient(135deg, #f0e0e8 0%, #c898b8 100%);"></div>
+          <div class="sim-body">
+            <div class="sim-cat">Готовый букет</div>
+            <div class="sim-name">Эустома и розы</div>
+            <div class="sim-row">
+              <div class="sim-price">4 200 ₽</div>
+              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<!-- ─── ПОДВАЛ (site-chrome.js) ─── -->
+<div id="lep-footer"></div>
+
+<!-- ─── МОДАЛКА «НАПИСАТЬ ОТЗЫВ» ─── -->
+<div class="rv-overlay" id="rvOverlay" onclick="if(event.target===this)closeReviewModal()">
+  <div class="rv-modal" id="rvModal" role="dialog" aria-modal="true">
+    <button class="rv-close" onclick="closeReviewModal()" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="rvBody"></div>
+  </div>
+</div>
+
+<script src="store.js"></script>
+<script>
+// ─── Товар из общего хранилища (store.js) по ?id=... ───
+const _params = new URLSearchParams(location.search);
+const _all = (window.LepStore ? LepStore.getProducts() : []);
+const P = _all.find(function (p) { return p.id === _params.get('id'); }) || _all[0] || null;
+
+// ─── Gallery ───
+const PHOTOS = (P && P.photos && P.photos.length) ? P.photos.slice() : ['linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%)'];
+let currentPhoto = 0;
+const mainBg = document.getElementById('mainImageBg');
+const thumbsEl = document.getElementById('thumbs');
+// Перестроить миниатюры и главное фото под товар
+thumbsEl.innerHTML = PHOTOS.map(function (bg, i) { return '<div class="thumb' + (i === 0 ? ' active' : '') + '" data-idx="' + i + '" style="background: ' + bg + ';"></div>'; }).join('');
+mainBg.style.background = PHOTOS[0];
+
+function setPhoto(i) {
+  currentPhoto = (i + PHOTOS.length) % PHOTOS.length;
+  mainBg.style.opacity = '0';
+  setTimeout(() => {
+    mainBg.style.background = PHOTOS[currentPhoto];
+    mainBg.style.opacity = '1';
+  }, 200);
+  thumbsEl.querySelectorAll('.thumb').forEach((t, idx) => {
+    t.classList.toggle('active', idx === currentPhoto);
+  });
+}
+function galleryNav(dir) { setPhoto(currentPhoto + dir); }
+thumbsEl.querySelectorAll('.thumb').forEach((t, i) => {
+  t.addEventListener('click', (e) => { e.stopPropagation(); setPhoto(i); });
+});
+function toggleZoom(e) {
+  if (e.target.closest('.main-image-arrow, .main-image-fav')) return;
+  document.getElementById('mainImage').classList.toggle('zoomed');
+}
+
+// ─── Sizes ───
+document.querySelectorAll('.size').forEach(s => {
+  s.addEventListener('click', () => {
+    if (s.classList.contains('unavailable')) return;
+    document.querySelectorAll('.size').forEach(x => x.classList.remove('active'));
+    s.classList.add('active');
+  });
+});
+
+// ─── Цена в кнопке «В корзину» = цена за шт × количество ───
+function lepUpdateCta() {
+  const cta = document.querySelector('.cta-cart');
+  if (!cta) return;
+  const q = Math.max(1, parseInt((document.getElementById('qtyInput') || {}).value, 10) || 1);
+  const unit = (window.__lepSel && window.__lepSel.price) || (window.P && P.price) || 0;
+  const total = unit * q;
+  cta.innerHTML = cta.innerHTML.replace(/В корзину[^<]*/, 'В корзину · ' + total.toLocaleString('ru-RU') + ' ₽');
+}
+window.lepUpdateCta = lepUpdateCta;
+
+// ─── Qty ───
+function qty(d) {
+  const input = document.getElementById('qtyInput');
+  let v = parseInt(input.value, 10) || 1;
+  v = Math.max(1, Math.min(99, v + d));
+  input.value = v;
+  lepUpdateCta();
+}
+
+// ─── Купить в 1 клик ───
+function buyOneClick() {
+  if (!P || !window.LepEnroll) return;
+  const q = Math.max(1, parseInt((document.getElementById('qtyInput') || {}).value, 10) || 1);
+  const sel = window.__lepSel || {};
+  const unit = sel.price || P.price || 0;
+  const sizeTxt = sel.size ? (' · ' + sel.size) : (P.size ? (' · ' + P.size) : '');
+  LepEnroll.request({
+    title: 'Купить в <em>1 клик</em>',
+    subtitle: 'Оставьте контакты — флорист перезвонит за пару минут, уточнит детали и оформит доставку.',
+    context: P.name + sizeTxt + ' · ' + q + ' шт · ' + (unit * q).toLocaleString('ru-RU') + ' ₽',
+    contextLabel: 'Заказ',
+    appType: 'Заказ в 1 клик',
+  });
+}
+window.buyOneClick = buyOneClick;
+
+// ─── В корзину ───
+function addProductToCart() {
+  if (!P) return;
+  const q = Math.max(1, parseInt((document.getElementById('qtyInput') || {}).value, 10) || 1);
+  const sel = window.__lepSel || {};
+  const price = sel.price || P.price;
+  const oldPrice = sel.oldPrice || P.oldPrice;
+  const size = sel.size ? (sel.size + (P.size && P.size.includes('·') && sel.size === P.sizeCode ? ' · ' + P.size.split('·')[1].trim() : '')) : P.size;
+  if (window.LepCart) {
+    LepCart.add({ id: P.id + (sel.size ? '-' + sel.size : ''), name: P.name, cat: P.cat, price: price, oldPrice: oldPrice,
+      photo: (P.photos && P.photos[0]) || '', size: size, composition: P.composition }, q);
+    LepCart.toast('Добавлено в корзину');
+  }
+}
+
+// ─── Tabs ───
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + target).classList.add('active');
+  });
+});
+
+// Smooth scroll to reviews
+document.querySelector('a[href="#reviews"]').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('reviewsTab').click();
+  setTimeout(() => {
+    document.querySelector('.tabs-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+});
+
+// ─── Similar slider ───
+let simPos = 0;
+function getSimCardWidth() {
+  const card = document.querySelector('.sim-card');
+  if (!card) return 320;
+  return card.getBoundingClientRect().width + 20;
+}
+function getSimMax() {
+  const track = document.getElementById('simTrack');
+  const cards = track.querySelectorAll('.sim-card');
+  const container = track.parentElement;
+  const visible = Math.floor(container.offsetWidth / getSimCardWidth());
+  return Math.max(0, cards.length - visible);
+}
+function simNav(dir) {
+  const track = document.getElementById('simTrack');
+  simPos = Math.max(0, Math.min(simPos + dir, getSimMax()));
+  track.style.transform = `translateX(-${simPos * getSimCardWidth()}px)`;
+  document.getElementById('simPrev').disabled = simPos === 0;
+  document.getElementById('simNext').disabled = simPos >= getSimMax();
+}
+simNav(0);
+
+// ─── «Похожие букеты»: связать карточки с товарами + добавление в корзину ───
+(function wireSimilar() {
+  const all = (window.LepStore ? LepStore.getProducts() : []) || [];
+  document.querySelectorAll('.sim-card').forEach(card => {
+    const name = (card.querySelector('.sim-name') || {}).textContent || '';
+    const prod = all.find(p => p.name.trim() === name.trim());
+    // Переход в карточку товара по клику
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', e => {
+      if (e.target.closest('.sim-add')) return;
+      if (prod) window.location.href = 'product.html?id=' + encodeURIComponent(prod.id);
+      else window.location.href = 'catalog.html';
+    });
+    // Кнопка «+» — добавить в корзину
+    const addBtn = card.querySelector('.sim-add');
+    if (addBtn) addBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!window.LepCart) return;
+      if (prod) {
+        LepCart.add({ id: prod.id, name: prod.name, cat: prod.cat, price: prod.price,
+          oldPrice: prod.oldPrice || 0, photo: (prod.photos && prod.photos[0]) || '',
+          size: prod.size, composition: prod.composition }, 1);
+      } else {
+        const priceTxt = (card.querySelector('.sim-price') || {}).textContent || '0';
+        const price = parseInt(priceTxt.replace(/\D/g, ''), 10) || 0;
+        const cat = (card.querySelector('.sim-cat') || {}).textContent || '';
+        LepCart.add({ id: 'sim-' + name.trim(), name: name.trim(), cat, price, photo: '' }, 1);
+      }
+      LepCart.toast('Добавлено в корзину');
+    });
+  });
+})();
+</script>
+<script src="product.js"></script>
+<script>
+// ════════ ОТЗЫВЫ: модалка + проверка покупки + рендер одобренных ════════
+(function () {
+  const store = window.LepStore;
+  const prod = (typeof P !== 'undefined' && P) ? P : null;
+  const $rvBody = document.getElementById('rvBody');
+  const $overlay = document.getElementById('rvOverlay');
+  let selRating = 5;
+  const SUGGESTED_TAGS = ['Свежие цветы', 'Совпало с фото', 'Точная доставка', 'Красивая упаковка', 'Долго стоят'];
+
+  function escapeHTML(s) { return (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function productThumb() { return (prod && prod.photos && prod.photos[0]) || 'linear-gradient(135deg,#ffe5ec,#ff95a8)'; }
+
+  function productCardHTML() {
+    return `<div class="rv-product">
+      <div class="rv-product-img" style="background:${productThumb()};background-size:cover;background-position:center;"></div>
+      <div><div class="rv-product-name">${escapeHTML(prod ? prod.name : 'Товар')}</div>
+      <div class="rv-product-cat">${escapeHTML(prod ? prod.cat : '')}</div></div>
+    </div>`;
+  }
+
+  // Экран-заглушка: не вошёл / не покупал
+  function gateHTML(kind) {
+    const isAuth = kind === 'auth';
+    return `
+      <div class="rv-gate-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${isAuth
+          ? '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
+          : '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>'}</svg>
+      </div>
+      <div class="rv-eyebrow">Отзыв о товаре</div>
+      <h3 class="rv-title">${isAuth ? 'Войдите в аккаунт' : 'Сначала покупка'}</h3>
+      <p class="rv-sub">${isAuth
+        ? 'Отзывы оставляют только зарегистрированные покупатели. Войдите или создайте аккаунт, чтобы поделиться впечатлением.'
+        : 'Оставить отзыв можно только на букет, который вы заказывали. Так мы храним отзывы честными — каждый из них от реального покупателя.'}</p>
+      ${productCardHTML()}
+      <div class="rv-gate-actions">
+        ${isAuth
+          ? '<a href="account.html" class="rv-btn-pink" style="flex:1">Войти в аккаунт</a>'
+          : '<a href="catalog.html" class="rv-btn-pink" style="flex:1">Перейти в каталог</a>'}
+        <button class="rv-btn-ghost" onclick="closeReviewModal()">Закрыть</button>
+      </div>`;
+  }
+
+  // Экран формы (покупатель имеет право)
+  function formHTML() {
+    const stars = [1, 2, 3, 4, 5].map(n => `<span class="rv-star${n <= selRating ? ' on' : ''}" data-n="${n}">★</span>`).join('');
+    const tags = SUGGESTED_TAGS.map(t => `<span class="rv-tag" data-tag="${escapeHTML(t)}">${escapeHTML(t)}</span>`).join('');
+    return `
+      <div class="rv-eyebrow">Отзыв о товаре</div>
+      <h3 class="rv-title">Поделитесь впечатлением</h3>
+      <p class="rv-sub">Расскажите, каким был букет и доставка. После проверки модератором отзыв появится на странице товара.</p>
+      ${productCardHTML()}
+      <div class="rv-label">Ваша оценка</div>
+      <div class="rv-stars" id="rvStars">${stars}</div>
+      <div class="rv-label">Что понравилось <span style="font-weight:400;color:var(--gray-400)">— по желанию</span></div>
+      <div class="rv-tags" id="rvTags">${tags}</div>
+      <div class="rv-field">
+        <div class="rv-label">Ваш отзыв</div>
+        <textarea id="rvText" placeholder="Например: букет приехал точно в срок, свежий и даже красивее, чем на фото…"></textarea>
+      </div>
+      <div class="rv-field">
+        <div class="rv-label">Как вас подписать</div>
+        <input type="text" id="rvAuthor" placeholder="Имя и первая буква фамилии — напр. Анна К.">
+      </div>
+      <button class="rv-submit" onclick="submitReview()">Отправить на модерацию</button>`;
+  }
+
+  function successHTML() {
+    return `
+      <div class="rv-success">
+        <div class="rv-success-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3 class="rv-title">Спасибо за отзыв!</h3>
+        <p class="rv-sub">Он отправлен на модерацию. После проверки мы опубликуем его на странице товара. Обычно это занимает до 24 часов.</p>
+        <button class="rv-btn-pink" style="width:100%" onclick="closeReviewModal()">Готово</button>
+      </div>`;
+  }
+
+  window.openReviewModal = function () {
+    if (!store) return;
+    const pid = prod ? prod.id : null;
+    if (!store.isAuthed()) $rvBody.innerHTML = gateHTML('auth');
+    else if (pid && !store.hasPurchased(pid)) $rvBody.innerHTML = gateHTML('purchase');
+    else {
+      selRating = 5;
+      $rvBody.innerHTML = formHTML();
+      bindForm();
+      // префилл имени из аккаунта
+      const acc = store.getAccount();
+      if (acc && acc.user && acc.user.name) {
+        const parts = acc.user.name.trim().split(/\s+/);
+        const nm = parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : '');
+        const inp = document.getElementById('rvAuthor');
+        if (inp) inp.value = nm;
+      }
+    }
+    $overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeReviewModal = function () {
+    $overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  function bindForm() {
+    const starsWrap = document.getElementById('rvStars');
+    if (starsWrap) starsWrap.addEventListener('click', e => {
+      const s = e.target.closest('.rv-star'); if (!s) return;
+      selRating = +s.dataset.n;
+      starsWrap.querySelectorAll('.rv-star').forEach(x => x.classList.toggle('on', +x.dataset.n <= selRating));
+    });
+    const tagsWrap = document.getElementById('rvTags');
+    if (tagsWrap) tagsWrap.addEventListener('click', e => {
+      const t = e.target.closest('.rv-tag'); if (!t) return;
+      t.classList.toggle('on');
+    });
+  }
+
+  window.submitReview = function () {
+    if (!store || !prod) return;
+    const text = (document.getElementById('rvText').value || '').trim();
+    const ta = document.getElementById('rvText');
+    if (text.length < 8) { ta.style.borderColor = 'var(--pink)'; ta.focus(); return; }
+    const author = (document.getElementById('rvAuthor').value || '').trim() || 'Покупатель';
+    const tags = [...document.querySelectorAll('#rvTags .rv-tag.on')].map(t => t.dataset.tag);
+    store.addReview({
+      productId: prod.id, productName: prod.name,
+      author, rating: selRating, text, tags,
+    });
+    $rvBody.innerHTML = successHTML();
+  };
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') window.closeReviewModal(); });
+
+  // ─── Рендер одобренных отзывов в начало списка ───
+  function renderApprovedReviews() {
+    if (!store || !prod) return;
+    const list = document.querySelector('.reviews-list');
+    if (!list) return;
+    const approved = store.getApprovedReviews(prod.id);
+    if (!approved.length) return;
+    const init = s => s.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    const html = approved.map(r => {
+      const stars = '★★★★★'.slice(0, r.rating) + '☆☆☆☆☆'.slice(0, 5 - r.rating);
+      const tags = (r.tags && r.tags.length) ? `<div class="review-tags">${r.tags.map(t => `<span class="review-tag">${escapeHTML(t)}</span>`).join('')}</div>` : '';
+      return `<article class="review">
+        <div class="review-head">
+          <div class="review-author">
+            <div class="review-avatar">${escapeHTML(init(r.author || 'П'))}</div>
+            <div>
+              <div class="review-name">${escapeHTML(r.author || 'Покупатель')}</div>
+              <div class="review-meta">${escapeHTML(r.date || '')}<span class="verified">✓ Покупка подтверждена</span></div>
+            </div>
+          </div>
+          <div class="review-stars">${stars}</div>
+        </div>
+        <p class="review-text">${escapeHTML(r.text)}</p>
+        ${tags}
+      </article>`;
+    }).join('');
+    list.insertAdjacentHTML('afterbegin', html);
+  }
+  renderApprovedReviews();
+})();
+</script>
+
+
+</body>
+</html>

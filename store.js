@@ -1,0 +1,317 @@
+/* ════════════════════════════════════════════════════════════════
+   ЛЕПЕСТОРИЯ · Общее хранилище (store.js)
+   Единый источник правды для товаров и мастер-классов.
+   Подключается админкой (admin.html), каталогом (catalog.html)
+   и страницей мастер-классов (courses.html).
+   Данные хранятся в localStorage под ключом lep_store_v1.
+   Админка пишет — витрина читает.
+═══════════════════════════════════════════════════════════════════ */
+(function (global) {
+  const KEY = 'lep_store_v1';
+
+  /* ═══ БЭКЕНД ЗАЯВОК ═══════════════════════════════════════════════
+     Заявки уходят в Telegram-бот + Google Таблицу через Google Apps Script.
+     1. Разверните backend/Code.gs (см. backend/SETUP.md).
+     2. Полученную ссылку «/exec» вставьте в BACKEND_URL ниже.
+     Пока URL пустой — заявки только сохраняются локально (для админки). */
+  const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbz3oAdCatRUBxxofDP7UQVFo1yUNgd5PeFOFOwwqhZPuHQqSTjobV4dgYOJnJMPU1H-/exec';            // напр. 'https://script.google.com/macros/s/AKfyc.../exec'
+  const BACKEND_SECRET = '';         // если задали SHARED_SECRET в Code.gs — впишите тот же текст
+
+  function sendToBackend(app){
+    if (!BACKEND_URL) return;
+    try {
+      const payload = Object.assign({}, app, {
+        secret: BACKEND_SECRET,
+        source: (typeof location !== 'undefined' ? location.pathname.split('/').pop() : '') || 'site',
+      });
+      fetch(BACKEND_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      }).catch(function(err){ console.warn('LepStore: заявка не доставлена на бэкенд', err); });
+    } catch(e){ console.warn('LepStore: ошибка отправки на бэкенд', e); }
+  }
+
+  /* ─── Почты администраторов: вход с такой почтой ведёт в админ-панель ─── */
+  const ADMIN_EMAILS = ['usachev-artem@bk.ru'];
+
+  /* ─── ТАКСОНОМИЯ ФИЛЬТРОВ (общая для админки и каталога) ─── */
+  const FILTERS = {
+    // value — то, что хранится в товаре (cat); pill — подпись во множественном числе в каталоге
+    categories: [
+      { value: 'Авторский букет', pill: 'Авторские букеты' },
+      { value: 'Готовый букет',  pill: 'Готовые букеты' },
+      { value: 'Монобукет',      pill: 'Монобукеты' },
+      { value: 'Цветы в коробке', pill: 'В коробке' },
+      { value: 'Цветы в корзине', pill: 'В корзине' },
+      { value: 'Комнатные растения', pill: 'Комнатные растения' },
+      { value: 'Сухоцветы',      pill: 'Сухоцветы' },
+      { value: 'Подарок',        pill: 'Подарки' },
+    ],
+    colors: [
+      { value: 'Розовый',   clr: '#ff7095' },
+      { value: 'Красный',   clr: '#d62828' },
+      { value: 'Белый',     clr: '#ffffff', border: true },
+      { value: 'Жёлтый',    clr: '#f4c542' },
+      { value: 'Сиреневый', clr: '#8a4d8a' },
+      { value: 'Зелёный',   clr: '#4a8a52' },
+      { value: 'Синий',     clr: '#2d5d8a' },
+      { value: 'Бежевый',   clr: '#d4a574' },
+      { value: 'Чёрный',    clr: '#1a1a1a' },
+      { value: 'Микс',      clr: 'linear-gradient(135deg, #ff7095 0%, #f4c542 50%, #8a4d8a 100%)' },
+    ],
+    occasions: ['Без повода','День рождения','Романтика','Свадьба','8 марта','14 февраля','Выписка','1 сентября','Юбилей','Извинения'],
+    sizes: [
+      { value: 'S', label: 'S · 15-25 см' },
+      { value: 'M', label: 'M · 25-40 см' },
+      { value: 'L', label: 'L · 40-60 см' },
+      { value: 'XL', label: 'XL · 60+ см' },
+    ],
+    flowers: ['Розы','Пионы','Тюльпаны','Эустома','Хризантемы','Ранункулюсы','Орхидеи','Лилии','Гипсофила','Альстромерия'],
+    styles: ['Классический','Романтичный','Минимализм','Полевой','Бохо','Винтаж'],
+  };
+
+  /* ─── КАНОНИЧЕСКИЙ СИД ТОВАРОВ ───
+     photos: массив CSS-значений background (градиент-заглушка или url('data:...')).
+     sizeCode: S/M/L/XL для фильтра размера. color/occasions/flowers/style — для фильтров. */
+  const PG = {
+    pink:'linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)', blush:'linear-gradient(135deg,#ffdbe8 0%,#ff95b5 100%)',
+    peony:'linear-gradient(135deg,#f4e5e0 0%,#d4b8a8 100%)', dark:'linear-gradient(135deg,#1a1a1a 0%,#3a2a2e 100%)',
+    field:'linear-gradient(135deg,#f0e8d8 0%,#c4b890 100%)', lilac:'linear-gradient(135deg,#e8d5dc 0%,#b88a98 100%)',
+    candle:'linear-gradient(135deg,#ffe0e6 0%,#ff8aa5 100%)', silk:'linear-gradient(135deg,#fff0f4 0%,#f4c8d4 100%)',
+    box:'linear-gradient(135deg,#ffe5ec 0%,#d484a8 100%)', eust:'linear-gradient(135deg,#f0e0e8 0%,#c898b8 100%)',
+    whisper:'linear-gradient(135deg,#f4d4d8 0%,#d48a98 100%)',
+  };
+  function p2(a,b){ return [a,b]; }
+
+  const SEED_PRODUCTS = [
+    { id:'p1', name:'Розовый рассвет', cat:'Авторский букет', price:7565, oldPrice:8900, badge:'−15%', badgeClass:'pink',
+      photos:[PG.pink,'linear-gradient(135deg,#ffd4e0 0%,#ff95a8 100%)','linear-gradient(180deg,#fff0f4 0%,#f4a8c0 100%)'], letter:'A',
+      sku:'LP-101', stock:18, status:'active', sold:142, rating:4.9, reviews:142,
+      composition:'Пионы, розы, эустома', size:'M · 28×35 см', sizeCode:'M',
+      color:'Розовый', occasions:['День рождения','Романтика'], flowers:['Пионы','Розы','Эустома'], style:'Романтичный',
+      desc:'Воздушный букет из розовых пионов, сортовых роз и эустомы. Каждый стебель отбирается флористом вручную.' },
+    { id:'p2', name:'Пионы · 25 шт', cat:'Монобукет', price:5200,
+      photos:[PG.peony,'linear-gradient(135deg,#f0d4c4 0%,#c89884 100%)','linear-gradient(135deg,#ead0c0 0%,#c8a484 100%)'], letter:'P',
+      sku:'LP-102', stock:7, status:'active', sold:89, rating:4.8, reviews:89,
+      composition:'Пионы 25 шт', size:'L · 40×45 см', sizeCode:'L',
+      color:'Розовый', occasions:['Без повода','Юбилей'], flowers:['Пионы'], style:'Классический',
+      desc:'25 свежих пионов сорта Sarah Bernhardt. Классический монобукет в крафтовой упаковке.' },
+    { id:'p3', name:'Полуночные розы', cat:'Цветы в коробке', price:12400, badge:'Хит', featured:true, ribbon:'Хит продаж', ribbonSub:'Заказывают чаще всех',
+      photos:[PG.dark,'linear-gradient(135deg,#2a1a20 0%,#4a2030 100%)','linear-gradient(135deg,#1a1014 0%,#2a1824 100%)'], letter:'M',
+      sku:'LP-103', stock:4, status:'active', sold:64, rating:5.0, reviews:64,
+      composition:'Розы чёрные 51 шт', size:'L · 35 см', sizeCode:'L',
+      color:'Чёрный', occasions:['Романтика','Извинения'], flowers:['Розы'], style:'Минимализм',
+      desc:'51 чёрная роза премиум-сорта в матовой шляпной коробке. Эффектный подарок с серьёзным характером.' },
+    { id:'p4', name:'Розовое облако', cat:'Готовый букет', price:3800,
+      photos:[PG.blush,'linear-gradient(135deg,#ffd0e0 0%,#ff80a8 100%)','linear-gradient(180deg,#ffeaf0 0%,#ffa8c0 100%)'], letter:'R',
+      sku:'LP-104', stock:24, status:'active', sold:213, rating:4.7, reviews:213,
+      composition:'Розы, гипсофила, эвкалипт', size:'S · 22×28 см', sizeCode:'S',
+      color:'Розовый', occasions:['Без повода','День рождения'], flowers:['Розы','Гипсофила'], style:'Романтичный',
+      desc:'Лёгкий пастельный букет для повседневности — розовая гамма, гипсофила и эвкалипт.' },
+    { id:'p5', name:'Полевая нежность', cat:'Цветы в корзине', price:6400,
+      photos:[PG.field,'linear-gradient(135deg,#ede0c8 0%,#b8a878 100%)','linear-gradient(135deg,#f4ecd8 0%,#ccb888 100%)'], letter:'F',
+      sku:'LP-105', stock:9, status:'active', sold:56, rating:4.6, reviews:56,
+      composition:'Ромашки, васильки, лаванда', size:'M · 30×35 см', sizeCode:'M',
+      color:'Микс', occasions:['Без повода'], flowers:['Альстромерия'], style:'Полевой',
+      desc:'Полевая композиция в плетёной корзине — летнее настроение круглый год.' },
+    { id:'p6', name:'Сирень и пион', cat:'Авторский букет', price:9200, badge:'Новинка', badgeClass:'pink', isNew:true,
+      photos:[PG.lilac,'linear-gradient(135deg,#ddc4cc 0%,#a47888 100%)','linear-gradient(135deg,#f0dde4 0%,#c89aa8 100%)'], letter:'S',
+      sku:'LP-106', stock:11, status:'active', sold:31, rating:4.9, reviews:31,
+      composition:'Сирень, пионы, эвкалипт', size:'M · 32×38 см', sizeCode:'M',
+      color:'Сиреневый', occasions:['8 марта','Романтика'], flowers:['Пионы'], style:'Романтичный',
+      desc:'Весенняя композиция с сиренью, пионами и зеленью. Сезонная новинка от наших флористов.' },
+    { id:'p7', name:'Аромасвеча «Сад»', cat:'Подарок', price:1800,
+      photos:[PG.candle,'linear-gradient(135deg,#fde0d4 0%,#f4a888 100%)','linear-gradient(135deg,#ffefdc 0%,#f4b888 100%)'], letter:'C',
+      sku:'LP-107', stock:42, status:'active', sold:78, rating:4.8, reviews:78,
+      composition:'Соевый воск, натуральные масла', size:'200 мл', sizeCode:'S',
+      color:'Бежевый', occasions:['Без повода'], flowers:[], style:'Минимализм',
+      desc:'Соевая свеча с нотами розы, ландыша и зелёных листьев. Время горения 40 часов.' },
+    { id:'p8', name:'Утренний шёлк', cat:'Авторский букет', price:8900,
+      photos:[PG.silk,'linear-gradient(135deg,#ffe8ee 0%,#eab0c4 100%)','linear-gradient(135deg,#fff4f8 0%,#f8d0dc 100%)'], letter:'U',
+      sku:'LP-108', stock:6, status:'active', sold:67, rating:4.8, reviews:67,
+      composition:'Розы, фрезии, ранункулюсы', size:'M · 28×34 см', sizeCode:'M',
+      color:'Розовый', occasions:['Романтика','Свадьба'], flowers:['Розы','Ранункулюсы'], style:'Романтичный',
+      desc:'Шёлковый букет в нежных персиково-розовых тонах. Идеален к утреннему свету.' },
+    { id:'p9', name:'Тюльпаны · 51 шт', cat:'Монобукет', price:4400, oldPrice:5200, badge:'−15%', badgeClass:'pink',
+      photos:['linear-gradient(135deg,#ffd8e0 0%,#ff95a8 100%)','linear-gradient(135deg,#ffe0e8 0%,#ffa0b8 100%)','linear-gradient(135deg,#ffd0dc 0%,#ff8aa0 100%)'], letter:'T',
+      sku:'LP-109', stock:5, status:'active', sold:104, rating:4.9, reviews:104,
+      composition:'Тюльпаны розовые 51 шт', size:'M · 35 см', sizeCode:'M',
+      color:'Розовый', occasions:['8 марта','14 февраля'], flowers:['Тюльпаны'], style:'Классический',
+      desc:'51 свежий розовый тюльпан в крафтовой упаковке. Гимн весне.' },
+    { id:'p10', name:'Pink Box S', cat:'Цветы в коробке', price:5900,
+      photos:[PG.box,'linear-gradient(135deg,#ffd8e4 0%,#c478a0 100%)','linear-gradient(135deg,#ffe0e8 0%,#c882a4 100%)'], letter:'B',
+      sku:'LP-110', stock:9, status:'active', sold:92, rating:4.7, reviews:92,
+      composition:'Розы 25 шт', size:'S · 18×20 см', sizeCode:'S',
+      color:'Розовый', occasions:['День рождения','Романтика'], flowers:['Розы'], style:'Классический',
+      desc:'Компактная коробка с розами в пастельной гамме.' },
+    { id:'p11', name:'Эустома и розы', cat:'Готовый букет', price:4200, badge:'Хит',
+      photos:[PG.eust,'linear-gradient(135deg,#e8d4dc 0%,#b884a8 100%)','linear-gradient(135deg,#f4e4ec 0%,#d0a0c0 100%)'], letter:'E',
+      sku:'LP-111', stock:16, status:'active', sold:145, rating:4.8, reviews:145,
+      composition:'Эустома, розы, гипсофила', size:'M · 26×32 см', sizeCode:'M',
+      color:'Сиреневый', occasions:['Без повода','День рождения'], flowers:['Эустома','Розы','Гипсофила'], style:'Винтаж',
+      desc:'Классическое сочетание эустомы и кустовой розы в винтажной упаковке.' },
+    { id:'p12', name:'Шёпот сада', cat:'Авторский букет', price:14800, featured:true, ribbon:'Премиум', ribbonSub:'Авторский эксклюзив',
+      photos:[PG.whisper,'linear-gradient(135deg,#ecc8cc 0%,#c87a88 100%)','linear-gradient(135deg,#f8dce0 0%,#d894a0 100%)'], letter:'W',
+      sku:'LP-112', stock:3, status:'active', sold:24, rating:5.0, reviews:28,
+      composition:'Пионы, розы, орхидеи, эвкалипт', size:'XL · 45×55 см', sizeCode:'XL',
+      color:'Микс', occasions:['Свадьба','Юбилей'], flowers:['Пионы','Розы','Орхидеи'], style:'Классический',
+      desc:'Премиальный авторский букет на 30+ стеблей. Эквадорские розы, сезонные акценты и фирменная упаковка.' },
+  ];
+
+  /* ─── СИД МАСТЕР-КЛАССОВ ─── */
+  const SEED_MASTERCLASSES = [
+    { id:'m1', date:'2026-06-12', title:'Свадебный <em>букет</em> от А до Я', tag:'Свадебная', tagClass:'pink', time:'11:00', duration:'6 часов', master:'Елена Смирнова', masterInit:'ЕС', location:'Москва', price:8900, spots:3, featured:true, level:'Средний', status:'active', desc:'Букет невесты, бутоньерки, техника каскада. Забираете готовую работу домой.' },
+    { id:'m2', date:'2026-06-14', title:'Интерьерная флористика', tag:'Сезонная', tagClass:'', time:'15:00', duration:'3 часа', master:'Анна Белова', masterInit:'АБ', location:'Москва', price:5500, spots:5, featured:false, level:'Старт', status:'active', desc:'Композиция для дома в вазе. Сезонные цветы, баланс формы и цвета.' },
+    { id:'m3', date:'2026-06-18', title:'Сухоцветы <em>и стиль</em>', tag:'Тренды', tagClass:'pink', time:'12:00', duration:'4 часа', master:'Ольга Иванова', masterInit:'ОИ', location:'Москва', price:4200, spots:2, featured:false, level:'Старт', status:'active', desc:'Долговечная композиция из сухоцветов и пампасной травы.' },
+    { id:'m4', date:'2026-06-18', title:'Бизнес флориста: основы', tag:'Онлайн', tagClass:'dark', time:'19:00', duration:'2 часа', master:'А. Петров', masterInit:'АП', location:'Zoom', price:3500, spots:12, featured:false, level:'Про', status:'active', desc:'Юнит-экономика, закупки, ценообразование. Вебинар с разбором кейсов.' },
+    { id:'m5', date:'2026-06-21', title:'Цветочная композиция', tag:'Старт', tagClass:'', time:'12:00', duration:'3 часа', master:'Мария Соколова', masterInit:'МС', location:'Москва', price:4800, spots:7, featured:false, level:'Старт', status:'active', desc:'Первый букет с нуля: спираль, упаковка, уход.' },
+    { id:'m6', date:'2026-06-25', title:'Свадебный букет: интенсив', tag:'Свадебная', tagClass:'pink', time:'10:00', duration:'8 часов', master:'Елена Смирнова', masterInit:'ЕС', location:'Москва', price:12000, spots:5, featured:true, level:'Средний', status:'active', desc:'Полный день погружения: 3 разных букета и оформление президиума.' },
+    { id:'m7', date:'2026-06-28', title:'Сухоцветы и эвкалипт', tag:'Тренды', tagClass:'', time:'15:00', duration:'3 часа', master:'Ольга Иванова', masterInit:'ОИ', location:'Москва', price:5200, spots:4, featured:false, level:'Старт', status:'active', desc:'Модная зелёно-бежевая палитра. Венок или настольная композиция на выбор.' },
+    { id:'m8', date:'2026-07-03', title:'Флористика <em>с нуля</em>', tag:'Старт', tagClass:'', time:'11:00', duration:'4 часа', master:'Анна Белова', masterInit:'АБ', location:'Москва', price:6500, spots:6, featured:false, level:'Старт', status:'active', desc:'Базовый мастер-класс для новичков. Инструменты, техники, первый букет.' },
+    { id:'m9', date:'2026-07-05', title:'Бизнес флориста: <em>модуль 2</em>', tag:'Онлайн', tagClass:'dark', time:'19:00', duration:'2 часа', master:'А. Петров', masterInit:'АП', location:'Zoom', price:3500, spots:18, featured:false, level:'Про', status:'active', desc:'Маркетинг и продвижение цветочного магазина. Соцсети, реклама, удержание.' },
+  ];
+
+  /* ─── СИД АКЦИЙ И СКИДОК ───
+     theme: pink / dark / soft / outline — оформление карточки.
+     badge — крупная плашка скидки; href — куда ведёт «Подробнее/Активировать». */
+  const SEED_PROMOS = [
+    { id:'pr1', badge:'−25%', kicker:'Новым клиентам', title:'Скидка на первый заказ', desc:'Дарим 25% на первый букет из каталога. Промокод применяется автоматически при оформлении.', code:'FIRST25', until:'до 31 июля 2026', theme:'pink', href:'catalog.html', status:'active' },
+    { id:'pr2', badge:'−20%', kicker:'Каждые выходные', title:'Букеты выходного дня', desc:'Пятница, суббота и воскресенье — минус 20% на любой готовый букет от 3 500 ₽.', code:'WEEKEND', until:'постоянно', theme:'dark', href:'catalog.html', status:'active' },
+    { id:'pr3', badge:'0 ₽', kicker:'Доставка', title:'Бесплатная доставка от 6 000 ₽', desc:'Привезём заказ по Москве в пределах МКАД бесплатно, если сумма корзины больше 6 000 ₽.', code:'', until:'постоянно', theme:'soft', href:'delivery.html', status:'active' },
+    { id:'pr4', badge:'−10%', kicker:'Подписка', title:'Цветы по подписке выгоднее', desc:'Оформите регулярную доставку букетов и платите на 10% меньше обычной цены — каждую неделю.', code:'', until:'постоянно', theme:'soft', href:'subscription.html', status:'active' },
+    { id:'pr5', badge:'2-й −50%', kicker:'Праздники', title:'Второй букет за полцены', desc:'Заказываете два букета — на второй скидка 50%. Идеально, чтобы поздравить сразу двоих.', code:'PLUSONE', until:'до 8 марта 2027', theme:'pink', href:'catalog.html', status:'active' },
+  ];
+
+  function clone(x){ return JSON.parse(JSON.stringify(x)); }
+  function defaults(){ return { products: clone(SEED_PRODUCTS), masterclasses: clone(SEED_MASTERCLASSES), promos: clone(SEED_PROMOS) }; }
+
+  function load(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if(!saved) return defaults();
+      const base = defaults();
+      // Берём сохранённые массивы, если они есть; иначе — сид.
+      return {
+        products: Array.isArray(saved.products) ? saved.products : base.products,
+        masterclasses: Array.isArray(saved.masterclasses) ? saved.masterclasses : base.masterclasses,
+        promos: Array.isArray(saved.promos) ? saved.promos : base.promos,
+      };
+    } catch(e){ return defaults(); }
+  }
+  function persist(data){
+    try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+    catch(e){ console.warn('LepStore: не удалось сохранить', e); return false; }
+  }
+
+  const LepStore = {
+    KEY, FILTERS, ADMIN_EMAILS,
+    SEED_PRODUCTS, SEED_MASTERCLASSES,
+
+    getAll(){ return load(); },
+    save(data){ return persist(data); },
+
+    getProducts(){ return load().products; },
+    setProducts(arr){ const d = load(); d.products = arr; return persist(d); },
+
+    getMasterclasses(){ return load().masterclasses; },
+    setMasterclasses(arr){ const d = load(); d.masterclasses = arr; return persist(d); },
+
+    getPromos(){ return load().promos; },
+    getActivePromos(){ return load().promos.filter(p => p.status !== 'hidden'); },
+    setPromos(arr){ const d = load(); d.promos = arr; return persist(d); },
+
+    reset(){ try { localStorage.removeItem(KEY); } catch(e){} return defaults(); },
+
+    /* Группировка мастер-классов по дате ISO — для календаря courses.html */
+    getEventsByDate(){
+      const out = {};
+      load().masterclasses
+        .filter(m => m.status !== 'hidden')
+        .forEach(m => { (out[m.date] = out[m.date] || []).push(m); });
+      // сортировка внутри дня по времени
+      Object.values(out).forEach(list => list.sort((a,b)=> (a.time||'').localeCompare(b.time||'')));
+      return out;
+    },
+
+    /* Видимые на витрине товары (опубликованные) */
+    getPublishedProducts(){ return load().products.filter(p => p.status !== 'hidden'); },
+
+    /* ─── ЗАЯВКИ С ФОРМ → «входящие» для админки ───
+       Формы (подписка/опт/1-клик) кладут заявку сюда (ключ lep_inbox_v1).
+       Админка при загрузке забирает их в свой раздел «Заявки» и очищает очередь. */
+    submitApplication(app){
+      try {
+        const KEY_IN = 'lep_inbox_v1';
+        const arr = JSON.parse(localStorage.getItem(KEY_IN)) || [];
+        const now = new Date();
+        const date = now.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
+        arr.unshift(Object.assign({
+          id: 'z' + now.getTime(),
+          type: 'Заявка', name: '', contact: '', phone: '', email: '',
+          message: '', status: 'new', date, ts: now.getTime(),
+        }, app));
+        localStorage.setItem(KEY_IN, JSON.stringify(arr));
+        sendToBackend(arr[0]);   // → Telegram + Google Таблица
+        return true;
+      } catch(e){
+        console.warn('LepStore: заявка не сохранена локально', e);
+        sendToBackend(app);      // всё равно пробуем отправить на бэкенд
+        return false;
+      }
+    },
+    getInbox(){ try { return JSON.parse(localStorage.getItem('lep_inbox_v1')) || []; } catch(e){ return []; } },
+    clearInbox(){ try { localStorage.removeItem('lep_inbox_v1'); } catch(e){} },
+
+    /* ─── ОТЗЫВЫ (ключ lep_reviews_v1) ───
+       Покупатель оставляет отзыв со страницы товара → статус 'pending'.
+       Админка модерирует: 'approved' показывается на витрине, 'rejected' скрыт. */
+    REVIEWS_KEY: 'lep_reviews_v1',
+    getReviews(){ try { return JSON.parse(localStorage.getItem('lep_reviews_v1')) || []; } catch(e){ return []; } },
+    setReviews(arr){ try { localStorage.setItem('lep_reviews_v1', JSON.stringify(arr)); return true; } catch(e){ return false; } },
+    addReview(r){
+      const arr = this.getReviews();
+      const now = new Date();
+      arr.unshift(Object.assign({
+        id: 'rv' + now.getTime(),
+        productId: '', productName: '', author: 'Покупатель',
+        rating: 5, text: '', tags: [],
+        date: now.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' }),
+        ts: now.getTime(), status: 'pending', verified: true,
+      }, r));
+      this.setReviews(arr);
+      return true;
+    },
+    setReviewStatus(id, status){
+      const arr = this.getReviews();
+      const r = arr.find(x => x.id === id);
+      if(r){ r.status = status; this.setReviews(arr); }
+      return !!r;
+    },
+    deleteReview(id){ this.setReviews(this.getReviews().filter(r => r.id !== id)); },
+    getApprovedReviews(productId){ return this.getReviews().filter(r => r.status === 'approved' && r.productId === productId); },
+    getPendingReviews(){ return this.getReviews().filter(r => r.status === 'pending'); },
+
+    /* ─── АККАУНТ / ПОКУПКИ (ключ lep_account_v1, общий с кабинетом) ───
+       Отзыв можно оставить только на купленный товар: проверяем authed + список purchases. */
+    ACCOUNT_KEY: 'lep_account_v1',
+    getAccount(){ try { return JSON.parse(localStorage.getItem('lep_account_v1')) || null; } catch(e){ return null; } },
+    isAuthed(){ const a = this.getAccount(); return !!(a && a.authed); },
+    hasPurchased(productId){
+      const a = this.getAccount();
+      if(!a || !a.authed) return false;
+      return Array.isArray(a.purchases) && a.purchases.includes(productId);
+    },
+    addPurchases(ids){
+      try {
+        const a = this.getAccount(); if(!a) return false;
+        a.purchases = Array.from(new Set([...(a.purchases || []), ...ids]));
+        localStorage.setItem('lep_account_v1', JSON.stringify(a));
+        return true;
+      } catch(e){ return false; }
+    },
+  };
+
+  global.LepStore = LepStore;
+})(window);

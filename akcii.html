@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Акции и скидки — Лепестория</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<script src="store.js" defer></script>
+<script src="site-chrome.js" defer></script>
+<script src="cart.js" defer></script>
+<style>
+  /* ─── ПРОМО-СЕТКА ─── */
+  .promos-wrap { max-width: 1640px; margin: 0 auto; padding: 0 48px; }
+  .promos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .promo-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--gray-200, #e7e7e7);
+    background: var(--white, #fff);
+    padding: 40px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s;
+  }
+  .promo-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.08); }
+  .promo-card.theme-pink { background: var(--pink, #ff2d6b); border-color: var(--pink, #ff2d6b); color: #fff; }
+  .promo-card.theme-dark { background: var(--black, #0a0a0a); border-color: var(--black, #0a0a0a); color: #fff; }
+  .promo-card.theme-soft { background: var(--pink-soft, #fff0f4); border-color: transparent; }
+  .promo-bgword {
+    position: absolute; right: -30px; bottom: -70px;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 260px; line-height: 0.7; pointer-events: none;
+    color: rgba(0,0,0,0.04);
+  }
+  .promo-card.theme-pink .promo-bgword, .promo-card.theme-dark .promo-bgword { color: rgba(255,255,255,0.08); }
+  .promo-card > * { position: relative; z-index: 2; }
+  .promo-badge {
+    align-self: flex-start;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--black, #0a0a0a);
+    color: #fff;
+  }
+  .promo-card.theme-pink .promo-badge { background: #fff; color: var(--pink, #ff2d6b); }
+  .promo-card.theme-dark .promo-badge { background: var(--pink, #ff2d6b); color: #fff; }
+  .promo-card.theme-soft .promo-badge { background: var(--pink, #ff2d6b); color: #fff; }
+  .promo-kicker {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 12px; opacity: 0.7;
+  }
+  .promo-card.theme-pink .promo-kicker, .promo-card.theme-dark .promo-kicker { opacity: 0.85; }
+  .promo-title {
+    font-weight: 700; font-size: 26px; letter-spacing: -0.02em;
+    line-height: 1.15; margin-bottom: 12px;
+  }
+  .promo-desc { font-size: 15px; line-height: 1.65; opacity: 0.82; max-width: 460px; margin-bottom: 24px; }
+  .promo-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .promo-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .promo-code {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 13px;
+    letter-spacing: 0.08em; padding: 8px 14px; border-radius: 8px;
+    border: 1px dashed currentColor;
+  }
+  .promo-code span { opacity: 0.6; font-weight: 500; letter-spacing: 0.04em; }
+  .promo-until { font-size: 13px; opacity: 0.7; }
+  .promo-go {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 14px; letter-spacing: 0.02em;
+    padding: 13px 24px; border-radius: 999px;
+    background: var(--black, #0a0a0a); color: #fff;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .promo-go:hover { transform: translateX(2px); }
+  .promo-card.theme-pink .promo-go { background: #fff; color: var(--pink, #ff2d6b); }
+  .promo-card.theme-dark .promo-go { background: var(--pink, #ff2d6b); color: #fff; }
+  .promo-go svg { width: 15px; height: 15px; }
+  @media (max-width: 900px) {
+    .promos-grid { grid-template-columns: 1fr; }
+    .promos-wrap { padding: 0 20px; }
+    .promo-card { padding: 30px 24px 26px; min-height: 0; }
+    .promo-badge { font-size: 30px; }
+    .promo-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body data-page="akcii">
+
+<div id="lep-header"></div>
+
+<section class="page-hero">
+  <div class="page-hero-word">%</div>
+  <div class="container">
+    <nav class="crumbs"><a href="index.html">Главная</a> / <span>Акции и скидки</span></nav>
+    <div class="section-label">Выгодно</div>
+    <h1>Акции<br/>и <em>скидки</em></h1>
+    <p>Актуальные предложения месяца: скидки на первый заказ, выходные дни, подписку и сезонные акции. Промокоды применяются автоматически при оформлении.</p>
+  </div>
+</section>
+
+<div class="page-body">
+  <div class="promos-wrap">
+    <div class="promos-grid" id="promosGrid"></div>
+  </div>
+
+  <div class="prose" style="margin-top:72px;">
+    <h2>Как воспользоваться <em>акцией</em></h2>
+  </div>
+  <div class="container">
+    <div class="steps">
+      <div class="step-line"><div class="n">1</div><div><h3>Выберите букет</h3><p>Добавьте подходящие позиции из каталога в корзину — акции на готовые букеты учитываются автоматически.</p></div></div>
+      <div class="step-line"><div class="n">2</div><div><h3>Введите промокод</h3><p>Если у акции есть код — впишите его в поле «Промокод» в корзине. Скидка пересчитается мгновенно.</p></div></div>
+      <div class="step-line"><div class="n">3</div><div><h3>Оформите заказ</h3><p>Проверьте итоговую сумму и оформите доставку. Несколько акций могут суммироваться по условиям.</p></div></div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:64px;">
+    <div class="section-label" style="margin-bottom:16px;">Условия</div>
+    <h2 style="margin-top:0;">Частые <em>вопросы</em></h2>
+  </div>
+  <div class="faq" id="faq">
+    <div class="faq-item open">
+      <button class="faq-q" onclick="toggleFaq(this)">Можно ли использовать несколько акций сразу?<span class="faq-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Скидка на первый заказ не суммируется с другими промокодами. Бесплатная доставка и сезонные акции применяются вместе с базовыми скидками каталога.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Как долго действует промокод?<span class="faq-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Срок действия указан на карточке каждой акции. Постоянные предложения — например, выходного дня — действуют без ограничения по дате.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Действуют ли акции на оптовые заказы?<span class="faq-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Для оптовых клиентов действует отдельная система цен и скидок по объёму. Подробности — на странице <a href="opt.html">оптовой продажи</a>.</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="page-cta">
+  <div class="container">
+    <div class="page-cta-inner">
+      <div>
+        <h2>Готовы <em>выбрать букет?</em></h2>
+        <p>Загляните в каталог — скидки уже учтены в цене подходящих позиций.</p>
+      </div>
+      <div class="page-cta-actions">
+        <a href="catalog.html" class="btn btn-pink">В каталог →</a>
+        <a href="subscription.html" class="btn btn-ghost">Оформить подписку</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="lep-footer"></div>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const ans = item.querySelector('.faq-a');
+  const open = item.classList.contains('open');
+  document.querySelectorAll('#faq .faq-item.open').forEach(o => {
+    if (o !== item) { o.classList.remove('open'); const a = o.querySelector('.faq-a'); if (a) a.style.maxHeight = null; }
+  });
+  if (open) { item.classList.remove('open'); ans.style.maxHeight = null; }
+  else { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+}
+
+function renderPromos() {
+  const grid = document.getElementById('promosGrid');
+  if (!grid || !window.LepStore) return;
+  const promos = LepStore.getActivePromos();
+  const esc = s => (s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  grid.innerHTML = promos.map(p => {
+    const code = p.code ? `<div class="promo-code"><span>Промокод</span>${esc(p.code)}</div>` : '';
+    return `<a class="promo-card theme-${p.theme || 'soft'}" href="${esc(p.href || 'catalog.html')}">
+      <div class="promo-bgword">${esc((p.badge || '%').replace(/[^0-9%]/g, '').slice(0,3) || '%')}</div>
+      <div class="promo-badge">${esc(p.badge || '')}</div>
+      <div class="promo-kicker">${esc(p.kicker || 'Акция')}</div>
+      <div class="promo-title">${esc(p.title || '')}</div>
+      <p class="promo-desc">${esc(p.desc || '')}</p>
+      <div class="promo-foot">
+        <div class="promo-meta">
+          ${code}
+          <span class="promo-until">${esc(p.until || '')}</span>
+        </div>
+        <span class="promo-go">Подробнее
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>`;
+  }).join('');
+}
+
+window.addEventListener('load', () => {
+  renderPromos();
+  const first = document.querySelector('#faq .faq-item.open .faq-a');
+  if (first) first.style.maxHeight = first.scrollHeight + 'px';
+});
+window.addEventListener('lep-chrome-ready', renderPromos);
+</script>
+</body>
+</html>

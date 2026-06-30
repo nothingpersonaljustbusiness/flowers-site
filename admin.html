@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лепестория — Админ-панель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ════════ SIDEBAR ════════ -->
+  <aside class="side">
+    <div class="side-brand">
+      <svg class="side-mark" viewBox="0 0 32 32" fill="none">
+        <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ff2d6b" stroke-width="1.4"/>
+        <path d="M16 6V26M8 16H24M10 10L22 22M22 10L10 22" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2" fill="#ff2d6b"/>
+      </svg>
+      <div>
+        <div class="side-logo">Лепестория</div>
+        <div class="side-logo-sub">Админ-панель</div>
+      </div>
+    </div>
+
+    <nav class="side-nav" id="sideNav">
+      <div class="side-section">Управление</div>
+      <button class="side-item active" data-panel="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Дашборд</button>
+      <button class="side-item" data-panel="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Заказы<span class="count" id="navOrdersCount">0</span></button>
+      <button class="side-item" data-panel="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5A4.5 4.5 0 0 0 12 7.5z"/><path d="M12 7.5V3M12 16.5V21M7.5 12H3M16.5 12H21M8.8 8.8 5.6 5.6M15.2 8.8l3.2-3.2M8.8 15.2l-3.2 3.2M15.2 15.2l3.2 3.2"/></svg>Товары и цветы<span class="count" id="navProdCount">0</span></button>
+      <button class="side-item" data-panel="masterclasses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Мастер-классы<span class="count" id="navMCCount">0</span></button>
+      <button class="side-item" data-panel="applications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Заявки<span class="count" id="navAppsCount">0</span></button>
+      <button class="side-item" data-panel="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m9 10 1.5 1.5L14 8"/></svg>Отзывы<span class="count" id="navReviewsCount">0</span></button>
+      <button class="side-item" data-panel="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Клиенты<span class="count" id="navClientsCount">0</span></button>
+
+      <div class="side-section">Прочее</div>
+      <a class="side-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Открыть сайт</a>
+      <button class="side-item" onclick="resetData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.5"/><path d="M21 4v5h-5"/></svg>Сбросить демо</button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-user">
+        <div class="side-avatar">ЕФ</div>
+        <div>
+          <div class="side-user-name">Екатерина Ф.</div>
+          <div class="side-user-role">Администратор</div>
+        </div>
+        <a class="side-logout" href="account.html" title="Выйти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" onclick="closeSidebar()"></div>
+
+  <!-- ════════ MAIN ════════ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <div class="topbar-title">Лепестория · <b id="crumb">Дашборд</b></div>
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Поиск по заказам, товарам, клиентам…" oninput="document.getElementById('orderSearchInput').value=this.value;document.getElementById('prodSearchInput').value=this.value;document.getElementById('clientSearchInput').value=this.value;orderSearch=prodSearch=clientSearch=this.value;renderOrders();renderProducts();renderClients();">
+      </div>
+      <button class="topbar-act" title="Уведомления"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="ping" id="topbarPing"></span></button>
+    </header>
+
+    <main class="content">
+
+      <!-- ─── DASHBOARD ─── -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Добрый день, <em>Екатерина</em></h1>
+            <p class="page-sub">Сводка по магазину на сегодня · 9 июня 2026</p>
+          </div>
+          <button class="btn btn-pink" onclick="goPanel('products');openProduct()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Добавить товар</button>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ic pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V4h6a4 4 0 0 1 0 8H7M5 14h7"/></svg></div><span class="kpi-trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>18%</span></div>
+            <div class="kpi-val" id="kpiRevenue">—</div><div class="kpi-label">Выручка за период</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><span class="kpi-trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>6%</span></div>
+            <div class="kpi-val" id="kpiOrders">—</div><div class="kpi-label">Активных заказов</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="kpi-trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>12%</span></div>
+            <div class="kpi-val" id="kpiClients">—</div><div class="kpi-label" id="kpiClientsSub">клиентов в базе</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div class="kpi-ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div><span class="kpi-trend down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span></div>
+            <div class="kpi-val" id="kpiApps">—</div><div class="kpi-label">Новых заявок</div>
+          </div>
+        </div>
+
+        <div class="dash-2">
+          <div class="card">
+            <div class="block-head"><h3>Выручка по дням недели</h3><span class="block-link" onclick="goPanel('orders')">Все заказы →</span></div>
+            <div class="chart"><div class="chart-bars" id="dashChart"></div></div>
+            <div class="block-head" style="border-top:1px solid var(--gray-200)"><h3>Последние заказы</h3></div>
+            <div class="table-wrap" style="border:none">
+              <table class="tbl"><tbody id="dashOrders"></tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="block-head"><h3>Хиты продаж</h3><span class="block-link" onclick="goPanel('products')">Все товары →</span></div>
+            <div class="toplist" id="dashTop"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── ORDERS ─── -->
+      <section class="panel" id="panel-orders">
+        <div class="page-head">
+          <div><h1 class="page-title">Заказы</h1><p class="page-sub">Управление заказами и статусами доставки</p></div>
+        </div>
+        <div class="toolbar">
+          <div class="filters" id="orderFilters">
+            <button class="filter active" data-f="all">Все <span class="fc">0</span></button>
+            <button class="filter" data-f="active">Активные <span class="fc">0</span></button>
+            <button class="filter" data-f="new">Новые <span class="fc">0</span></button>
+            <button class="filter" data-f="assembling">Собираются <span class="fc">0</span></button>
+            <button class="filter" data-f="delivery">В пути <span class="fc">0</span></button>
+            <button class="filter" data-f="done">Доставлены <span class="fc">0</span></button>
+            <button class="filter" data-f="cancelled">Отменены <span class="fc">0</span></button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="toolbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="orderSearchInput" placeholder="Заказ, имя, телефон…">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Заказ</th><th>Клиент</th><th>Дата</th><th>Канал</th><th>Сумма</th><th>Статус</th><th></th></tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── PRODUCTS ─── -->
+      <section class="panel" id="panel-products">
+        <div class="page-head">
+          <div><h1 class="page-title">Товары и цветы <em id="prodCount">0</em></h1><p class="page-sub">Каталог букетов, монобукетов и подарков</p></div>
+          <button class="btn btn-pink" onclick="openProduct()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Добавить товар</button>
+        </div>
+        <div class="toolbar">
+          <div class="filters" id="prodFilters">
+            <button class="filter active" data-f="all">Все</button>
+            <button class="filter" data-f="active">Опубликованы</button>
+            <button class="filter" data-f="hidden">Скрыты</button>
+            <button class="filter" data-f="low">Заканчиваются</button>
+            <button class="filter" data-f="Авторский букет">Авторские</button>
+            <button class="filter" data-f="Монобукет">Монобукеты</button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="toolbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="prodSearchInput" placeholder="Название, артикул…">
+          </div>
+          <div class="seg" id="prodViewSeg">
+            <button class="active" data-view="grid">Сетка</button>
+            <button data-view="table">Список</button>
+          </div>
+        </div>
+        <div class="prod-grid" id="prodGrid"></div>
+        <div class="table-wrap" id="prodTableWrap" style="display:none">
+          <table class="tbl">
+            <thead><tr><th>Товар</th><th>Категория</th><th>Цена</th><th>Остаток</th><th>Продажи</th><th></th></tr></thead>
+            <tbody id="prodBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── MASTERCLASSES ─── -->
+      <section class="panel" id="panel-masterclasses">
+        <div class="page-head">
+          <div><h1 class="page-title">Мастер-классы</h1><p class="page-sub">Расписание занятий — опубликованные появляются в календаре на сайте</p></div>
+          <button class="btn btn-pink" onclick="openMC()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Добавить мастер-класс</button>
+        </div>
+        <div class="toolbar">
+          <div class="filters" id="mcFilters">
+            <button class="filter active" data-f="upcoming">Предстоящие <span class="fc">0</span></button>
+            <button class="filter" data-f="all">Все <span class="fc">0</span></button>
+            <button class="filter" data-f="past">Прошедшие <span class="fc">0</span></button>
+            <button class="filter" data-f="hidden">Скрытые <span class="fc">0</span></button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <a class="btn btn-ghost btn-sm" href="courses.html" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>Календарь на сайте</a>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Дата</th><th>Занятие</th><th>Время</th><th>Уровень</th><th>Цена</th><th>Места</th><th></th></tr></thead>
+            <tbody id="mcBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── APPLICATIONS ─── -->
+      <section class="panel" id="panel-applications">
+        <div class="page-head">
+          <div><h1 class="page-title">Заявки</h1><p class="page-sub">Опт, мастер-классы, свадьбы и обращения с сайта</p></div>
+        </div>
+        <div class="toolbar">
+          <div class="filters" id="appFilters">
+            <button class="filter active" data-f="all">Все <span class="fc">0</span></button>
+            <button class="filter" data-f="new">Новые <span class="fc">0</span></button>
+            <button class="filter" data-f="progress">В работе <span class="fc">0</span></button>
+            <button class="filter" data-f="closed">Закрыты <span class="fc">0</span></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Тип</th><th>Заявитель</th><th>Телефон</th><th>Сообщение</th><th>Статус</th><th>Дата</th></tr></thead>
+            <tbody id="appsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── REVIEWS ─── -->
+      <section class="panel" id="panel-reviews">
+        <div class="page-head">
+          <div><h1 class="page-title">Отзывы</h1><p class="page-sub">Модерация отзывов покупателей — одобрите, чтобы опубликовать на сайте</p></div>
+        </div>
+        <div class="toolbar">
+          <div class="filters" id="reviewFilters">
+            <button class="filter active" data-f="pending">На модерации <span class="fc">0</span></button>
+            <button class="filter" data-f="approved">Опубликованы <span class="fc">0</span></button>
+            <button class="filter" data-f="rejected">Отклонены <span class="fc">0</span></button>
+            <button class="filter" data-f="all">Все <span class="fc">0</span></button>
+          </div>
+        </div>
+        <div id="reviewsBody"></div>
+      </section>
+
+      <!-- ─── CLIENTS ─── -->
+      <section class="panel" id="panel-clients">
+        <div class="page-head">
+          <div><h1 class="page-title">Клиенты</h1><p class="page-sub">База клиентов: розница, B2B и подписки</p></div>
+        </div>
+        <div class="toolbar">
+          <div class="filters" id="clientFilters">
+            <button class="filter active" data-f="all">Все <span class="fc">0</span></button>
+            <button class="filter" data-f="VIP">VIP <span class="fc">0</span></button>
+            <button class="filter" data-f="B2B">B2B <span class="fc">0</span></button>
+            <button class="filter" data-f="Постоянный">Постоянные <span class="fc">0</span></button>
+            <button class="filter" data-f="Новый">Новые <span class="fc">0</span></button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="toolbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="clientSearchInput" placeholder="Имя, email, телефон…">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Клиент</th><th>Телефон</th><th>Заказов</th><th>Потрачено</th><th>Сегмент</th><th>В базе</th></tr></thead>
+            <tbody id="clientsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ════════ DRAWER ════════ -->
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div>
+      <h3 id="drawerTitle">—</h3>
+      <div class="sub" id="drawerSub"></div>
+    </div>
+    <button class="x-close" onclick="closeDrawer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="store.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

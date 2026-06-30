@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лепестория — Цветы оптом в Москве для бизнеса</title>
+<meta name="description" content="Оптовые поставки цветов в Москве: прямые контракты с фермами Эквадора, Голландии и Кении. От 50 стеблей, доставка с 6:00, персональный менеджер. Для цветочных магазинов, HoReCa и event-агентств.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --black-soft: #1a1a1a;
+  --white: #ffffff;
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f4;
+  --gray-200: #e8e8e8;
+  --gray-300: #d4d4d4;
+  --gray-400: #a3a3a3;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --pink: #ff2d6b;
+  --pink-hover: #e8245d;
+  --pink-soft: #fff0f4;
+  --pink-50: #fff7fa;
+  --container: 1640px;
+  --gutter: 48px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 400;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+img { max-width: 100%; display: block; }
+input, select, textarea { font-family: inherit; }
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ─── TOPBAR ─── */
+.topbar { background: var(--black); color: var(--white); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; height: 36px; }
+.topbar-left { display: flex; gap: 28px; align-items: center; }
+.topbar-item { display: flex; align-items: center; gap: 8px; opacity: 0.78; }
+.topbar-item span { color: var(--pink); }
+.topbar-socials { display: flex; gap: 16px; }
+.topbar-socials a { opacity: 0.65; transition: opacity 0.2s; }
+.topbar-socials a:hover { opacity: 1; color: var(--pink); }
+.topbar-socials svg { width: 16px; height: 16px; }
+
+/* ─── HEADER ─── */
+header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-200); }
+.header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; gap: 32px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; color: var(--black); }
+.logo-mark { width: 32px; height: 32px; flex-shrink: 0; }
+.nav { display: flex; justify-content: center; gap: 36px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.nav a { position: relative; padding: 6px 0; color: var(--black); transition: color 0.2s; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--pink); transition: right 0.3s ease; }
+.nav a:hover { color: var(--pink); }
+.nav a:hover::after, .nav a.active::after { right: 0; }
+.nav a.active { color: var(--pink); }
+.header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+.header-icon { width: 22px; height: 22px; cursor: pointer; color: var(--black); transition: color 0.2s; }
+.header-icon:hover { color: var(--pink); }
+.header-cta { background: var(--pink); color: var(--white); font-weight: 600; font-size: 13px; letter-spacing: 0.04em; padding: 12px 22px; border-radius: 999px; transition: background 0.2s; }
+.header-cta:hover { background: var(--pink-hover); }
+
+/* ─── BUTTONS ─── */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; font-weight: 600; font-size: 14px; letter-spacing: 0.02em; border-radius: 999px; transition: all 0.25s ease; white-space: nowrap; cursor: pointer; }
+.btn-pink { background: var(--pink); color: var(--white); }
+.btn-pink:hover { background: var(--white); color: var(--black); transform: translateY(-2px); }
+.btn-dark { background: var(--black); color: var(--white); }
+.btn-dark:hover { background: var(--pink); }
+.btn-light { background: var(--white); color: var(--black); }
+.btn-light:hover { background: var(--pink); color: var(--white); }
+.btn-outline-light { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.4); }
+.btn-outline-light:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn-ghost { color: var(--black); border: 1px solid var(--gray-300); background: var(--white); }
+.btn-ghost:hover { border-color: var(--black); }
+
+/* ─── HERO (dark B2B) ─── */
+.hero { position: relative; min-height: 660px; display: flex; align-items: center; overflow: hidden; color: var(--white); padding: 110px 0 90px; background: #0a0a0a; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(120% 100% at 80% 0%, #3a1424 0%, #1a0e14 45%, #0a0a0a 100%); }
+.hero-bg::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 80% at 85% 50%, rgba(255,45,107,0.22) 0%, transparent 70%); }
+.hero-bg-word { position: absolute; right: -4%; bottom: -16%; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(280px, 34vw, 620px); font-weight: 400; color: rgba(255,255,255,0.04); line-height: 0.8; pointer-events: none; user-select: none; }
+.hero .container { position: relative; z-index: 2; width: 100%; }
+.hero-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+.breadcrumbs { display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.04em; margin-bottom: 40px; opacity: 0; transform: translateY(12px); animation: rise 0.7s ease 0.1s forwards; }
+.breadcrumbs a { color: rgba(255,255,255,0.7); transition: color 0.2s; }
+.breadcrumbs a:hover { color: var(--white); }
+.breadcrumbs .sep { color: rgba(255,255,255,0.4); }
+.breadcrumbs .current { color: var(--white); }
+.hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--white); margin-bottom: 26px; opacity: 0; transform: translateY(16px); animation: rise 0.7s ease 0.2s forwards; }
+.hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--pink); }
+.hero-title { font-weight: 800; font-size: clamp(46px, 5.6vw, 92px); line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 28px; opacity: 0; transform: translateY(24px); animation: rise 0.9s cubic-bezier(0.4,0,0.2,1) 0.32s forwards; }
+.hero-title em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: var(--pink); }
+.hero-desc { font-size: 18px; line-height: 1.65; color: rgba(255,255,255,0.78); max-width: 520px; margin-bottom: 36px; font-weight: 300; opacity: 0; transform: translateY(18px); animation: rise 0.8s ease 0.46s forwards; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; transform: translateY(18px); animation: rise 0.8s ease 0.58s forwards; }
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.14); opacity: 0; transform: translateY(18px); animation: rise 0.8s ease 0.7s forwards; }
+.hero-stat { background: #0e0a0c; padding: 32px 28px; }
+.hero-stat-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(40px, 3.6vw, 54px); line-height: 1; color: var(--white); }
+.hero-stat-num span { color: var(--pink); }
+.hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 10px; letter-spacing: 0.02em; }
+@keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+/* ─── MARQUEE ─── */
+.marquee { overflow: hidden; border-bottom: 1px solid var(--gray-200); background: var(--white); }
+.marquee-track { display: flex; gap: 56px; padding: 26px 0; align-items: center; white-space: nowrap; width: max-content; animation: scroll-left 40s linear infinite; }
+.marquee-item { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 34px; color: var(--black); letter-spacing: -0.01em; display: flex; align-items: center; gap: 56px; }
+.marquee-item::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+@keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ─── SECTIONS ─── */
+section { padding: 120px 0; }
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; gap: 40px; }
+.section-label { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--gray-500); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--pink); }
+.section-title { font-weight: 700; font-size: clamp(36px, 4.5vw, 68px); line-height: 0.98; letter-spacing: -0.035em; color: var(--black); max-width: 760px; }
+.section-title em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: var(--pink); }
+.section-side { max-width: 380px; }
+.section-side p { font-size: 15px; color: var(--gray-500); line-height: 1.7; }
+
+/* ─── ADVANTAGES ─── */
+.adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--gray-200); border-left: 1px solid var(--gray-200); }
+.adv { padding: 44px 40px; border-right: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+.adv-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--pink-soft); display: flex; align-items: center; justify-content: center; color: var(--pink); margin-bottom: 24px; }
+.adv-icon svg { width: 24px; height: 24px; }
+.adv h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+.adv p { font-size: 15px; color: var(--gray-500); line-height: 1.65; }
+
+/* ─── PRICE LIST ─── */
+.price { background: var(--gray-50); }
+.price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.price-card { background: var(--white); border: 1px solid var(--gray-200); overflow: hidden; transition: all 0.3s; display: flex; flex-direction: column; }
+.price-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,0.08); }
+.price-img { aspect-ratio: 4/3; background-size: cover; background-position: center; position: relative; }
+.price-img-badge { position: absolute; top: 14px; left: 14px; background: var(--black); color: var(--white); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 11px; }
+.price-img-badge.season { background: var(--pink); }
+.price-body { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; }
+.price-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+.price-spec { font-size: 13px; color: var(--gray-500); margin-bottom: 20px; }
+.price-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--gray-200); }
+.price-from { font-size: 12px; color: var(--gray-500); letter-spacing: 0.04em; text-transform: uppercase; }
+.price-val { font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+.price-val .cur { font-weight: 500; font-size: 16px; }
+.price-unit { font-size: 12px; color: var(--gray-400); }
+.price-note { display: flex; align-items: center; gap: 12px; margin-top: 32px; font-size: 14px; color: var(--gray-500); }
+.price-note svg { width: 18px; height: 18px; color: var(--pink); flex-shrink: 0; }
+
+/* ─── TIERS / TERMS ─── */
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tier { border: 1px solid var(--gray-200); padding: 40px; display: flex; flex-direction: column; transition: all 0.3s; }
+.tier:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,0.08); }
+.tier.featured { background: var(--black); color: var(--white); border-color: var(--black); }
+.tier-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 34px; margin-bottom: 6px; }
+.tier-min { font-size: 14px; color: var(--gray-500); margin-bottom: 24px; }
+.tier.featured .tier-min { color: rgba(255,255,255,0.6); }
+.tier-disc { font-weight: 800; font-size: 48px; letter-spacing: -0.04em; line-height: 1; color: var(--pink); margin-bottom: 4px; }
+.tier-disc-label { font-size: 13px; color: var(--gray-500); margin-bottom: 28px; }
+.tier.featured .tier-disc-label { color: rgba(255,255,255,0.6); }
+.tier-list { list-style: none; margin-bottom: 32px; flex-grow: 1; }
+.tier-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14.5px; padding: 11px 0; border-bottom: 1px solid var(--gray-200); color: var(--gray-700); }
+.tier.featured .tier-list li { border-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+.tier-list li svg { width: 18px; height: 18px; color: var(--pink); flex-shrink: 0; margin-top: 1px; }
+.tier .btn { width: 100%; justify-content: center; }
+
+/* ─── LOGISTICS ─── */
+.logi { background: var(--black); color: var(--white); }
+.logi .section-label { color: var(--gray-400); }
+.logi .section-title { color: var(--white); }
+.logi .section-title em { color: var(--pink); }
+.logi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.logi-steps { position: relative; }
+.logi-step { display: grid; grid-template-columns: auto 1fr; gap: 28px; padding-bottom: 40px; position: relative; }
+.logi-step:last-child { padding-bottom: 0; }
+.logi-step::before { content: ''; position: absolute; left: 26px; top: 52px; bottom: -4px; width: 1px; background: rgba(255,255,255,0.15); }
+.logi-step:last-child::before { display: none; }
+.logi-step-num { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--pink); background: #0e0a0c; z-index: 2; }
+.logi-step h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.logi-step p { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+.logi-aside { background: #0e0a0c; border: 1px solid rgba(255,255,255,0.12); padding: 44px; }
+.logi-aside h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 28px; }
+.logi-farms { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+.logi-farm { padding: 20px; border: 1px solid rgba(255,255,255,0.12); }
+.logi-farm-flag { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pink); font-weight: 600; margin-bottom: 6px; }
+.logi-farm-name { font-size: 15px; color: rgba(255,255,255,0.85); }
+.logi-meta { display: flex; flex-direction: column; gap: 16px; }
+.logi-meta-item { display: flex; gap: 14px; align-items: flex-start; }
+.logi-meta-item svg { width: 20px; height: 20px; color: var(--pink); flex-shrink: 0; margin-top: 2px; }
+.logi-meta-item b { display: block; font-size: 15px; font-weight: 600; }
+.logi-meta-item span { font-size: 13.5px; color: rgba(255,255,255,0.55); }
+
+/* ─── AUDIENCE ─── */
+.aud-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.aud { position: relative; overflow: hidden; aspect-ratio: 1/1.1; display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; color: var(--white); }
+.aud-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 1s ease; }
+.aud:hover .aud-bg { transform: scale(1.06); }
+.aud::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.8) 100%); }
+.aud > * { position: relative; z-index: 2; }
+.aud-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--pink); margin-bottom: 14px; }
+.aud h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+.aud p { font-size: 14.5px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+/* ─── APPLICATION FORM ─── */
+.apply { background: var(--gray-50); }
+.apply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.apply-intro .section-title { max-width: 480px; }
+.apply-body { font-size: 17px; color: var(--gray-500); line-height: 1.7; margin-top: 24px; max-width: 440px; }
+.apply-perks { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+.apply-perk { display: flex; gap: 16px; align-items: flex-start; }
+.apply-perk svg { width: 22px; height: 22px; color: var(--pink); flex-shrink: 0; margin-top: 2px; }
+.apply-perk-t { font-weight: 600; font-size: 15px; }
+.apply-perk-d { font-size: 14px; color: var(--gray-500); margin-top: 2px; }
+.apply-form { background: var(--white); border: 1px solid var(--gray-200); padding: 48px; }
+.apply-form h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+.apply-form .sub { font-size: 14px; color: var(--gray-500); margin-bottom: 32px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 8px; }
+.field input, .field select, .field textarea { width: 100%; border: 1px solid var(--gray-300); padding: 14px 16px; font-size: 15px; color: var(--black); background: var(--white); transition: border-color 0.2s; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--pink); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.apply-form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+.form-consent { font-size: 12px; color: var(--gray-400); margin-top: 16px; line-height: 1.6; }
+.form-consent a { color: var(--gray-700); text-decoration: underline; }
+.form-success { display: none; flex-direction: column; align-items: center; text-align: center; padding: 40px 0; }
+.form-success.show { display: flex; }
+.form-success-ic { width: 72px; height: 72px; border-radius: 50%; background: var(--pink-soft); color: var(--pink); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+.form-success-ic svg { width: 34px; height: 34px; }
+.form-success h3 { font-size: 26px; margin-bottom: 10px; }
+.form-success p { font-size: 15px; color: var(--gray-500); max-width: 340px; }
+
+/* ─── FOOTER ─── */
+footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
+.footer-top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 56px; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-brand .logo { color: var(--white); margin-bottom: 24px; }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 320px; margin-bottom: 28px; }
+.footer-socials { display: flex; gap: 12px; }
+.footer-social { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.footer-social:hover { background: var(--pink); border-color: var(--pink); }
+.footer-social svg { width: 16px; height: 16px; }
+.footer-col h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); margin-bottom: 24px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a { font-size: 14px; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+.footer-col a:hover { color: var(--pink); }
+.footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 12px; color: rgba(255,255,255,0.35); }
+.footer-bottom a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
+.footer-bottom a:hover { color: var(--pink); }
+
+/* ─── FADE IN ─── */
+.fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1), transform 0.9s cubic-bezier(0.4,0,0.2,1); }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fade-in.d1 { transition-delay: 0.1s; }
+.fade-in.d2 { transition-delay: 0.2s; }
+.fade-in.d3 { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) {
+  :root { --gutter: 24px; }
+  .header-inner { grid-template-columns: auto 1fr auto; gap: 16px; }
+  .nav { display: none; }
+  .topbar-socials, .topbar-item:nth-child(3) { display: none; }
+  .topbar-left { gap: 16px; font-size: 11px; }
+  section { padding: 80px 0; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .adv-grid { grid-template-columns: 1fr 1fr; }
+  .price-grid { grid-template-columns: 1fr 1fr; }
+  .tiers { grid-template-columns: 1fr; }
+  .logi-grid { grid-template-columns: 1fr; gap: 48px; }
+  .aud-grid { grid-template-columns: 1fr; }
+  .apply-grid { grid-template-columns: 1fr; gap: 48px; }
+  .apply-form { padding: 32px 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 600px) {
+  .topbar { display: none; }
+  .field-row { grid-template-columns: 1fr; }
+  .adv-grid { grid-template-columns: 1fr; }
+  .price-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .logi-farms { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+}
+</style>
+<!-- Общие модули -->
+<script src="store.js" defer></script>
+<script src="site-chrome.js" defer></script>
+<script src="cart.js" defer></script>
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<!-- ─── ШАПКА (site-chrome.js) ─── -->
+<div id="lep-header"></div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"><div class="hero-bg-word">опт</div></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <nav class="breadcrumbs">
+          <a href="index.html">Главная</a>
+          <span class="sep">/</span>
+          <span class="current">Опт</span>
+        </nav>
+        <div class="hero-tag">Оптовые поставки · B2B</div>
+        <h1 class="hero-title">Цветы оптом<br/>для <em>профессионалов</em></h1>
+        <p class="hero-desc">Прямые контракты с фермами Эквадора, Голландии и Кении. Свежесть с аукциона, стабильные цены и персональный менеджер для вашего бизнеса.</p>
+        <div class="hero-actions">
+          <a href="#price" class="btn btn-pink">Смотреть прайс →</a>
+          <a href="#apply" class="btn btn-outline-light">Стать партнёром</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">от <span>50</span></div><div class="hero-stat-label">стеблей — минимальный заказ</div></div>
+        <div class="hero-stat"><div class="hero-stat-num"><span>6:00</span></div><div class="hero-stat-label">доставка ранним утром</div></div>
+        <div class="hero-stat"><div class="hero-stat-num"><span>4</span> страны</div><div class="hero-stat-label">прямые поставки с ферм</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">до <span>−15%</span></div><div class="hero-stat-label">скидка по объёму</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Эквадор</span>
+    <span class="marquee-item">Голландия</span>
+    <span class="marquee-item">Кения</span>
+    <span class="marquee-item">Россия</span>
+    <span class="marquee-item">Холодная цепь</span>
+    <span class="marquee-item">Прямой импорт</span>
+    <span class="marquee-item">Эквадор</span>
+    <span class="marquee-item">Голландия</span>
+    <span class="marquee-item">Кения</span>
+    <span class="marquee-item">Россия</span>
+    <span class="marquee-item">Холодная цепь</span>
+    <span class="marquee-item">Прямой импорт</span>
+  </div>
+</div>
+
+<!-- ─── ADVANTAGES ─── -->
+<section id="adv">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-label">Преимущества</div>
+        <h2 class="section-title">Почему работают<br/><em>с нами</em></h2>
+      </div>
+      <div class="section-side">
+        <p>Мы поставляем цветы московским магазинам, ресторанам и event-агентствам с 2015 года. Знаем, что бизнесу важны не только цены, но и стабильность.</p>
+      </div>
+    </div>
+    <div class="adv-grid fade-in">
+      <div class="adv">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div>
+        <h3>Прямой импорт</h3>
+        <p>Контракты напрямую с фермами и аукционами — без посредников и наценок цепочки перекупщиков.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M2 12h20" opacity="0"/><path d="M20 7 9 18l-5-5"/><path d="M3 12a9 9 0 0 1 9-9" opacity="0"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Гарантия свежести</h3>
+        <p>Каждая партия проходит контроль. Если цветок не выстоял заявленный срок — заменим или вернём деньги.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7M5.5 18.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0zM16.5 18.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0z"/></svg></div>
+        <h3>Доставка с 6:00</h3>
+        <p>Привезём заказ к открытию магазина в рефрижераторе. Своя логистика по Москве и области.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>Персональный менеджер</h3>
+        <p>Один контакт по всем вопросам: заявки, замены, претензии. Отвечает в мессенджере в течение 15 минут.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Предзаказ к датам</h3>
+        <p>Бронируем объёмы под 14 февраля, 8 марта и свадебный сезон заранее — без дефицита в пик спроса.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Отсрочка платежа</h3>
+        <p>Для постоянных партнёров — отсрочка до 14 дней и прозрачный документооборот с НДС.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICE LIST ─── -->
+<section class="price" id="price">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-label">Прайс-лист</div>
+        <h2 class="section-title">Цены <em>от</em><br/>за стебель</h2>
+      </div>
+      <div class="section-side">
+        <p>Базовые цены при минимальном заказе. Чем больше объём — тем ниже цена. Полный прайс с наличием и сортами вышлет менеджер.</p>
+      </div>
+    </div>
+    <div class="price-grid fade-in">
+      <article class="price-card">
+        <div class="price-img" style="background-image:url('img/rose.jpg')"><div class="price-img-badge">Хит</div></div>
+        <div class="price-body">
+          <div class="price-name">Розы Эквадор</div>
+          <div class="price-spec">50–70 см · сорта на выбор</div>
+          <div class="price-row"><span class="price-from">от</span><div><span class="price-val">75 <span class="cur">₽</span></span><div class="price-unit">за стебель</div></div></div>
+        </div>
+      </article>
+      <article class="price-card">
+        <div class="price-img" style="background-image:url('img/pion.jpg')"><div class="price-img-badge season">Сезон</div></div>
+        <div class="price-body">
+          <div class="price-name">Пионы</div>
+          <div class="price-spec">микс сортов · май–июль</div>
+          <div class="price-row"><span class="price-from">от</span><div><span class="price-val">180 <span class="cur">₽</span></span><div class="price-unit">за стебель</div></div></div>
+        </div>
+      </article>
+      <article class="price-card">
+        <div class="price-img" style="background-image:url('img/tulip.jpg')"></div>
+        <div class="price-body">
+          <div class="price-name">Тюльпаны</div>
+          <div class="price-spec">Голландия · все цвета</div>
+          <div class="price-row"><span class="price-from">от</span><div><span class="price-val">38 <span class="cur">₽</span></span><div class="price-unit">за стебель</div></div></div>
+        </div>
+      </article>
+      <article class="price-card">
+        <div class="price-img" style="background-image:url('img/chrysanthemum.jpg')"></div>
+        <div class="price-body">
+          <div class="price-name">Хризантема кустовая</div>
+          <div class="price-spec">ветка · стойкая</div>
+          <div class="price-row"><span class="price-from">от</span><div><span class="price-val">95 <span class="cur">₽</span></span><div class="price-unit">за ветку</div></div></div>
+        </div>
+      </article>
+      <article class="price-card">
+        <div class="price-img" style="background-image:url('img/eustoma.jpg')"></div>
+        <div class="price-body">
+          <div class="price-name">Эустома</div>
+          <div class="price-spec">ветка · многобутонная</div>
+          <div class="price-row"><span class="price-from">от</span><div><span class="price-val">130 <span class="cur">₽</span></span><div class="price-unit">за ветку</div></div></div>
+        </div>
+      </article>
+      <article class="price-card">
+        <div class="price-img" style="background-image:url('img/gerbera.jpg')"></div>
+        <div class="price-body">
+          <div class="price-name">Гербера</div>
+          <div class="price-spec">микс · яркие цвета</div>
+          <div class="price-row"><span class="price-from">от</span><div><span class="price-val">60 <span class="cur">₽</span></span><div class="price-unit">за стебель</div></div></div>
+        </div>
+      </article>
+      <article class="price-card">
+        <div class="price-img" style="background-image:url('img/orchid.jpg')"><div class="price-img-badge">Премиум</div></div>
+        <div class="price-body">
+          <div class="price-name">Орхидея</div>
+          <div class="price-spec">ветка · Cymbidium</div>
+          <div class="price-row"><span class="price-from">от</span><div><span class="price-val">220 <span class="cur">₽</span></span><div class="price-unit">за ветку</div></div></div>
+        </div>
+      </article>
+      <article class="price-card">
+        <div class="price-img" style="background-image:url('img/atmo-1.jpg')"></div>
+        <div class="price-body">
+          <div class="price-name">Зелень и эвкалипт</div>
+          <div class="price-spec">для сборки и декора</div>
+          <div class="price-row"><span class="price-from">от</span><div><span class="price-val">70 <span class="cur">₽</span></span><div class="price-unit">за ветку</div></div></div>
+        </div>
+      </article>
+    </div>
+    <div class="price-note fade-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      Цены ориентировочные и зависят от сезона, курса и аукциона. Актуальный прайс с наличием менеджер присылает ежедневно.
+    </div>
+  </div>
+</section>
+
+<!-- ─── TIERS / TERMS ─── -->
+<section id="terms">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-label">Условия</div>
+        <h2 class="section-title">Минимальный заказ<br/>и <em>скидки</em></h2>
+      </div>
+      <div class="section-side">
+        <p>Чем выше недельный оборот — тем больше скидка и длиннее отсрочка. Уровень пересматриваем автоматически по факту закупок.</p>
+      </div>
+    </div>
+    <div class="tiers">
+      <div class="tier fade-in">
+        <div class="tier-name">Старт</div>
+        <div class="tier-min">от 15 000 ₽ в неделю</div>
+        <div class="tier-disc">0%</div>
+        <div class="tier-disc-label">базовый прайс</div>
+        <ul class="tier-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Минимальный заказ от 50 стеблей</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Доставка по Москве с 6:00</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Оплата по факту, с НДС</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Ежедневный прайс в мессенджере</li>
+        </ul>
+        <a href="#apply" class="btn btn-ghost">Начать с Старт</a>
+      </div>
+      <div class="tier featured fade-in d1">
+        <div class="tier-name">Бизнес</div>
+        <div class="tier-min">от 50 000 ₽ в неделю</div>
+        <div class="tier-disc">−8%</div>
+        <div class="tier-disc-label">к базовому прайсу</div>
+        <ul class="tier-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Всё из тарифа «Старт»</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Отсрочка платежа до 7 дней</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Персональный менеджер</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Предзаказ под праздничные даты</li>
+        </ul>
+        <a href="#apply" class="btn btn-light">Выбрать Бизнес</a>
+      </div>
+      <div class="tier fade-in d2">
+        <div class="tier-name">Сеть</div>
+        <div class="tier-min">от 150 000 ₽ в неделю</div>
+        <div class="tier-disc">−15%</div>
+        <div class="tier-disc-label">к базовому прайсу</div>
+        <ul class="tier-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Всё из тарифа «Бизнес»</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Отсрочка платежа до 14 дней</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Фиксация цен по контракту</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Приоритет на дефицитные позиции</li>
+        </ul>
+        <a href="#apply" class="btn btn-ghost">Обсудить условия</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOGISTICS ─── -->
+<section class="logi" id="logistics">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-label">Логистика и поставки</div>
+        <h2 class="section-title">От аукциона<br/>до вашего <em>магазина</em></h2>
+      </div>
+      <div class="section-side">
+        <p>Контролируем холодную цепь на каждом этапе — цветок не теряет свежести от фермы до вашей витрины.</p>
+      </div>
+    </div>
+    <div class="logi-grid">
+      <div class="logi-steps fade-in">
+        <div class="logi-step">
+          <div class="logi-step-num">01</div>
+          <div><h3>Заявка до 18:00</h3><p>Присылаете заявку менеджеру в мессенджере или по прайсу — фиксируем объём и сорта на завтра.</p></div>
+        </div>
+        <div class="logi-step">
+          <div class="logi-step-num">02</div>
+          <div><h3>Закупка на аукционе</h3><p>Выкупаем партию напрямую у ферм и на аукционе в Голландии — свежий срез, лучшие лоты.</p></div>
+        </div>
+        <div class="logi-step">
+          <div class="logi-step-num">03</div>
+          <div><h3>Холодная цепь</h3><p>Транспортировка и хранение при +2…+4 °C. Обработка, сортировка и контроль качества на складе в Москве.</p></div>
+        </div>
+        <div class="logi-step">
+          <div class="logi-step-num">04</div>
+          <div><h3>Доставка с 6:00</h3><p>Рефрижератор привозит заказ к открытию. Замена брака — в тот же день, без споров.</p></div>
+        </div>
+      </div>
+      <aside class="logi-aside fade-in d1">
+        <h3>Поставки с ферм</h3>
+        <div class="logi-farms">
+          <div class="logi-farm"><div class="logi-farm-flag">Эквадор</div><div class="logi-farm-name">Розы премиум, крупный бутон</div></div>
+          <div class="logi-farm"><div class="logi-farm-flag">Голландия</div><div class="logi-farm-name">Тюльпаны, эустома, аукцион</div></div>
+          <div class="logi-farm"><div class="logi-farm-flag">Кения</div><div class="logi-farm-name">Розы спрей, выгодная цена</div></div>
+          <div class="logi-farm"><div class="logi-farm-flag">Россия</div><div class="logi-farm-name">Сезон: пионы, хризантема</div></div>
+        </div>
+        <div class="logi-meta">
+          <div class="logi-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Доставка с 6:00 до 11:00</b><span>по Москве и ближнему Подмосковью</span></div></div>
+          <div class="logi-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg><div><b>Собственный склад-холодильник</b><span>хранение и подсортировка в Москве</span></div></div>
+          <div class="logi-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg><div><b>Замена брака в день поставки</b><span>фото-фиксация, без долгих споров</span></div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ─── AUDIENCE ─── -->
+<section id="audience">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-label">Кому подходит</div>
+        <h2 class="section-title">Работаем<br/>с <em>бизнесом</em></h2>
+      </div>
+      <div class="section-side">
+        <p>Подбираем ассортимент, объёмы и график поставок под задачи вашей сферы.</p>
+      </div>
+    </div>
+    <div class="aud-grid fade-in">
+      <div class="aud">
+        <div class="aud-bg" style="background-image:url('img/rose.jpg')"></div>
+        <div class="aud-tag">Розница</div>
+        <h3>Цветочные магазины и флористы</h3>
+        <p>Ежедневный свежий срез, широкий ассортимент и стабильные цены для вашей витрины.</p>
+      </div>
+      <div class="aud">
+        <div class="aud-bg" style="background-image:url('img/tulip.jpg')"></div>
+        <div class="aud-tag">HoReCa</div>
+        <h3>Кафе, рестораны и отели</h3>
+        <p>Регулярное оформление залов, столов и лобби. График поставок под ваши смены.</p>
+      </div>
+      <div class="aud">
+        <div class="aud-bg" style="background-image:url('img/hero-meadow.jpg')"></div>
+        <div class="aud-tag">Event</div>
+        <h3>Event-агентства и декораторы</h3>
+        <p>Большие объёмы под мероприятия и свадьбы, предзаказ редких сортов, доставка на площадку.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── APPLICATION FORM ─── -->
+<!-- ─── FAQ ─── -->
+<style>
+.faq-sec { background: var(--white); }
+.faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+.faq-list { border-top: 1px solid var(--gray-200); }
+.faq-item { border-bottom: 1px solid var(--gray-200); }
+.faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; text-align: left; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--black); transition: color 0.2s; }
+.faq-q:hover { color: var(--pink); }
+.faq-icon { width: 26px; height: 26px; flex-shrink: 0; position: relative; }
+.faq-icon::before, .faq-icon::after { content: ''; position: absolute; background: var(--pink); transition: transform 0.3s; }
+.faq-icon::before { top: 50%; left: 4px; right: 4px; height: 2px; transform: translateY(-50%); }
+.faq-icon::after { left: 50%; top: 4px; bottom: 4px; width: 2px; transform: translateX(-50%); }
+.faq-item.open .faq-icon::after { transform: translateX(-50%) scaleY(0); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-a-inner { padding-bottom: 26px; font-size: 15.5px; color: var(--gray-500); line-height: 1.7; max-width: 620px; }
+@media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; gap: 32px; } }
+</style>
+<section class="faq-sec" id="faq">
+  <div class="container">
+    <div class="faq-wrap">
+      <div class="fade-in">
+        <div class="section-label">Вопросы</div>
+        <h2 class="section-title">Частые <em>вопросы</em></h2>
+        <p style="margin-top:24px;color:var(--gray-500);font-size:15px;max-width:300px;">Не нашли ответ? Оставьте заявку ниже — менеджер по опту перезвонит в течение часа.</p>
+      </div>
+      <div class="faq-list fade-in">
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleOptFaq(this)">Какой минимальный заказ?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Стартовать можно с небольших объёмов — уровень «Старт» подходит для маленьких студий и флористов. Минимальную партию и периодичность подберём под ваш формат на первом созвоне.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleOptFaq(this)">Как формируется цена и скидка?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">В прайсе указана цена «от» за стебель. Итоговая зависит от объёма закупки и уровня партнёра (Старт / Бизнес / Сеть) — чем больше регулярный объём, тем ниже цена. Точные условия зафиксируем в договоре.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleOptFaq(this)">Работаете ли с НДС и по договору?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Да. Работаем с ООО и ИП по договору поставки, предоставляем полный пакет закрывающих документов. Возможна работа с НДС и безналичная оплата.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleOptFaq(this)">Как часто поставки и какая логистика?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Свежий приход несколько раз в неделю с ферм и аукционов. Доставляем собственным холодным транспортом по Москве и области ежедневно; график согласуем индивидуально. Возможен самовывоз со склада.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleOptFaq(this)">Что если часть цветов не подошла по качеству?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Проверяйте поставку при приёмке. Если позиция не соответствует заявленному качеству, мы заменяем её в ближайшую поставку или возвращаем стоимость — условия прописаны в договоре.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleOptFaq(this)">Можно ли заказать редкие позиции под мероприятие?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Да. Под событие или крупный заказ привозим сорта и объёмы под заказ — пионы, гортензии, эквадорские розы, сезонные и редкие позиции. Заявку на спецзакупку оставляйте заранее, ориентир — 5–7 дней.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleOptFaq(this)">С какими регионами работаете?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Основная зона — Москва и Московская область с доставкой до двери. Отгрузка в другие регионы возможна через транспортные компании — рассчитаем логистику под ваш заказ.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleOptFaq(this)">Как стать партнёром?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Оставьте заявку в форме ниже — укажите компанию, объём и сферу. Менеджер свяжется в течение часа, откроет доступ к актуальному прайсу и рассчитает условия под ваш объём.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <div class="container">
+    <div class="apply-grid">
+      <div class="apply-intro fade-in">
+        <div class="section-label">Заявка</div>
+        <h2 class="section-title">Стать<br/><em>партнёром</em></h2>
+        <p class="apply-body">Оставьте данные компании — менеджер свяжется в течение часа, откроет доступ к актуальному прайсу и рассчитает условия под ваш объём.</p>
+        <div class="apply-perks">
+          <div class="apply-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><div class="apply-perk-t">Ответ в течение часа</div><div class="apply-perk-d">В рабочее время, ежедневно</div></div></div>
+          <div class="apply-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><div><div class="apply-perk-t">Полный прайс и договор</div><div class="apply-perk-d">Прозрачный документооборот с НДС</div></div></div>
+          <div class="apply-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg><div><div class="apply-perk-t">Скидка по объёму сразу</div><div class="apply-perk-d">Уровень рассчитаем по вашим закупкам</div></div></div>
+        </div>
+      </div>
+
+      <div class="apply-form fade-in d1">
+        <form id="optForm" onsubmit="return submitOpt(event)">
+          <h3>Заявка на сотрудничество</h3>
+          <p class="sub">Заполните форму — остальное обсудим по телефону.</p>
+          <div class="field">
+            <label for="f-company">Название компании</label>
+            <input type="text" id="f-company" name="company" placeholder="ООО / ИП / название" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Контактное лицо</label>
+              <input type="text" id="f-name" name="name" placeholder="Имя" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Телефон</label>
+              <input type="tel" id="f-phone" name="phone" placeholder="+7 ___ ___-__-__" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" placeholder="company@mail.ru">
+            </div>
+            <div class="field">
+              <label for="f-segment">Сфера</label>
+              <select id="f-segment" name="segment">
+                <option>Цветочный магазин / флорист</option>
+                <option>Кафе / ресторан / отель</option>
+                <option>Event-агентство / декор</option>
+                <option>Другое</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-volume">Объём в неделю</label>
+              <select id="f-volume" name="volume">
+                <option>до 15 000 ₽</option>
+                <option>15 000 – 50 000 ₽</option>
+                <option>50 000 – 150 000 ₽</option>
+                <option>от 150 000 ₽</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-city">Город</label>
+              <input type="text" id="f-city" name="city" placeholder="Москва" value="Москва">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-comment">Что интересует</label>
+            <textarea id="f-comment" name="comment" rows="2" placeholder="Интересующие позиции, частота поставок, пожелания…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark">Отправить заявку →</button>
+          <p class="form-consent">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой конфиденциальности</a> и обработкой персональных данных.</p>
+        </form>
+
+        <div class="form-success" id="optSuccess">
+          <div class="form-success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3>Спасибо, заявка принята!</h3>
+          <p>Менеджер свяжется с вами в течение часа, откроет доступ к актуальному прайсу и рассчитает условия под ваш объём.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<!-- ─── ПОДВАЛ (site-chrome.js) ─── -->
+<div id="lep-footer"></div>
+
+<script>
+// ─── FADE-IN ON SCROLL ───
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+// ─── FAQ аккордеон ───
+function toggleOptFaq(btn){
+  const item = btn.closest('.faq-item');
+  const ans = item.querySelector('.faq-a');
+  const isOpen = item.classList.contains('open');
+  item.closest('.faq-list').querySelectorAll('.faq-item.open').forEach(other=>{
+    if(other!==item){ other.classList.remove('open'); const a=other.querySelector('.faq-a'); if(a) a.style.maxHeight = null; }
+  });
+  if(isOpen){ item.classList.remove('open'); ans.style.maxHeight = null; }
+  else { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+}
+window.addEventListener('load', ()=>{
+  const f = document.querySelector('.faq-item.open .faq-a');
+  if(f) f.style.maxHeight = f.scrollHeight + 'px';
+});
+
+// ─── FORM SUBMIT ───
+function submitOpt(e) {
+  e.preventDefault();
+  const form = document.getElementById('optForm');
+  const v = id => (document.getElementById(id) || {}).value || '';
+  if (window.LepStore && LepStore.submitApplication) {
+    LepStore.submitApplication({
+      type: 'Опт',
+      name: v('f-company') || v('f-name') || 'Компания',
+      contact: v('f-name'),
+      phone: v('f-phone'),
+      email: v('f-email'),
+      message: [
+        'Сфера: ' + v('f-segment'),
+        'Объём в неделю: ' + v('f-volume'),
+        'Город: ' + v('f-city'),
+        v('f-comment') ? 'Интересует: ' + v('f-comment') : '',
+      ].filter(Boolean).join('. '),
+    });
+  }
+  form.style.display = 'none';
+  document.getElementById('optSuccess').classList.add('show');
+  return false;
+}
+</script>
+</body>
+</html>

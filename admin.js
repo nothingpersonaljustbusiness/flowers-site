@@ -114,6 +114,87 @@ function save(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch(
 /* ─── Товары и мастер-классы — из общего хранилища (store.js) ─── */
 function getProducts(){ return LepStore.getProducts(); }
 function setProducts(arr){ LepStore.setProducts(arr); }
+
+/* ════════ ЭКСПОРТ / ИМПОРТ ТОВАРОВ (CSV — открывается в Excel/Google Таблицах) ════════ */
+const CSV_COLS = ['id','name','cat','price','oldPrice','sku','stock','status','composition','size','sizeCode','color','style','desc','occasions','flowers','badge'];
+function csvField_(v){ v = (v===undefined||v===null) ? '' : String(v); return /[",\n;]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function parseCSV_(text){
+  const rows = []; let row = [], field = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], next = text[i+1];
+    if (inQ) {
+      if (c === '"' && next === '"') { field += '"'; i++; }
+      else if (c === '"') { inQ = false; }
+      else field += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\r') { /* skip */ }
+    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => !(r.length === 1 && r[0].trim() === ''));
+}
+function exportProductsCSV(){
+  const items = getProducts();
+  const lines = [CSV_COLS.join(',')];
+  items.forEach(p => {
+    lines.push(CSV_COLS.map(k => csvField_(Array.isArray(p[k]) ? p[k].join(';') : p[k])).join(','));
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'lepestoria-tovary-' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Экспортировано товаров: ' + items.length, true);
+}
+function triggerImportCSV(){ document.getElementById('prodImportFile').click(); }
+function handleImportCSV(input){
+  const file = input.files && input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const rows = parseCSV_(String(reader.result));
+      if (rows.length < 2) { toast('Файл пуст или без строк данных', false); input.value=''; return; }
+      const header = rows[0].map(h => h.trim());
+      const idx = {}; header.forEach((h,i) => idx[h] = i);
+      if (idx.name === undefined || idx.price === undefined) { toast('В файле нет колонок name и price', false); input.value=''; return; }
+      const existing = getProducts();
+      const byId = {}; existing.forEach(p => byId[p.id] = p);
+      let added = 0, updated = 0;
+      const get = (r,k) => idx[k] !== undefined ? (r[idx[k]] || '').trim() : '';
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i]; if (!r.length || (r.length === 1 && !r[0])) continue;
+        const name = get(r,'name'); if (!name) continue;
+        const data = {
+          name, cat: get(r,'cat') || 'Готовый букет',
+          price: parseFloat(get(r,'price')) || 0,
+          status: get(r,'status') || 'active',
+          sku: get(r,'sku'), composition: get(r,'composition'), size: get(r,'size'),
+          sizeCode: get(r,'sizeCode') || 'M', color: get(r,'color'), style: get(r,'style'), desc: get(r,'desc'),
+          occasions: get(r,'occasions') ? get(r,'occasions').split(';').map(s=>s.trim()).filter(Boolean) : [],
+          flowers: get(r,'flowers') ? get(r,'flowers').split(';').map(s=>s.trim()).filter(Boolean) : [],
+          stock: get(r,'stock') ? parseInt(get(r,'stock'),10) || 0 : 0,
+        };
+        const oldPriceRaw = get(r,'oldPrice'); if (oldPriceRaw) data.oldPrice = parseFloat(oldPriceRaw) || undefined;
+        const badgeRaw = get(r,'badge'); if (badgeRaw) data.badge = badgeRaw;
+        const id = get(r,'id');
+        if (id && byId[id]) { Object.assign(byId[id], data); updated++; }
+        else {
+          const newId = id || ('p' + Date.now() + '_' + i);
+          const np = Object.assign({ id: newId, photos: ['linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)'], letter: (name[0]||'Т').toUpperCase(), sold: 0, rating: 5, reviews: 0 }, data);
+          existing.push(np); byId[newId] = np; added++;
+        }
+      }
+      setProducts(existing);
+      renderProducts(); refreshBadges();
+      toast(`Импорт готов — добавлено: ${added}, обновлено: ${updated}`, true);
+    } catch(err) { console.warn('CSV import error', err); toast('Не удалось прочитать файл', false); }
+    input.value = '';
+  };
+  reader.readAsText(file, 'utf-8');
+}
 function getMCs(){ return LepStore.getMasterclasses(); }
 function setMCs(arr){ LepStore.setMasterclasses(arr); }
 
@@ -790,6 +871,37 @@ function resetData(){
   if(confirm('Сбросить все данные к демо-состоянию? Загруженные фото, товары и мастер-классы вернутся к исходным.')){
     localStorage.removeItem(LS); LepStore.reset(); state = JSON.parse(JSON.stringify(DEFAULTS)); renderAll(); toast('Данные сброшены к демо', true);
   }
+}
+
+/* ════════ УВЕДОМЛЕНИЯ ════════ */
+function renderNotifs(){
+  const pop = document.getElementById('notifPop');
+  const newOrders = state.orders.filter(o=>o.status==='new').length;
+  const newApps = state.applications.filter(a=>a.status==='new').length;
+  const pendingRv = LepStore.getPendingReviews().length;
+  const items = [];
+  if(newOrders) items.push({ic:I.bag, label:'Новые заказы', sub:'Ждут подтверждения', count:newOrders, panel:'orders'});
+  if(newApps) items.push({ic:I.inbox, label:'Новые заявки', sub:'Опт, мастер-классы, обращения', count:newApps, panel:'applications'});
+  if(pendingRv) items.push({ic:I.star, label:'Отзывы на модерации', sub:'Ждут публикации', count:pendingRv, panel:'reviews'});
+  pop.innerHTML = '<div class="notif-head">Уведомления</div>' + (items.length
+    ? '<div class="notif-list">' + items.map(it => `<div class="notif-row" onclick="closeNotifs();goPanel('${it.panel}')"><div class="notif-ic">${svg(it.ic,1.7)}</div><div class="notif-info"><div class="notif-label">${it.label}</div><div class="notif-sub">${it.sub}</div></div><div class="notif-count">${it.count}</div></div>`).join('') + '</div>'
+    : '<div class="notif-empty">Новых уведомлений нет</div>');
+}
+function toggleNotifs(e){
+  e.stopPropagation();
+  const pop = document.getElementById('notifPop');
+  if(pop.classList.contains('show')){ closeNotifs(); return; }
+  renderNotifs();
+  pop.classList.add('show');
+  setTimeout(()=>document.addEventListener('click', onDocClickNotifs), 0);
+}
+function closeNotifs(){
+  document.getElementById('notifPop').classList.remove('show');
+  document.removeEventListener('click', onDocClickNotifs);
+}
+function onDocClickNotifs(e){
+  const pop = document.getElementById('notifPop'), btn = document.getElementById('notifBtn');
+  if(!pop.contains(e.target) && e.target!==btn && !btn.contains(e.target)) closeNotifs();
 }
 
 /* ════════ МОБИЛЬНОЕ МЕНЮ ════════ */

@@ -134,8 +134,8 @@
           <nav class="nav">${navHTML}</nav>
           <div class="header-actions">
             <button class="lep-burger" type="button" aria-label="Меню" onclick="window.LepMenu&&LepMenu.open()" style="display:flex">${ICON.menu}</button>
-            <a href="catalog.html" aria-label="Поиск" style="display:flex">${ICON.search}</a>
-            <a href="account.html" aria-label="Избранное" style="display:flex">${ICON.heart}</a>
+            <button type="button" class="lep-search-btn" aria-label="Поиск" onclick="window.LepSearch&&LepSearch.open()" style="display:flex">${ICON.search}</button>
+            <a href="favorites.html" class="fav-icon-link" aria-label="Избранное" style="display:flex">${ICON.heart}</a>
             <a href="cart.html" aria-label="Корзина" style="display:flex">${ICON.bag}</a>
             <a href="account.html" class="header-icon-link" aria-label="Личный кабинет" title="Личный кабинет" style="display:flex">${ICON.user}</a>
             <a href="${CFG.phoneHref}" class="header-cta">${CFG.phone}</a>
@@ -288,6 +288,15 @@
   .header-icon:hover { color: var(--pink,#ff2d6b); }
   .header-cta { background: var(--pink,#ff2d6b); color: var(--white,#fff); font-weight:600; font-size:13px; letter-spacing:.04em; padding:12px 22px; border-radius:999px; transition:background .2s; white-space:nowrap; }
   .header-cta:hover { background: var(--pink-hover,#e8245d); }
+  .fav-icon-link { position: relative; }
+  .fav-icon-link .lep-fav-badge {
+    position: absolute; top: -7px; right: -8px;
+    min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: var(--pink,#ff2d6b); color: #fff;
+    font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    transform: scale(0); transition: transform .28s cubic-bezier(.34,1.56,.64,1);
+  }
+  .fav-icon-link.has-items .lep-fav-badge { transform: scale(1); }
   /* FOOTER */
   footer { background: var(--black,#0a0a0a); color: var(--white,#fff); padding:96px 0 32px; }
   .footer-top { display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:56px; padding-bottom:64px; border-bottom:1px solid rgba(255,255,255,.1); }
@@ -319,6 +328,17 @@
     .topbar-item:nth-child(3) { display:none; }
     .topbar-socials { display:none; }
     .footer-top { grid-template-columns:1fr 1fr; gap:40px; }
+  }
+  @media (max-width:760px){
+    .header-cta { display:none; }
+    .header-actions { gap:14px; }
+    .header-inner { height:64px; }
+    .logo { font-size:24px; }
+    .logo-mark { width:28px; height:28px; }
+    .header-icon { width:20px; height:20px; }
+    .header-actions > a svg, .header-actions > button svg { width:20px; height:20px; }
+    .lep-burger { width:38px; height:38px; }
+    .lep-burger svg { width:20px; height:20px; }
   }
   @media (max-width:600px){ .footer-top { grid-template-columns:1fr; } }
   /* REVEAL ON SCROLL (универсальное появление блоков) */
@@ -361,6 +381,38 @@
   .lep-menu-socials svg { width:16px; height:16px; }
   @media (max-width:1100px){ .lep-menu { width:380px; } }
   @media (prefers-reduced-motion: reduce){ .lep-menu, .lep-menu-scrim { transition:none; } }
+  .lep-search-btn { color: var(--black,#0a0a0a); }
+  .lep-search-overlay { position:fixed; inset:0; z-index:200; background:rgba(10,10,10,.5); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); display:flex; align-items:flex-start; justify-content:center; padding:12vh 20px 40px; opacity:0; pointer-events:none; transition:opacity .25s; }
+  .lep-search-overlay.show { opacity:1; pointer-events:auto; }
+  .lep-search-box { background:#fff; width:100%; max-width:640px; border-radius:16px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.3); transform:translateY(-12px); transition:transform .25s; max-height:76vh; display:flex; flex-direction:column; }
+  .lep-search-overlay.show .lep-search-box { transform:translateY(0); }
+  .lep-search-input-row { display:flex; align-items:center; gap:14px; padding:20px 22px; border-bottom:1px solid var(--gray-200,#e7e7e7); flex-shrink:0; }
+  .lep-search-ic { width:20px; height:20px; color: var(--gray-400,#a3a3a3); flex-shrink:0; }
+  #lepSearchInput { flex:1; border:none; outline:none; font-size:17px; font-family:'Manrope',sans-serif; color: var(--black,#0a0a0a); background:transparent; min-width:0; }
+  #lepSearchInput::placeholder { color: var(--gray-400,#a3a3a3); }
+  .lep-search-close { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; color: var(--gray-500,#737373); flex-shrink:0; }
+  .lep-search-close:hover { background: var(--gray-100,#f4f4f4); color: var(--black,#0a0a0a); }
+  .lep-search-close svg { width:15px; height:15px; }
+  .lep-search-results { overflow-y:auto; padding:8px; }
+  .lep-search-group-label { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color: var(--gray-400,#a3a3a3); padding:14px 14px 6px; }
+  .lep-search-row { display:flex; align-items:center; gap:14px; padding:11px 14px; border-radius:10px; transition:background .15s; cursor:pointer; }
+  .lep-search-row:hover { background: var(--gray-50,#fafafa); }
+  .lep-search-thumb { width:42px; height:42px; border-radius:8px; flex-shrink:0; background-size:cover; background-position:center; background-color: var(--gray-100,#f4f4f4); display:flex; align-items:center; justify-content:center; color: var(--gray-400,#a3a3a3); }
+  .lep-search-thumb svg { width:18px; height:18px; }
+  .lep-search-info { min-width:0; flex:1; }
+  .lep-search-name { font-size:14.5px; font-weight:600; color: var(--black,#0a0a0a); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lep-search-sub { font-size:12.5px; color: var(--gray-500,#737373); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lep-search-empty { padding:36px 20px; text-align:center; color: var(--gray-400,#a3a3a3); font-size:14px; }
+  .lep-search-suggest { padding:4px 20px 22px; text-align:center; font-size:13.5px; color: var(--gray-500,#737373); }
+  .lep-search-suggest b { color: var(--pink,#ff2d6b); cursor:pointer; font-weight:700; }
+  .lep-search-suggest b:hover { text-decoration:underline; }
+  @media (max-width:640px){ .lep-search-overlay{ padding:0; } .lep-search-box{ max-width:none; height:100%; max-height:none; border-radius:0; } }
+  /* ─── ФОТО-СКРАБ НА КАРТОЧКАХ ТОВАРОВ (наведение листает фото) ─── */
+  .lep-scrub-wrap{ cursor:pointer; }
+  .lep-scrub-dots{ position:absolute; top:10px; left:10px; right:10px; display:flex; gap:4px; z-index:4; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .lep-scrub-wrap:hover .lep-scrub-dots{ opacity:1; }
+  .lep-scrub-dot{ flex:1; height:3px; border-radius:3px; background:rgba(255,255,255,.5); }
+  .lep-scrub-dot.active{ background:#fff; }
   `;
 
   function injectCSS() {
@@ -454,6 +506,325 @@
   else window.addEventListener('load', finishLoad);
   setTimeout(hidePreloader, 1400); // подстраховка
 
+  // LepScrub должен существовать ДО первого dispatch('lep-chrome-ready') ниже —
+  // иначе слушатели, монтирующие фото-скраб по этому событию, поймают его undefined.
+  window.LepScrub = { mount: lepScrubMount };
+
   if (document.readyState !== 'loading') mount();
   else document.addEventListener('DOMContentLoaded', mount);
+
+  /* ─── Drag-to-scroll для горизонтальных каруселей (мышь + трекпад) ───
+     Трекпад и тач крутят нативно (overflow-x:auto), это лишь добавляет
+     перетаскивание мышью — единое поведение для всех рядов сайта. */
+  function enableDragScroll(el) {
+    if (!el || el.__lepDrag) return;
+    el.__lepDrag = true;
+    let down = false, moved = false, startX = 0, startScroll = 0;
+    el.style.cursor = 'grab';
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('mousedown', e => {
+      down = true; moved = false; startX = e.pageX; startScroll = el.scrollLeft;
+      el.style.cursor = 'grabbing'; el.style.scrollSnapType = 'none';
+      e.preventDefault(); // не даём браузеру перетащить ссылку/картинку вместо скролла
+    });
+    window.addEventListener('mousemove', e => {
+      if (!down) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      el.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('mouseup', () => {
+      if (!down) return;
+      down = false; el.style.cursor = 'grab'; el.style.scrollSnapType = '';
+    });
+    el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  }
+  function initDragScroll() {
+    document.querySelectorAll('.ps-track, .mc-track, .cats, .tabs-nav, .recommend-grid, .aud-grid').forEach(enableDragScroll);
+  }
+  if (document.readyState !== 'loading') initDragScroll();
+  else document.addEventListener('DOMContentLoaded', initDragScroll);
+  window.addEventListener('lep-chrome-ready', initDragScroll);
+
+  /* ─── Маска телефона (везде, вкл. динамически созданные поля) ───
+     +7 автоматически, формат +7 (999) 123-45-67, плейсхолдер-паттерн. */
+  function formatPhoneDigits(raw) {
+    let d = raw.replace(/\D/g, '');
+    if (d.startsWith('8')) d = '7' + d.slice(1);
+    if (d && !d.startsWith('7')) d = '7' + d;
+    d = d.slice(0, 11);
+    if (!d) return '';
+    let out = '+7';
+    if (d.length > 1) out += ' (' + d.slice(1, 4);
+    if (d.length >= 4) out += ') ' + d.slice(4, 7);
+    if (d.length >= 7) out += '-' + d.slice(7, 9);
+    if (d.length >= 9) out += '-' + d.slice(9, 11);
+    return out;
+  }
+  document.addEventListener('focusin', e => {
+    const el = e.target;
+    if (el.tagName === 'INPUT' && el.type === 'tel') {
+      if (!el.__lepPhoneInit) { el.__lepPhoneInit = true; el.placeholder = '+7 (___) ___-__-__'; el.setAttribute('inputmode', 'tel'); }
+      if (!el.value) el.value = '+7 ';
+    }
+  });
+  // Каретка после форматирования: считаем цифры слева от курсора ДО реформата,
+  // затем ставим курсор после того же числа цифр в НОВОЙ строке — иначе курсор
+  // всегда прыгает в конец и правки в середине номера становятся невозможны.
+  function placeCaretAfterDigits(el, formatted, digitsBefore) {
+    let p = 0, seen = 0;
+    while (p < formatted.length && seen < digitsBefore) { if (/\d/.test(formatted[p])) seen++; p++; }
+    el.setSelectionRange(p, p);
+  }
+  // Backspace/Delete на месте, где перед/после курсора стоит символ маски (скобка,
+  // пробел, дефис) иначе «съедали» только форматирование, а цифры не удалялись —
+  // номер было невозможно стереть. Здесь всегда удаляем ближайшую РЕАЛЬНУЮ цифру.
+  document.addEventListener('keydown', e => {
+    const el = e.target;
+    if (!(el.tagName === 'INPUT' && el.type === 'tel')) return;
+    if (e.key !== 'Backspace' && e.key !== 'Delete') return;
+    if (el.selectionStart !== el.selectionEnd) return; // выделение — пусть браузер удалит диапазон, дальше сработает 'input'
+    const val = el.value;
+    const chars = val.split('');
+    let pos = el.selectionStart;
+    e.preventDefault();
+    if (e.key === 'Backspace') {
+      let i = pos - 1;
+      while (i >= 0 && !/\d/.test(chars[i])) i--;
+      if (i < 0) return;
+      chars.splice(i, 1);
+      pos = i;
+    } else {
+      let i = pos;
+      while (i < chars.length && !/\d/.test(chars[i])) i++;
+      if (i >= chars.length) return;
+      chars.splice(i, 1);
+    }
+    const newRaw = chars.join('');
+    const digitsBefore = newRaw.slice(0, pos).replace(/\D/g, '').length;
+    const formatted = formatPhoneDigits(newRaw);
+    el.value = formatted;
+    placeCaretAfterDigits(el, formatted, digitsBefore);
+  });
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.tagName !== 'INPUT' || el.type !== 'tel') return;
+    const before = el.value;
+    const caret = el.selectionStart == null ? before.length : el.selectionStart;
+    const digitsBefore = before.slice(0, caret).replace(/\D/g, '').length;
+    const formatted = formatPhoneDigits(before);
+    el.value = formatted;
+    placeCaretAfterDigits(el, formatted, digitsBefore);
+  });
+  document.addEventListener('focusout', e => {
+    const el = e.target;
+    if (el.tagName === 'INPUT' && el.type === 'tel' && el.value.trim() === '+7') el.value = '';
+  });
+
+  /* ════════ ПОИСК ПО САЙТУ ════════ */
+  const STATIC_PAGES = [
+    { title: 'Главная', url: 'index.html', keywords: 'главная витрина цветов магазин' },
+    { title: 'Каталог', url: 'catalog.html', keywords: 'каталог букеты цветы купить магазин' },
+    { title: 'Мастер-классы', url: 'courses.html', keywords: 'мастер классы обучение флористика курсы школа' },
+    { title: 'Подписка на цветы', url: 'subscription.html', keywords: 'подписка регулярная доставка тарифы mini classic lux' },
+    { title: 'Цветы оптом', url: 'opt.html', keywords: 'опт оптом бизнес b2b горека партнёрам стебель' },
+    { title: 'Акции и скидки', url: 'akcii.html', keywords: 'акции скидки промокод выгодно' },
+    { title: 'Корзина', url: 'cart.html', keywords: 'корзина заказ оформить оплата' },
+    { title: 'Избранное', url: 'favorites.html', keywords: 'избранное сохранённые букеты сердечко' },
+    { title: 'Личный кабинет', url: 'account.html', keywords: 'личный кабинет профиль заказы вход регистрация' },
+    { title: 'О нас', url: 'about.html', keywords: 'о нас команда история компания' },
+    { title: 'Доставка и оплата', url: 'delivery.html', keywords: 'доставка оплата сроки стоимость курьер' },
+    { title: 'Возврат и обмен', url: 'returns.html', keywords: 'возврат обмен гарантия качество' },
+    { title: 'Контакты', url: 'contacts.html', keywords: 'контакты адрес телефон магазины' },
+    { title: 'Корпоративным клиентам', url: 'corporate.html', keywords: 'корпоративным клиентам подарки бизнес офис' },
+    { title: 'Свежесть цветов', url: 'freshness.html', keywords: 'свежесть уход советы цветы вода' },
+    { title: 'Юридическая информация', url: 'legal.html', keywords: 'юридическая информация политика оферта' },
+  ];
+  function normText(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9 ]/gi, ' ').replace(/\s+/g, ' ').trim(); }
+  function escHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function levenshtein(a, b) {
+    const m = a.length, n = b.length; const dp = Array(n + 1).fill(0).map((_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      let prev = dp[0]; dp[0] = i;
+      for (let j = 1; j <= n; j++) { const tmp = dp[j]; dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]); prev = tmp; }
+    }
+    return dp[n];
+  }
+  const LSearch = { index: null, vocab: null };
+  function buildSearchIndex() {
+    const idx = [];
+    try {
+      if (window.LepStore) {
+        const products = LepStore.getPublishedProducts ? LepStore.getPublishedProducts() : (LepStore.getProducts ? LepStore.getProducts() : []);
+        products.forEach(p => {
+          idx.push({
+            type: 'product', title: p.name,
+            sub: [p.cat, p.price ? (Number(p.price).toLocaleString('ru-RU') + ' ₽') : ''].filter(Boolean).join(' · '),
+            url: 'product.html?id=' + encodeURIComponent(p.id), thumb: (p.photos && p.photos[0]) || '',
+            text: normText([p.name, p.cat, p.composition, p.color, p.style, (p.flowers || []).join(' '), (p.occasions || []).join(' '), p.desc].filter(Boolean).join(' ')),
+          });
+        });
+        const mcs = LepStore.getMasterclasses ? LepStore.getMasterclasses().filter(m => m.status !== 'hidden') : [];
+        mcs.forEach(m => {
+          const title = String(m.title || '').replace(/<[^>]+>/g, '');
+          idx.push({ type: 'mc', title, sub: [m.tag, m.master].filter(Boolean).join(' · '), url: 'courses.html', thumb: '',
+            text: normText([title, m.tag, m.master, m.level].filter(Boolean).join(' ')) });
+        });
+      }
+    } catch (e) {}
+    STATIC_PAGES.forEach(p => idx.push({ type: 'page', title: p.title, sub: 'Раздел сайта', url: p.url, thumb: '', text: normText(p.title + ' ' + p.keywords) }));
+    return idx;
+  }
+  function buildVocab(idx) {
+    const set = new Set();
+    idx.forEach(item => { normText(item.title).split(' ').forEach(w => { if (w.length > 2) set.add(w); }); item.text.split(' ').forEach(w => { if (w.length > 2) set.add(w); }); });
+    return [...set];
+  }
+  function ensureIndex() { if (!LSearch.index) { LSearch.index = buildSearchIndex(); LSearch.vocab = buildVocab(LSearch.index); } }
+  function runSearch(query) {
+    const q = normText(query);
+    if (!q) return { results: [], suggestion: null };
+    const words = q.split(' ').filter(Boolean);
+    const scored = LSearch.index.map(item => {
+      let score = 0;
+      if (item.text.includes(q)) score += 10;
+      words.forEach(w => { if (w.length > 1 && item.text.includes(w)) score += 2; });
+      if (normText(item.title).startsWith(q)) score += 6;
+      return { item, score };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 30).map(x => x.item);
+    if (scored.length) return { results: scored, suggestion: null };
+    let best = [];
+    words.forEach(w => {
+      if (w.length < 3) return;
+      const cands = LSearch.vocab.map(v => ({ v, d: levenshtein(w, v) })).filter(x => x.d > 0 && x.d <= Math.max(1, Math.floor(w.length / 3))).sort((a, b) => a.d - b.d);
+      cands.slice(0, 2).forEach(c => { if (!best.includes(c.v)) best.push(c.v); });
+    });
+    return { results: [], suggestion: best.slice(0, 3) };
+  }
+  const ICON_MC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+  const ICON_PAGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>';
+  const ICON_FLOWER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5A4.5 4.5 0 0 0 12 7.5z"/><path d="M12 7.5V3M12 16.5V21M7.5 12H3M16.5 12H21"/></svg>';
+  function renderSearchResults(res, suggestion, rawQuery) {
+    const wrap = document.getElementById('lepSearchResults');
+    if (!wrap) return;
+    if (!rawQuery.trim()) { wrap.innerHTML = '<div class="lep-search-empty">Начните вводить название букета, мастер-класса или раздела сайта</div>'; return; }
+    if (!res.length) {
+      wrap.innerHTML = '<div class="lep-search-empty">Ничего не нашлось по запросу «' + escHtml(rawQuery) + '»</div>' +
+        (suggestion && suggestion.length ? '<div class="lep-search-suggest">Возможно, вы имели в виду: ' + suggestion.map(s => `<b onclick="LepSearch.setQuery('${escHtml(s)}')">${escHtml(s)}</b>`).join(', ') + '</div>' : '');
+      return;
+    }
+    const groups = { product: 'Товары', mc: 'Мастер-классы', page: 'Разделы сайта' };
+    let html = '';
+    ['product', 'mc', 'page'].forEach(type => {
+      const items = res.filter(r => r.type === type);
+      if (!items.length) return;
+      html += '<div class="lep-search-group-label">' + groups[type] + '</div>';
+      items.forEach(it => {
+        const thumbStyle = it.thumb ? ` style="background:${it.thumb.replace(/"/g, '&quot;')}"` : '';
+        const icon = it.thumb ? '' : (type === 'mc' ? ICON_MC : type === 'page' ? ICON_PAGE : ICON_FLOWER);
+        html += `<a class="lep-search-row" href="${it.url}"><div class="lep-search-thumb"${thumbStyle}>${icon}</div><div class="lep-search-info"><div class="lep-search-name">${escHtml(it.title)}</div><div class="lep-search-sub">${escHtml(it.sub || '')}</div></div></a>`;
+      });
+    });
+    wrap.innerHTML = html;
+  }
+  function mountSearchDom() {
+    if (document.getElementById('lepSearchOverlay')) return;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `<div class="lep-search-overlay" id="lepSearchOverlay">
+      <div class="lep-search-box" onclick="event.stopPropagation()">
+        <div class="lep-search-input-row">
+          <svg class="lep-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="lepSearchInput" placeholder="Искать букеты, мастер-классы, разделы сайта…" autocomplete="off">
+          <button type="button" class="lep-search-close" aria-label="Закрыть" onclick="LepSearch.close()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="lep-search-results" id="lepSearchResults"></div>
+      </div>
+    </div>`;
+    document.body.appendChild(wrap.firstElementChild);
+    const ov = document.getElementById('lepSearchOverlay');
+    ov.addEventListener('click', closeSearch);
+    document.getElementById('lepSearchInput').addEventListener('input', e => {
+      const { results, suggestion } = runSearch(e.target.value);
+      renderSearchResults(results, suggestion, e.target.value);
+    });
+  }
+  function openSearch() {
+    mountSearchDom();
+    ensureIndex();
+    const ov = document.getElementById('lepSearchOverlay');
+    const input = document.getElementById('lepSearchInput');
+    ov.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => input.focus(), 60);
+    renderSearchResults([], null, input.value);
+  }
+  function closeSearch() {
+    const ov = document.getElementById('lepSearchOverlay');
+    if (ov) ov.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    const ov = document.getElementById('lepSearchOverlay');
+    if (e.key === 'Escape' && ov && ov.classList.contains('show')) { closeSearch(); return; }
+    if (e.key === '/' && !ov?.classList.contains('show') && !/input|textarea|select/i.test(e.target.tagName) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openSearch(); }
+  });
+  window.LepSearch = { open: openSearch, close: closeSearch, setQuery: v => { const i = document.getElementById('lepSearchInput'); if (i) { i.value = v; i.dispatchEvent(new Event('input')); } } };
+
+  /* ─── Бейдж «избранное» в шапке ─── */
+  function updateFavBadge() {
+    let n = 0;
+    try { n = (window.LepStore ? LepStore.getFavorites().length : 0); } catch (e) {}
+    document.querySelectorAll('.fav-icon-link').forEach(link => {
+      let b = link.querySelector('.lep-fav-badge');
+      if (!b) { b = document.createElement('span'); b.className = 'lep-fav-badge'; link.appendChild(b); }
+      b.textContent = n > 99 ? '99+' : n;
+      link.classList.toggle('has-items', n > 0);
+    });
+  }
+  updateFavBadge();
+  window.addEventListener('lep-chrome-ready', updateFavBadge);
+  window.addEventListener('lep-fav-change', updateFavBadge);
+  window.addEventListener('storage', e => { if (e.key === 'lep_favorites_v1') updateFavBadge(); });
+
+  /* ─── LepScrub: наведение мышью на фото карточки листает снимки товара ───
+     Использование: LepScrub.mount(wrapEl, ['url(...)'/градиент, ...]) — wrapEl
+     станет позиционирующим контейнером, поверх текущего фона появятся слои-фото
+     и полоски-индикаторы; движение мыши по X переключает активный слой. */
+  function lepScrubMount(wrapEl, photos) {
+    if (!wrapEl || wrapEl.__lepScrub || !photos || photos.length < 2) return;
+    wrapEl.__lepScrub = true;
+    const wcs = getComputedStyle(wrapEl);
+    if (wcs.position === 'static') wrapEl.style.position = 'relative';
+    if (wcs.overflow !== 'hidden') wrapEl.style.overflow = 'hidden';
+    wrapEl.classList.add('lep-scrub-wrap');
+    const layers = photos.map((bg, i) => {
+      const d = document.createElement('div');
+      d.style.cssText = 'position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .3s ease;opacity:' + (i === 0 ? '1' : '0');
+      d.style.background = bg;
+      wrapEl.insertBefore(d, wrapEl.firstChild);
+      return d;
+    });
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'lep-scrub-dots';
+    const dots = photos.map(() => { const d = document.createElement('div'); d.className = 'lep-scrub-dot'; dotsWrap.appendChild(d); return d; });
+    dots[0].classList.add('active');
+    wrapEl.appendChild(dotsWrap);
+    function setIdx(idx) {
+      layers.forEach((l, i) => { l.style.opacity = i === idx ? '1' : '0'; });
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    wrapEl.addEventListener('mousemove', e => {
+      const rect = wrapEl.getBoundingClientRect();
+      if (!rect.width) return;
+      const x = e.clientX - rect.left;
+      setIdx(Math.max(0, Math.min(photos.length - 1, Math.floor((x / rect.width) * photos.length))));
+    });
+    wrapEl.addEventListener('mouseleave', () => setIdx(0));
+    wrapEl.addEventListener('touchmove', e => {
+      const rect = wrapEl.getBoundingClientRect();
+      if (!rect.width || !e.touches[0]) return;
+      const x = e.touches[0].clientX - rect.left;
+      setIdx(Math.max(0, Math.min(photos.length - 1, Math.floor((x / rect.width) * photos.length))));
+    }, { passive: true });
+  }
 })();

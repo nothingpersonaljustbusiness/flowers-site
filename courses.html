@@ -1383,6 +1383,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 }
 
 @media (max-width: 720px) {
+  .hero { padding: 84px 0 44px; }
   .event-card { grid-template-columns: 80px 1fr; gap: 16px; padding: 20px; }
   .event-action { grid-column: span 2; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--gray-200); }
   .event-card.featured .event-action { border-color: rgba(255,255,255,0.15); }
@@ -1393,17 +1394,34 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
   .topbar { display: none; }
 }
 
+@media (max-width: 600px) {
+  /* Схлопываем веер карточек в одну центрированную — ничего не выезжает за экран */
+  .certs-inner { gap: 40px; }
+  .cert-showcase { height: auto; max-width: 100%; overflow: visible; display: flex; justify-content: center; }
+  .cert-card { padding: 28px; }
+  .cert-card-1, .cert-card-3 { display: none; }
+  .cert-card-2 {
+    position: relative; left: auto; top: auto; transform: none;
+    width: 100%; max-width: 340px;
+  }
+  .gifts-cards { height: auto; max-width: 100%; display: flex; justify-content: center; }
+  .gift-card-1, .gift-card-3 { display: none; }
+  .gift-card-2 {
+    position: relative; left: auto; top: auto; transform: none;
+    width: 100%; max-width: 340px; height: auto; aspect-ratio: 360/220;
+  }
+}
+
 @media (max-width: 480px) {
   .gifts-options { grid-template-columns: 1fr; }
-  .cert-showcase { height: 380px; }
-  .cert-card { width: 220px; padding: 24px; }
-  .cert-recipient { font-size: 20px; }
+  .cert-recipient { font-size: 22px; }
 }
 </style>
 <!-- Общие модули -->
 <script src="site-chrome.js" defer></script>
 <script src="cart.js" defer></script>
 <script src="enroll.js" defer></script>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 

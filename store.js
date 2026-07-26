@@ -311,6 +311,19 @@
         return true;
       } catch(e){ return false; }
     },
+
+    /* ─── ИЗБРАННОЕ (ключ lep_favorites_v1) ─── общее для каталога и личного кабинета */
+    FAV_KEY: 'lep_favorites_v1',
+    getFavorites(){ try { return JSON.parse(localStorage.getItem('lep_favorites_v1')) || []; } catch(e){ return []; } },
+    isFavorite(id){ return this.getFavorites().includes(id); },
+    toggleFavorite(id){
+      let arr = this.getFavorites();
+      const has = arr.includes(id);
+      arr = has ? arr.filter(x => x !== id) : [id, ...arr];
+      try { localStorage.setItem('lep_favorites_v1', JSON.stringify(arr)); } catch(e){}
+      try { window.dispatchEvent(new CustomEvent('lep-fav-change')); } catch(e){}
+      return !has;
+    },
   };
 
   global.LepStore = LepStore;

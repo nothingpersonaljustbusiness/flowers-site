@@ -208,6 +208,9 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
   grid-template-columns: 1fr 420px;
   gap: 40px;
   align-items: flex-start;
+  min-width: 0;
+}
+.main > * { min-width: 0;
 }
 
 /* ─── SECTIONS ─── */
@@ -322,6 +325,8 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
   transition: color 0.2s;
 }
 .cart-item-action:hover { color: var(--pink); }
+.cart-item-action.on { color: var(--pink); }
+.cart-item-action.on svg { fill: var(--pink); }
 .cart-item-action svg { width: 14px; height: 14px; }
 
 .cart-item-right {
@@ -969,6 +974,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
   .delivery-types { grid-template-columns: 1fr; }
   .slots { grid-template-columns: repeat(2, 1fr); }
   .pay-methods { grid-template-columns: 1fr; }
+  .time-tabs { gap: 3px; }
+  .time-tab { flex: 1; padding: 8px 4px; font-size: 12px; text-align: center; }
 
   /* Sticky bottom CTA on mobile */
   .mobile-cta-bar {
@@ -1016,6 +1023,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 <script src="store.js" defer></script>
 <script src="site-chrome.js" defer></script>
 <script src="cart.js" defer></script>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -1472,6 +1480,7 @@ document.querySelectorAll('.slot').forEach(s => {
       const meta = bits.join(' <span class="sep">·</span> ');
       const pid = it.productId || String(it.id).split('-')[0];
       const isLinked = !!(window.LepStore && LepStore.getProducts && LepStore.getProducts().some(p => p.id === pid));
+      const favHTML = isLinked ? `<a class="cart-item-action${window.LepStore && LepStore.isFavorite(pid) ? ' on' : ''}" data-act="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>В избранное</a>` : '';
       return `
         <div class="cart-item${isLinked ? ' is-linked' : ''}" data-id="${it.id}"${isLinked ? ` data-pid="${pid}"` : ''}>
           <div class="cart-item-img" style="background: ${it.photo || FALLBACK}; background-size:cover; background-position:center;"></div>
@@ -1480,7 +1489,7 @@ document.querySelectorAll('.slot').forEach(s => {
             <div class="cart-item-name">${it.name || ''}</div>
             ${meta ? `<div class="cart-item-meta">${meta}</div>` : ''}
             <div class="cart-item-actions">
-              <a class="cart-item-action" data-act="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>В избранное</a>
+              ${favHTML}
               <a class="cart-item-action" data-act="remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Удалить</a>
             </div>
           </div>
@@ -1540,7 +1549,13 @@ document.querySelectorAll('.slot').forEach(s => {
       if (act === 'inc') LepCart.setQty(id, (it.qty || 1) + 1);
       else if (act === 'dec') { if ((it.qty || 1) > 1) LepCart.setQty(id, (it.qty || 1) - 1); } // минимум 1 — удаление только через «Удалить»
       else if (act === 'remove') removeWithUndo(id);
-      else if (act === 'fav') btn.classList.toggle('on');
+      else if (act === 'fav') {
+        const favPid = row.dataset.pid;
+        if (!favPid || !window.LepStore) return;
+        const on = LepStore.toggleFavorite(favPid);
+        btn.classList.toggle('on', !!on);
+        if (window.LepCart && LepCart.toast) LepCart.toast(on ? 'Добавлено в избранное' : 'Убрано из избранного');
+      }
     });
 
     // ─── Удаление с возможностью отмены ───

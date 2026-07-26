@@ -331,6 +331,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 }
 @media (max-width: 600px) {
   .topbar { display: none; }
+  .hero { min-height: auto; padding: 84px 0 48px; }
   .field-row { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: 1fr; }
   .footer-top { grid-template-columns: 1fr; }
@@ -341,6 +342,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 <script src="store.js" defer></script>
 <script src="site-chrome.js" defer></script>
 <script src="cart.js" defer></script>
+<script src="enroll.js" defer></script>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -794,12 +797,24 @@ function plural(n, one, few, many) {
   return many;
 }
 function goOrder() {
-  // prefill form select & scroll
-  const freqSel = document.getElementById('f-freq');
-  [...freqSel.options].forEach(o => { if (o.text === state.freqLabel) freqSel.value = o.value; });
-  const comment = document.getElementById('f-comment');
-  comment.value = 'Из конструктора: ' + fmt(state.budget) + ' ₽ · ' + state.freqLabel + ' · ' + state.style + ' · ' + state.term + ' ' + plural(state.term,'месяц','месяца','месяцев');
-  document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+  const termTxt = state.term + ' ' + plural(state.term, 'месяц', 'месяца', 'месяцев');
+  if (!window.LepEnroll) {
+    // запасной вариант, если enroll.js не загрузился — прежнее поведение
+    const freqSel = document.getElementById('f-freq');
+    [...freqSel.options].forEach(o => { if (o.text === state.freqLabel) freqSel.value = o.value; });
+    const comment = document.getElementById('f-comment');
+    comment.value = 'Из конструктора: ' + fmt(state.budget) + ' ₽ · ' + state.freqLabel + ' · ' + state.style + ' · ' + termTxt;
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  const month = document.getElementById('sumMonth').textContent;
+  LepEnroll.enroll({
+    title: 'Оформить <em>подписку</em>',
+    subtitle: 'Оставьте контакты — подтвердим подписку, согласуем первый букет и заведём вам личный кабинет.',
+    context: fmt(state.budget) + ' ₽ · ' + state.freqLabel + ' · ' + state.style + ' · ' + termTxt + ' · ' + month + ' ₽/мес',
+    contextLabel: 'Подписка',
+    appType: 'Заявка на подписку (конструктор)',
+  });
 }
 renderSummary();
 

@@ -1117,13 +1117,21 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 }
 
 @media (max-width: 640px) {
+  .similar-track { gap: 10px; }
+  .sim-card { flex: 0 0 calc((100% - 10px) / 2); }
+  .sim-body { padding: 10px; }
+  .sim-cat { font-size: 9px; margin-bottom: 4px; }
+  .sim-name { font-size: 12.5px; margin-bottom: 6px; }
+  .sim-row { padding-top: 8px; }
+  .sim-price { font-size: 13px; }
+  .sim-add { width: 28px; height: 28px; }
+  .sim-add svg { width: 11px; height: 11px; }
   .gallery { grid-template-columns: 60px 1fr; }
   .thumb { width: 60px; }
   .size-grid { grid-template-columns: repeat(2, 1fr); }
   .qty-cta { grid-template-columns: 1fr; }
   .qty { justify-content: center; }
   .composition-list { grid-template-columns: 1fr; }
-  .sim-card { flex: 0 0 80%; }
   .benefits { grid-template-columns: 1fr; }
   .tab-btn { padding: 18px 18px; font-size: 13px; }
   .topbar { display: none; }
@@ -1135,6 +1143,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 <script src="site-chrome.js" defer></script>
 <script src="cart.js" defer></script>
 <script src="enroll.js" defer></script>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -1171,7 +1180,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
       <div class="main-image" id="mainImage" onclick="toggleZoom(event)">
         <div class="main-image-bg" id="mainImageBg" style="background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%);"></div>
         <div class="main-image-badge">−15%</div>
-        <div class="main-image-fav" onclick="event.stopPropagation(); this.classList.toggle('on');">
+        <div class="main-image-fav" id="mainImageFav" onclick="event.stopPropagation(); toggleProductFav();">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </div>
         <div class="main-image-arrow prev" onclick="event.stopPropagation(); galleryNav(-1);" aria-label="Назад">
@@ -1282,7 +1291,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
           В корзину · 7 565 ₽
         </button>
-        <button class="cta-fav" onclick="this.classList.toggle('on');">
+        <button class="cta-fav" id="ctaFav" onclick="toggleProductFav();">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
       </div>
@@ -1711,6 +1720,16 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 const _params = new URLSearchParams(location.search);
 const _all = (window.LepStore ? LepStore.getProducts() : []);
 const P = _all.find(function (p) { return p.id === _params.get('id'); }) || _all[0] || null;
+function toggleProductFav() {
+  if (!P || !window.LepStore) return;
+  const on = LepStore.toggleFavorite(P.id);
+  document.querySelectorAll('#mainImageFav, #ctaFav').forEach(function (el) { el.classList.toggle('on', on); });
+}
+document.addEventListener('DOMContentLoaded', function () {
+  if (P && window.LepStore && LepStore.isFavorite(P.id)) {
+    document.querySelectorAll('#mainImageFav, #ctaFav').forEach(function (el) { el.classList.add('on'); });
+  }
+});
 
 // ─── Gallery ───
 const PHOTOS = (P && P.photos && P.photos.length) ? P.photos.slice() : ['linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%)'];
@@ -1829,28 +1848,80 @@ function getSimCardWidth() {
   if (!card) return 320;
   return card.getBoundingClientRect().width + 20;
 }
-function getSimMax() {
+// Максимум прокрутки в пикселях — трек останавливается ровно на последней
+// карточке и не делает лишний шаг с пустым местом после него.
+function getSimMaxOffset() {
   const track = document.getElementById('simTrack');
-  const cards = track.querySelectorAll('.sim-card');
-  const container = track.parentElement;
-  const visible = Math.floor(container.offsetWidth / getSimCardWidth());
-  return Math.max(0, cards.length - visible);
+  return Math.max(0, track.scrollWidth - track.parentElement.offsetWidth);
+}
+function getSimMaxPos() {
+  return Math.ceil(getSimMaxOffset() / getSimCardWidth());
 }
 function simNav(dir) {
   const track = document.getElementById('simTrack');
-  simPos = Math.max(0, Math.min(simPos + dir, getSimMax()));
-  track.style.transform = `translateX(-${simPos * getSimCardWidth()}px)`;
-  document.getElementById('simPrev').disabled = simPos === 0;
-  document.getElementById('simNext').disabled = simPos >= getSimMax();
+  const maxOffset = getSimMaxOffset();
+  simPos = Math.max(0, Math.min(simPos + dir, getSimMaxPos()));
+  const off = Math.min(simPos * getSimCardWidth(), maxOffset);
+  track.style.transform = `translateX(-${off}px)`;
+  document.getElementById('simPrev').disabled = off <= 0;
+  document.getElementById('simNext').disabled = off >= maxOffset - 1;
 }
 simNav(0);
+
+// Drag + трекпад для похожих товаров
+(function() {
+  const track = document.getElementById('simTrack');
+  const container = track.parentElement;
+  let dragging = false, startX = 0, startOff = 0, moved = false;
+  function curOff() { return Math.min(simPos * getSimCardWidth(), getSimMaxOffset()); }
+  function apply(off) { track.style.transform = `translateX(-${off}px)`; }
+  function snap(off) {
+    const maxOffset = getSimMaxOffset();
+    off = Math.max(0, Math.min(off, maxOffset));
+    simPos = Math.round(off / getSimCardWidth());
+    document.getElementById('simPrev').disabled = off <= 0;
+    document.getElementById('simNext').disabled = off >= maxOffset - 1;
+    apply(off);
+  }
+  function onStart(x) { dragging = true; moved = false; startX = x; startOff = curOff(); track.style.transition = 'none'; }
+  function onMove(x) {
+    if (!dragging) return;
+    const dx = x - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    apply(Math.max(0, Math.min(startOff - dx, getSimMaxOffset())));
+  }
+  function onEnd(x) { if (!dragging) return; dragging = false; track.style.transition = ''; snap(startOff - (x - startX)); }
+  track.addEventListener('dragstart', e => e.preventDefault());
+  track.addEventListener('mousedown', e => { onStart(e.pageX); e.preventDefault(); });
+  window.addEventListener('mousemove', e => onMove(e.pageX));
+  window.addEventListener('mouseup', e => onEnd(e.pageX));
+  track.addEventListener('touchstart', e => onStart(e.touches[0].pageX), { passive: true });
+  track.addEventListener('touchmove', e => onMove(e.touches[0].pageX), { passive: true });
+  track.addEventListener('touchend', e => onEnd(e.changedTouches[0].pageX));
+  track.style.cursor = 'grab';
+  let wheelOff = null, wheelTimer;
+  container.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    const delta = e.deltaX;
+    e.preventDefault();
+    const maxOffset = getSimMaxOffset();
+    const cur = wheelOff !== null ? wheelOff : curOff();
+    wheelOff = Math.max(0, Math.min(cur + delta, maxOffset));
+    track.style.transition = 'none';
+    apply(wheelOff);
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { track.style.transition = ''; snap(wheelOff); wheelOff = null; }, 140);
+  }, { passive: false });
+})();
 
 // ─── «Похожие букеты»: связать карточки с товарами + добавление в корзину ───
 (function wireSimilar() {
   const all = (window.LepStore ? LepStore.getProducts() : []) || [];
+  const wired = [];
   document.querySelectorAll('.sim-card').forEach(card => {
     const name = (card.querySelector('.sim-name') || {}).textContent || '';
     const prod = all.find(p => p.name.trim() === name.trim());
+    wired.push({ card, prod });
     // Переход в карточку товара по клику
     card.style.cursor = 'pointer';
     card.addEventListener('click', e => {
@@ -1876,6 +1947,18 @@ simNav(0);
       LepCart.toast('Добавлено в корзину');
     });
   });
+  // Наведение мышью на фото — листает снимки товара, не заходя в карточку.
+  // LepScrub (site-chrome.js) грузится с defer и может быть ещё не готов —
+  // монтируем сразу, если готов, и повторно по событию 'lep-chrome-ready'.
+  function mountScrubs() {
+    if (!window.LepScrub) return;
+    wired.forEach(({ card, prod }) => {
+      const imgEl = card.querySelector('.sim-img');
+      if (prod && imgEl && prod.photos && prod.photos.length > 1) LepScrub.mount(imgEl, prod.photos);
+    });
+  }
+  mountScrubs();
+  window.addEventListener('lep-chrome-ready', mountScrubs);
 })();
 </script>
 <script src="product.js"></script>

@@ -474,6 +474,7 @@ section { padding: 120px 0; }
   cursor: pointer;
   background: var(--gray-100);
   aspect-ratio: 1 / 1.05;
+  border-radius: 14px;
 }
 .witrine-card:nth-child(1) { grid-column: span 6; aspect-ratio: 1.55 / 1; }
 /* Правые плитки верхнего ряда тянутся на высоту большой плитки — низы выровнены */
@@ -1073,6 +1074,7 @@ footer {
   .witrine-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .witrine-card:nth-child(n) { grid-column: span 1; aspect-ratio: 1; }
   .witrine-card:nth-child(1) { grid-column: span 2; aspect-ratio: 16/9; }
+  .witrine-card:last-child { grid-column: span 2; aspect-ratio: 16/9; }
   .product-card { flex: 0 0 calc((100% - 24px) / 2); }
   .about-grid { grid-template-columns: 1fr; gap: 48px; }
   .duo { grid-template-columns: 1fr; }
@@ -1082,10 +1084,23 @@ footer {
   .container { padding: 0 24px; }
 }
 @media (max-width: 640px) {
-  .product-card { flex: 0 0 80%; }
-  .witrine-grid { grid-template-columns: 1fr; }
-  .witrine-card:nth-child(n) { grid-column: span 1; }
-  .witrine-card:nth-child(1) { aspect-ratio: 16/9; }
+  .products-track { gap: 10px; }
+  .product-card { flex: 0 0 calc((100% - 10px) / 2); }
+  .product-info { padding: 12px 2px 2px; }
+  .product-cat { font-size: 9.5px; margin-bottom: 5px; }
+  .product-name { font-size: 13px; margin-bottom: 6px; }
+  .product-fav, .product-badge { top: 8px; }
+  .product-fav { right: 8px; width: 30px; height: 30px; }
+  .product-fav svg { width: 13px; height: 13px; }
+  .product-badge { left: 8px; font-size: 8.5px; padding: 4px 8px; }
+  .witrine-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .witrine-card:nth-child(n) { grid-column: span 1; aspect-ratio: 1; }
+  .witrine-card:nth-child(1) { grid-column: span 2; aspect-ratio: 16/9; }
+  .witrine-card:last-child { grid-column: span 2; aspect-ratio: 16/9; }
+  .witrine-meta { left: 16px; right: 16px; bottom: 14px; }
+  .witrine-name { font-size: 16px; }
+  .witrine-card:nth-child(1) .witrine-name { font-size: 24px; }
+  .witrine-card-badge { top: 14px; left: 14px; padding: 5px 11px; font-size: 10px; }
   .about-features { grid-template-columns: 1fr; }
   .about-feature:nth-child(odd) { padding-right: 0; border-right: none; }
   .about-feature:nth-child(even) { padding-left: 0; }
@@ -1093,6 +1108,7 @@ footer {
   .topbar { display: none; }
 }
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -1448,16 +1464,18 @@ footer {
     .promo-strip .ps-link { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--black); padding-bottom: 4px; border-bottom: 1px solid var(--black); transition: all 0.2s; }
     .promo-strip .ps-link:hover { color: var(--pink); border-bottom-color: var(--pink); }
     .ps-viewport { position: relative; }
-    .ps-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 6px; scrollbar-width: none; }
+    .ps-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 30px 0 16px; margin: -30px 0 -16px; scrollbar-width: none; }
     .ps-track::-webkit-scrollbar { display: none; }
-    .ps-card { scroll-snap-align: start; flex: 0 0 calc((100% - 40px) / 3); min-width: 300px; position: relative; overflow: hidden; padding: 32px; min-height: 260px; display: flex; flex-direction: column; border: 1px solid var(--gray-200); text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; }
+    .ps-card { border-radius: 14px; scroll-snap-align: start; flex: 0 0 calc((100% - 40px) / 3); min-width: 300px; position: relative; border: 1px solid var(--gray-200); text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; }
     .ps-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
     .ps-card.theme-pink { background: var(--pink); color: #fff; border-color: var(--pink); }
     .ps-card.theme-dark { background: var(--black); color: #fff; border-color: var(--black); }
     .ps-card.theme-soft { background: var(--pink-soft); }
+    /* отдельный слой-обёртка: overflow:hidden тут, а не на .ps-card — иначе она же режет свою тень при наведении */
+    .ps-card-clip { position: relative; overflow: hidden; border-radius: 13px; padding: 32px; min-height: 260px; height: 100%; display: flex; flex-direction: column; }
     .ps-word { position: absolute; right: -20px; bottom: -50px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 180px; line-height: 0.7; color: rgba(0,0,0,0.04); pointer-events: none; }
     .ps-card.theme-pink .ps-word, .ps-card.theme-dark .ps-word { color: rgba(255,255,255,0.09); }
-    .ps-card > * { position: relative; z-index: 2; }
+    .ps-card-clip > * { position: relative; z-index: 2; }
     .ps-badge { align-self: flex-start; font-weight: 800; font-size: 30px; letter-spacing: -0.03em; line-height: 1; padding: 8px 15px; border-radius: 999px; margin-bottom: 18px; background: var(--black); color: #fff; }
     .ps-card.theme-pink .ps-badge { background: #fff; color: var(--pink); }
     .ps-card.theme-dark .ps-badge { background: var(--pink); color: #fff; }
@@ -1537,10 +1555,12 @@ footer {
 <section class="mc">
   <style>
     .mc { background: var(--white); }
-    .mc-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: none; }
+    .mc-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 30px 0 20px; margin: -30px 0 -20px; scrollbar-width: none; }
     .mc-track::-webkit-scrollbar { display: none; }
-    .mc-card { scroll-snap-align: start; flex: 0 0 calc((100% - 60px) / 4); min-width: 280px; border: 1px solid var(--gray-200); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; text-decoration: none; color: var(--black); }
+    .mc-card { border-radius: 14px; scroll-snap-align: start; flex: 0 0 calc((100% - 60px) / 4); min-width: 280px; border: 1px solid var(--gray-200); position: relative; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; text-decoration: none; color: var(--black); }
     .mc-card:hover { transform: translateY(-4px); border-color: var(--black); box-shadow: 0 24px 50px rgba(0,0,0,0.08); }
+    /* отдельный слой-обёртка: без него overflow:hidden на .mc-card обрезал бы box-shadow при наведении */
+    .mc-card-clip { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; height: 100%; }
     .mc-card-top { position: relative; height: 132px; padding: 18px 22px; display: flex; align-items: flex-start; justify-content: space-between; overflow: hidden; color: var(--white); }
     .mc-lvl-Старт { background: linear-gradient(135deg, #ffdbe8 0%, #ff8fab 100%); }
     .mc-lvl-Средний { background: linear-gradient(135deg, #ff5d86 0%, #e8245d 100%); }
@@ -1613,7 +1633,7 @@ footer {
     .sub-sum-link { display: block; text-align: center; margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.6); transition: color 0.2s; }
     .sub-sum-link:hover { color: var(--pink); }
     @media (max-width: 1000px) { .sub-grid { grid-template-columns: 1fr; } .sub-summary { position: static; } .sub-config { padding: 28px; } }
-    @media (max-width: 560px) { .sub-opts { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .sub-opts { grid-template-columns: 1fr 1fr; } .sub-opts.freq { grid-template-columns: 1fr; } .sub-opt { min-width: 0; } }
   </style>
   <div class="container">
     <div class="section-head fade-in">
@@ -1789,6 +1809,7 @@ function prodSlide(dir) {
     startX = x; startOff = prodPos * getCardWidth();
     track.style.transition = 'none';
   }
+  track.addEventListener('dragstart', e => e.preventDefault());
   function onMove(x) {
     if (!dragging) return;
     const dx = x - startX;
@@ -1806,12 +1827,34 @@ function prodSlide(dir) {
     const snapped = Math.min(prodPos * getCardWidth(), getMaxOffset());
     track.style.transform = `translateX(-${snapped}px)`;
   }
-  track.addEventListener('mousedown', e => onStart(e.pageX));
+  track.addEventListener('mousedown', e => { onStart(e.pageX); e.preventDefault(); });
   window.addEventListener('mousemove', e => onMove(e.pageX));
   window.addEventListener('mouseup', e => onEnd(e.pageX));
   track.addEventListener('touchstart', e => onStart(e.touches[0].pageX), { passive: true });
   track.addEventListener('touchmove', e => onMove(e.touches[0].pageX), { passive: true });
   track.addEventListener('touchend', e => onEnd(e.changedTouches[0].pageX));
+  track.style.cursor = 'grab';
+
+  // Трекпад (жест-скролл шлёт wheel с deltaX) — плавно двигаем ленту и снэпим по остановке.
+  // Вертикальный скролл (deltaY больше) не трогаем — страница должна листаться как обычно.
+  let wheelOff = null, wheelTimer;
+  container.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    const delta = e.deltaX;
+    e.preventDefault();
+    const cur = wheelOff !== null ? wheelOff : Math.min(prodPos * getCardWidth(), getMaxOffset());
+    wheelOff = Math.max(0, Math.min(cur + delta, getMaxOffset()));
+    track.style.transition = 'none';
+    track.style.transform = `translateX(-${wheelOff}px)`;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => {
+      prodPos = Math.round(wheelOff / getCardWidth());
+      const snapped = Math.min(prodPos * getCardWidth(), getMaxOffset());
+      track.style.transition = '';
+      track.style.transform = `translateX(-${snapped}px)`;
+      wheelOff = null;
+    }, 140);
+  }, { passive: false });
 
   // Клик по карточке → открыть товар (если не было перетаскивания); кнопки — свои действия
   const RAIL_IDS = ['p1','p2','p3','p4','p5','p6','p7']; // 8-я карточка (Мишка) — допutовар без страницы
@@ -1824,7 +1867,15 @@ function prodSlide(dir) {
       if (pid) window.location.href = 'product.html?id=' + pid;
     }, true);
     const fav = card.querySelector('.product-fav');
-    if (fav) fav.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); fav.classList.toggle('on'); });
+    if (fav) {
+      if (pid && window.LepStore && LepStore.isFavorite(pid)) fav.classList.add('on');
+      fav.addEventListener('click', e => {
+        e.stopPropagation(); e.preventDefault();
+        if (!pid || !window.LepStore) return;
+        const on = LepStore.toggleFavorite(pid);
+        fav.classList.toggle('on', on);
+      });
+    }
     const addBtn = card.querySelector('.product-add');
     if (addBtn) addBtn.addEventListener('click', e => {
       e.stopPropagation(); e.preventDefault();
@@ -1836,6 +1887,27 @@ function prodSlide(dir) {
       LepCart.toast('Добавлено в корзину');
     });
   });
+})();
+
+// Наведение мышью на фото — листает снимки товара, не заходя в карточку.
+// LepStore/LepScrub грузятся с defer и могут быть ещё не готовы к этому моменту —
+// монтируем сразу, если готовы, и повторно по событию 'lep-chrome-ready'.
+(function mountProductRailScrubs() {
+  const RAIL_IDS = ['p1','p2','p3','p4','p5','p6','p7'];
+  const track = document.getElementById('prodTrack');
+  if (!track) return;
+  function mount() {
+    if (!window.LepStore || !window.LepScrub) return;
+    const products = LepStore.getProducts();
+    track.querySelectorAll('.product-card').forEach((card, i) => {
+      const pid = RAIL_IDS[i];
+      const prod = pid ? products.find(p => p.id === pid) : null;
+      const imgEl = card.querySelector('.product-img');
+      if (prod && imgEl && prod.photos && prod.photos.length > 1) LepScrub.mount(imgEl, prod.photos);
+    });
+  }
+  mount();
+  window.addEventListener('lep-chrome-ready', mount);
 })();
 
 // ─── FADE-IN OBSERVER ───
@@ -1860,18 +1932,20 @@ function renderMC(){
     const lvl = m.level || 'Старт';
     const few = m.spots <= 3;
     return `<a href="courses.html" class="mc-card">
-      <div class="mc-card-top mc-lvl-${lvl}">
-        <span class="mc-card-letter">${(m.title||'').replace(/<[^>]+>/g,'').charAt(0)}</span>
-        <span class="mc-date"><b>${day}</b>${mon} · ${m.time}</span>
-        <span class="mc-lvl-pill">${lvl}</span>
-      </div>
-      <div class="mc-card-body">
-        <span class="mc-tag">${m.tag || 'Мастер-класс'} · ${m.duration||''}</span>
-        <div class="mc-name">${m.title}</div>
-        <div class="mc-master"><span class="av">${m.masterInit||'Л'}</span>${m.master||''}</div>
-        <div class="mc-foot">
-          <span class="mc-price">${(m.price||0).toLocaleString('ru-RU')} ₽</span>
-          <span class="mc-spots">${few ? '<b>осталось '+m.spots+'</b>' : 'мест: '+m.spots}</span>
+      <div class="mc-card-clip">
+        <div class="mc-card-top mc-lvl-${lvl}">
+          <span class="mc-card-letter">${(m.title||'').replace(/<[^>]+>/g,'').charAt(0)}</span>
+          <span class="mc-date"><b>${day}</b>${mon} · ${m.time}</span>
+          <span class="mc-lvl-pill">${lvl}</span>
+        </div>
+        <div class="mc-card-body">
+          <span class="mc-tag">${m.tag || 'Мастер-класс'} · ${m.duration||''}</span>
+          <div class="mc-name">${m.title}</div>
+          <div class="mc-master"><span class="av">${m.masterInit||'Л'}</span>${m.master||''}</div>
+          <div class="mc-foot">
+            <span class="mc-price">${(m.price||0).toLocaleString('ru-RU')} ₽</span>
+            <span class="mc-spots">${few ? '<b>осталось '+m.spots+'</b>' : 'мест: '+m.spots}</span>
+          </div>
         </div>
       </div>
     </a>`;
@@ -1947,12 +2021,14 @@ function renderPromoStrip() {
   const esc = s => (s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
   t.innerHTML = promos.map(p => `
     <a class="ps-card theme-${p.theme || 'soft'}" href="akcii.html">
-      <div class="ps-word">${esc((p.badge || '%').replace(/[^0-9%]/g,'').slice(0,3) || '%')}</div>
-      <div class="ps-badge">${esc(p.badge || '')}</div>
-      <div class="ps-kicker">${esc(p.kicker || 'Акция')}</div>
-      <div class="ps-title">${esc(p.title || '')}</div>
-      <p class="ps-desc">${esc(p.desc || '')}</p>
-      <span class="ps-go">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      <div class="ps-card-clip">
+        <div class="ps-word">${esc((p.badge || '%').replace(/[^0-9%]/g,'').slice(0,3) || '%')}</div>
+        <div class="ps-badge">${esc(p.badge || '')}</div>
+        <div class="ps-kicker">${esc(p.kicker || 'Акция')}</div>
+        <div class="ps-title">${esc(p.title || '')}</div>
+        <p class="ps-desc">${esc(p.desc || '')}</p>
+        <span class="ps-go">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
     </a>`).join('');
 }
 renderPromoStrip();

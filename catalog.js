@@ -368,7 +368,7 @@ function cardHTML(p, idx) {
         ${ribbonHTML}
         <div class="card-dots">${dotsHTML}</div>
         ${badgeHTML}
-        <button class="card-fav" aria-label="В избранное" onclick="event.stopPropagation(); this.classList.toggle('on');">
+        <button class="card-fav${LepStore.isFavorite(p.id) ? ' on' : ''}" aria-label="В избранное" onclick="event.stopPropagation(); toggleCardFav(this,'${p.id}');">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
         <div class="card-actions">
@@ -611,6 +611,12 @@ function addToCartFromModal() {
   closeModal();
 }
 
+function toggleCardFav(btn, id) {
+  const isOn = window.LepStore && LepStore.toggleFavorite(id);
+  btn.classList.toggle('on', isOn);
+}
+window.toggleCardFav = toggleCardFav;
+
 /* ─── Покупка в 1 клик ─── */
 function open1Click() { open1ClickFor(currentProduct ? currentProduct.idx : undefined); }
 function open1ClickFor(idx) {
@@ -643,6 +649,17 @@ function submitPopup() {
     document.getElementById('popupPhone').style.borderColor = 'var(--pink)';
     return;
   }
+  const name = document.getElementById('popupName').value.trim();
+  const p = currentProduct || {};
+  if (window.LepStore && LepStore.submitApplication) {
+    LepStore.submitApplication({
+      type: 'Заказ в 1 клик',
+      name: name || 'Без имени',
+      contact: phone,
+      phone: phone,
+      message: [p.name, p.size, p.price ? (fmtN(p.price) + ' ₽') : ''].filter(Boolean).join(' · '),
+    });
+  }
   document.getElementById('popupForm').style.display = 'none';
   document.getElementById('popupSuccess').classList.add('show');
   setTimeout(closePopup, 2400);
@@ -671,7 +688,7 @@ function flashFeedback(msg) {
 /* ─── Вид сетки ─── */
 function setView(cls) {
   const grid = document.getElementById('productGrid');
-  grid.classList.remove('cols-2', 'cols-4', 'list-view');
+  grid.classList.remove('cols-1', 'cols-2', 'cols-4', 'list-view');
   if (cls) grid.classList.add(cls);
   document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
   event.target.closest('.view-btn').classList.add('active');

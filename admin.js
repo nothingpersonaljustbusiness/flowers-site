@@ -643,7 +643,7 @@ function renderReviews(){
         <div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
             <span class="cell-strong">${r.author||'Покупатель'}</span>
-            <span style="color:var(--pink,#ff2d6b);letter-spacing:1px;font-size:14px">${stars}</span>
+            <span style="color:var(--pink,#500805);letter-spacing:1px;font-size:14px">${stars}</span>
             <span class="status ${RV_STATUS_CLS[r.status]||'new'}">${RV_STATUS[r.status]||r.status}</span>
           </div>
           <div class="cell-muted" style="margin-top:4px">Товар: <b>${r.productName||r.productId}</b> · ${r.date||''}</div>

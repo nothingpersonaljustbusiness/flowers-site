@@ -68,7 +68,7 @@
       .cart-icon-link .lep-cart-badge {
         position: absolute; top: -7px; right: -8px;
         min-width: 17px; height: 17px; padding: 0 4px;
-        border-radius: 999px; background: var(--pink, #ff2d6b); color: #fff;
+        border-radius: 999px; background: var(--pink, #500805); color: #fff;
         font-size: 10px; font-weight: 700; line-height: 17px; text-align: center;
         font-family: 'Manrope', sans-serif; letter-spacing: 0; pointer-events: none;
         transform: scale(0); transition: transform .28s cubic-bezier(.34,1.56,.64,1);
@@ -136,10 +136,10 @@
     if (!el) {
       el = document.createElement('div');
       el.id = 'lepCartToast';
-      el.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(120px);background:#0a0a0a;color:#fff;padding:14px 24px;border-radius:999px;font-weight:600;font-size:14px;z-index:9999;opacity:0;transition:opacity .35s ease, transform .35s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;box-shadow:0 14px 44px rgba(0,0,0,.28);';
+      el.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(120px);background:#1e0000;color:#fff;padding:14px 24px;border-radius:999px;font-weight:600;font-size:14px;z-index:9999;opacity:0;transition:opacity .35s ease, transform .35s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;box-shadow:0 14px 44px rgba(0,0,0,.28);';
       document.body.appendChild(el);
     }
-    el.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff2d6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' + msg;
+    el.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#500805" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' + msg;
     requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'translateX(-50%) translateY(0)'; });
     clearTimeout(el._t);
     el._t = setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(-50%) translateY(120px)'; }, 1900);

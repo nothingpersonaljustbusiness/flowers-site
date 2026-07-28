@@ -10,10 +10,10 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --black: #0a0a0a; --black-soft: #1a1a1a; --white: #ffffff;
+  --black: #1e0000; --black-soft: #500805; --white: #ffffff;
   --gray-50: #fafafa; --gray-100: #f4f4f4; --gray-200: #e8e8e8; --gray-300: #d4d4d4;
   --gray-400: #a3a3a3; --gray-500: #737373; --gray-700: #404040;
-  --pink: #ff2d6b; --pink-hover: #e8245d; --pink-soft: #fff0f4; --pink-50: #fff7fa;
+  --pink: #500805; --pink-hover: #1e0000; --pink-soft: #bc6d4f; --pink-50: #e8ccc1;
   --green: #1f8a5b; --green-soft: #e6f4ed; --amber: #b8860b; --amber-soft: #fbf3e0; --blue:#2a6fdb; --blue-soft:#e8f0fd;
   --container: 1640px; --gutter: 48px;
 }
@@ -58,9 +58,9 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
 
 /* ════════ LOGIN VIEW ════════ */
 .auth { min-height: calc(100vh - 120px); display: grid; grid-template-columns: 1.1fr 1fr; }
-.auth-visual { position: relative; overflow: hidden; background: #1a0e14; display: flex; flex-direction: column; justify-content: space-between; padding: 64px; color: var(--white); }
+.auth-visual { position: relative; overflow: hidden; background: #000; display: flex; flex-direction: column; justify-content: space-between; padding: 64px; color: var(--white); }
 .auth-visual-bg { position: absolute; inset: 0; background: url('img/hero-meadow.jpg') center/cover no-repeat; opacity: 0.55; }
-.auth-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(26,14,20,0.4) 0%, rgba(26,14,20,0.85) 100%); }
+.auth-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.85) 100%); }
 .auth-visual > * { position: relative; z-index: 2; }
 .auth-visual .logo { color: var(--white); }
 .auth-visual-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: clamp(30px, 3vw, 46px); line-height: 1.2; max-width: 520px; }
@@ -209,7 +209,7 @@ body.authed #authView { display: none; }
 .addr-add svg { width: 28px; height: 28px; }
 
 /* Bonuses */
-.bonus-hero { background: linear-gradient(135deg, #ff2d6b 0%, #c4516e 100%); color: var(--white); padding: 40px; position: relative; overflow: hidden; }
+.bonus-hero { background: linear-gradient(135deg, #500805 0%, #9d331f 100%); color: var(--white); padding: 40px; position: relative; overflow: hidden; }
 .bonus-hero-word { position: absolute; right: -10px; bottom: -50px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 220px; color: rgba(255,255,255,0.12); line-height: 0.8; }
 .bonus-hero > * { position: relative; z-index: 2; }
 .bonus-label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; font-weight: 600; }
@@ -241,7 +241,7 @@ body.authed #authView { display: none; }
 .empty p { font-size: 15px; }
 
 /* Modal */
-.modal-bg { position: fixed; inset: 0; background: rgba(10,10,10,0.5); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; }
+.modal-bg { position: fixed; inset: 0; background: rgba(30,0,0,0.5); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; }
 .modal-bg.show { display: flex; }
 .modal { background: var(--white); width: 100%; max-width: 480px; padding: 36px; position: relative; animation: panelIn 0.3s ease; }
 .modal h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 24px; }
@@ -297,9 +297,9 @@ footer { background: var(--black); color: var(--white); padding: 32px 0; font-si
       <div class="auth-visual-bg"></div>
       <a href="index.html" class="logo">
         <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
-          <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ff2d6b" stroke-width="1.4"/>
+          <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#500805" stroke-width="1.4"/>
           <path d="M16 6V26M8 16H24M10 10L22 22M22 10L10 22" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-          <circle cx="16" cy="16" r="2" fill="#ff2d6b"/>
+          <circle cx="16" cy="16" r="2" fill="#500805"/>
         </svg>
         Лепестория
       </a>

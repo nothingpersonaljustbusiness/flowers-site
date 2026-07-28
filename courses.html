@@ -12,8 +12,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #0a0a0a;
-  --black-soft: #1a1a1a;
+  --black: #1e0000;
+  --black-soft: #500805;
   --white: #ffffff;
   --gray-50: #fafafa;
   --gray-100: #f4f4f4;
@@ -22,9 +22,9 @@
   --gray-400: #a3a3a3;
   --gray-500: #737373;
   --gray-700: #404040;
-  --pink: #ff2d6b;
-  --pink-hover: #e8245d;
-  --pink-soft: #fff0f4;
+  --pink: #500805;
+  --pink-hover: #1e0000;
+  --pink-soft: #bc6d4f;
 
   --container: 1640px;
   --gutter: 48px;
@@ -74,7 +74,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
 /* ─── HERO ─── */
 .hero {
   position: relative;
-  background: linear-gradient(105deg, rgba(10,10,10,0.93) 0%, rgba(10,10,10,0.74) 52%, rgba(10,10,10,0.55) 100%), url('img/florist.jpg') center/cover no-repeat;
+  background: linear-gradient(105deg, rgba(0,0,0,0.93) 0%, rgba(0,0,0,0.74) 52%, rgba(0,0,0,0.55) 100%), url('img/florist.jpg') center/cover no-repeat;
   color: var(--white);
   padding: 120px 0 100px;
   overflow: hidden;
@@ -735,7 +735,7 @@ section { padding: 120px 0; }
 .program-btn:hover { background: var(--black); color: var(--white); }
 
 /* ─── POPUP ПРОГРАММЫ ─── */
-.pgm-modal-bg { position: fixed; inset: 0; background: rgba(10,10,10,0.55); backdrop-filter: blur(5px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; }
+.pgm-modal-bg { position: fixed; inset: 0; background: rgba(30,0,0,0.55); backdrop-filter: blur(5px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; }
 .pgm-modal-bg.show { display: flex; animation: pgmFade 0.25s ease; }
 @keyframes pgmFade { from { opacity: 0; } to { opacity: 1; } }
 .pgm-modal { background: var(--white); width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; position: relative; animation: pgmUp 0.32s cubic-bezier(0.4,0,0.2,1); }
@@ -790,7 +790,7 @@ section { padding: 120px 0; }
 }
 .package:hover { border-color: var(--pink); transform: translateY(-4px); }
 .package.featured {
-  background: linear-gradient(180deg, rgba(255,45,107,0.08) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(80,8,5,0.08) 0%, transparent 100%);
   border-color: var(--pink);
 }
 .package-badge {
@@ -1127,10 +1127,10 @@ section { padding: 120px 0; }
   text-align: center;
   transition: all 0.2s;
 }
-.gift-option:hover { border-color: var(--pink); background: rgba(255,45,107,0.05); }
+.gift-option:hover { border-color: var(--pink); background: rgba(80,8,5,0.05); }
 .gift-option.active {
   border-color: var(--pink);
-  background: rgba(255,45,107,0.12);
+  background: rgba(80,8,5,0.12);
 }
 .gift-option-amount {
   font-family: 'Manrope', sans-serif;
@@ -1169,21 +1169,21 @@ section { padding: 120px 0; }
   justify-content: space-between;
 }
 .gift-card-1 {
-  background: linear-gradient(135deg, #ffe5ec 0%, #ff7095 100%);
+  background: linear-gradient(135deg, #e8ccc1 0%, #bc6d4f 100%);
   color: var(--black);
   top: 0; left: 20px;
   transform: rotate(-6deg);
   z-index: 1;
 }
 .gift-card-2 {
-  background: linear-gradient(135deg, var(--pink) 0%, #d62455 100%);
+  background: linear-gradient(135deg, var(--pink) 0%, #9d331f 100%);
   color: var(--white);
   top: 70px; left: 100px;
   transform: rotate(0deg);
   z-index: 3;
 }
 .gift-card-3 {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  background: linear-gradient(135deg, #1e0000 0%, #500805 100%);
   color: var(--white);
   border: 1px solid rgba(255,255,255,0.1);
   top: 160px; left: 180px;
@@ -1799,8 +1799,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="cert-card cert-card-1">
           <div class="cert-logo">
             <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ff2d6b" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#ff2d6b"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#500805" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#500805"/>
             </svg>
             Лепестория
           </div>
@@ -1808,8 +1808,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="cert-card cert-card-2">
           <div class="cert-logo">
             <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ff2d6b" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#ff2d6b"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#500805" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#500805"/>
             </svg>
             Лепестория
           </div>
@@ -1876,8 +1876,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="gift-card gift-card-1">
           <div class="gift-card-logo">
             <svg class="gift-card-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#0a0a0a" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#0a0a0a"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#1e0000" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#1e0000"/>
             </svg>
             Лепестория
           </div>
@@ -1902,13 +1902,13 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="gift-card gift-card-3">
           <div class="gift-card-logo">
             <svg class="gift-card-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ff2d6b" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#ff2d6b"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#500805" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#500805"/>
             </svg>
-            <span style="color:#ff2d6b">Лепестория</span>
+            <span style="color:#500805">Лепестория</span>
           </div>
           <div>
-            <div class="gift-card-amount" style="color: #ff2d6b">30 000 ₽</div>
+            <div class="gift-card-amount" style="color: #500805">30 000 ₽</div>
             <div class="gift-card-label">Подарочный сертификат</div>
           </div>
         </div>

@@ -17,8 +17,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #0a0a0a;
-  --black-soft: #1a1a1a;
+  --black: #1e0000;
+  --black-soft: #500805;
   --white: #ffffff;
   --gray-50: #fafafa;
   --gray-100: #f4f4f4;
@@ -27,10 +27,10 @@
   --gray-400: #a3a3a3;
   --gray-500: #737373;
   --gray-700: #404040;
-  --pink: #ff2d6b;
-  --pink-hover: #e8245d;
-  --pink-soft: #fff0f4;
-  --pink-50: #fff7fa;
+  --pink: #500805;
+  --pink-hover: #1e0000;
+  --pink-soft: #bc6d4f;
+  --pink-50: #e8ccc1;
 
   --container: 1640px;
   --gutter: 48px;
@@ -565,7 +565,7 @@ section { padding: 120px 0; }
   width: 60%; height: 60%;
   top: 20%; left: 20%;
   background: radial-gradient(circle at 30% 30%, var(--pink-soft) 0%, transparent 60%),
-              radial-gradient(circle at 70% 70%, rgba(255,45,107,0.15) 0%, transparent 50%);
+              radial-gradient(circle at 70% 70%, rgba(80,8,5,0.15) 0%, transparent 50%);
   filter: blur(20px);
 }
 .ph-1 { background: linear-gradient(135deg, #f4e5e0 0%, #e8d4cc 100%); }
@@ -746,7 +746,7 @@ section { padding: 120px 0; }
   font-style: italic;
   font-weight: 500;
   font-size: 38px;
-  color: var(--pink);
+  color: #e8ccc1;
   line-height: 1;
   margin-bottom: 8px;
 }
@@ -872,10 +872,10 @@ section { padding: 120px 0; }
 }
 .duo-card > * { position: relative; z-index: 2; }
 .duo-card-1 .duo-card-bg {
-  background: linear-gradient(135deg, #ffd4e1 0%, #ff8fa3 50%, #ff2d6b 100%);
+  background: linear-gradient(135deg, #e8ccc1 0%, #bc6d4f 50%, #500805 100%);
 }
 .duo-card-2 .duo-card-bg {
-  background: linear-gradient(135deg, #2a2024 0%, #6b3845 50%, #c4516e 100%);
+  background: linear-gradient(135deg, #1e0000 0%, #500805 50%, #9d331f 100%);
 }
 .duo-card .ph-blossom {
   opacity: 0.4;
@@ -1562,9 +1562,9 @@ footer {
     /* отдельный слой-обёртка: без него overflow:hidden на .mc-card обрезал бы box-shadow при наведении */
     .mc-card-clip { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; height: 100%; }
     .mc-card-top { position: relative; height: 132px; padding: 18px 22px; display: flex; align-items: flex-start; justify-content: space-between; overflow: hidden; color: var(--white); }
-    .mc-lvl-Старт { background: linear-gradient(135deg, #ffdbe8 0%, #ff8fab 100%); }
-    .mc-lvl-Средний { background: linear-gradient(135deg, #ff5d86 0%, #e8245d 100%); }
-    .mc-lvl-Про { background: linear-gradient(135deg, #2a2024 0%, #6b2a40 100%); }
+    .mc-lvl-Старт { background: linear-gradient(135deg, #e8ccc1 0%, #bc6d4f 100%); }
+    .mc-lvl-Средний { background: linear-gradient(135deg, #bc6d4f 0%, #9d331f 100%); }
+    .mc-lvl-Про { background: linear-gradient(135deg, #1e0000 0%, #500805 100%); }
     .mc-card-letter { position: absolute; right: -6px; bottom: -54px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 150px; line-height: 0.7; color: rgba(255,255,255,0.22); pointer-events: none; }
     .mc-date { position: relative; z-index: 2; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; font-weight: 500; }
     .mc-date b { font-family: 'Manrope', sans-serif; font-style: normal; font-weight: 800; font-size: 30px; letter-spacing: -0.03em; margin-right: 4px; }

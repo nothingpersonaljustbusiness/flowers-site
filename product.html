@@ -12,8 +12,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #0a0a0a;
-  --black-soft: #1a1a1a;
+  --black: #1e0000;
+  --black-soft: #500805;
   --white: #ffffff;
   --gray-50: #fafafa;
   --gray-100: #f4f4f4;
@@ -22,9 +22,9 @@
   --gray-400: #a3a3a3;
   --gray-500: #737373;
   --gray-700: #404040;
-  --pink: #ff2d6b;
-  --pink-hover: #e8245d;
-  --pink-soft: #fff0f4;
+  --pink: #500805;
+  --pink-hover: #1e0000;
+  --pink-soft: #bc6d4f;
   --green: #2e8a4e;
 
   --container: 1640px;
@@ -813,7 +813,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
 /* ─── REVIEW MODAL ─── */
 .rv-overlay {
   position: fixed; inset: 0; z-index: 200;
-  background: rgba(10,10,10,0.55);
+  background: rgba(30,0,0,0.55);
   backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   display: flex; align-items: center; justify-content: center;
   padding: 24px; opacity: 0; pointer-events: none;
@@ -874,7 +874,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
 .rv-gate-ic svg { width: 30px; height: 30px; }
 .rv-gate-actions { display: flex; gap: 12px; margin-top: 28px; }
 .rv-btn-pink { background: var(--pink); color: var(--white); padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 14px; transition: background 0.2s; display: inline-flex; align-items: center; justify-content: center; }
-.rv-btn-pink:hover { background: var(--pink-hover, #e8245d); }
+.rv-btn-pink:hover { background: var(--pink-hover, #1e0000); }
 .rv-btn-ghost { background: var(--gray-100); color: var(--black); padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 14px; transition: background 0.2s; }
 .rv-btn-ghost:hover { background: var(--gray-200); }
 .rv-success { text-align: center; padding: 16px 0; }

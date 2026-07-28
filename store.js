@@ -111,7 +111,7 @@
       color:'Розовый', occasions:['Без повода','День рождения'], flowers:['Розы','Гипсофила'], style:'Романтичный',
       desc:'Лёгкий пастельный букет для повседневности — розовая гамма, гипсофила и эвкалипт.' },
     { id:'p5', name:'Полевая нежность', cat:'Цветы в корзине', price:6400,
-      photos:[PG.field,'linear-gradient(135deg,#ede0c8 0%,#b8a878 100%)','linear-gradient(135deg,#f4ecd8 0%,#ccb888 100%)'], letter:'F',
+      photos:["url('img/romashki.jpg')",'linear-gradient(135deg,#ede0c8 0%,#b8a878 100%)','linear-gradient(135deg,#f4ecd8 0%,#ccb888 100%)'], letter:'F',
       sku:'LP-105', stock:9, status:'active', sold:56, rating:4.6, reviews:56,
       composition:'Ромашки, васильки, лаванда', size:'M · 30×35 см', sizeCode:'M',
       color:'Микс', occasions:['Без повода'], flowers:['Альстромерия'], style:'Полевой',

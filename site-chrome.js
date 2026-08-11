@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   ЛЕПЕСТОРИЯ · Единая шапка и подвал (site-chrome.js)
+   РАКУРС · Единая шапка и подвал (site-chrome.js)
    Один источник правды для topbar + header + footer на ВСЕХ страницах.
    Меняешь здесь — меняется везеде.
 
@@ -41,7 +41,7 @@
         <path d="M16 6V26M8 16H24M10 10L22 22M22 10L10 22" stroke="#1e0000" stroke-width="1.2" stroke-linecap="round"/>
         <circle cx="16" cy="16" r="2" fill="#500805"/>
       </svg>
-      <div class="lp-word">Лепестория</div>
+      <div class="lp-word">Ракурс</div>
     </div>`;
     (document.body || document.documentElement).appendChild(pl);
   }
@@ -57,7 +57,7 @@
   const CFG = {
     phone: '+7 495 123-45-67',
     phoneHref: 'tel:+74951234567',
-    email: 'hello@lepestoria.ru',
+    email: 'hello@rakurs.ru',
     hours: 'Ежедневно 09:00 — 22:00',
     address: 'Москва, ул. Цветочная, 1',
   };
@@ -130,7 +130,7 @@
     <header>
       <div class="container">
         <div class="header-inner">
-          <a href="index.html" class="logo">${LOGO_SVG('#1e0000')}Лепестория</a>
+          <a href="index.html" class="logo">${LOGO_SVG('#1e0000')}Ракурс</a>
           <nav class="nav">${navHTML}</nav>
           <div class="header-actions">
             <button class="lep-burger" type="button" aria-label="Меню" onclick="window.LepMenu&&LepMenu.open()" style="display:flex">${ICON.menu}</button>
@@ -151,7 +151,7 @@
       <div class="container">
         <div class="footer-top">
           <div class="footer-brand">
-            <a href="index.html" class="logo">${LOGO_SVG('#ffffff')}Лепестория</a>
+            <a href="index.html" class="logo">${LOGO_SVG('#ffffff')}Ракурс</a>
             <p>Цветы, мастер-классы и подписка в Москве. Авторские букеты от профессиональных флористов.</p>
             <div class="footer-socials">
               <a href="#" class="footer-social" aria-label="Telegram">${ICON.tg}</a>
@@ -194,7 +194,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <div>© 2026 Лепестория. Все права защищены.</div>
+          <div>© 2026 Ракурс. Все права защищены.</div>
           <a href="#">Политика конфиденциальности</a>
           <div class="footer-pay"><span>VISA</span><span>MIR</span><span>MC</span><span>СБП</span></div>
         </div>
@@ -226,7 +226,7 @@
     <div class="lep-menu-scrim" id="lepMenuScrim"></div>
     <aside class="lep-menu" id="lepMenu" aria-label="Меню сайта">
       <div class="lep-menu-head">
-        <a href="index.html" class="logo">${LOGO_SVG('#ffffff')}Лепестория</a>
+        <a href="index.html" class="logo">${LOGO_SVG('#ffffff')}Ракурс</a>
         <button class="lep-menu-close" id="lepMenuClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="lep-menu-body">
@@ -341,10 +341,13 @@
     .lep-burger svg { width:20px; height:20px; }
   }
   @media (max-width:600px){ .footer-top { grid-template-columns:1fr; } }
-  /* REVEAL ON SCROLL (универсальное появление блоков) */
-  .lep-reveal { opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1); will-change:opacity,transform; }
-  .lep-reveal.in { opacity:1; transform:none; }
-  @media (prefers-reduced-motion: reduce){ .lep-reveal{opacity:1;transform:none;transition:none;} }
+  /* REVEAL ON SCROLL (универсальное появление блоков — повторяется при каждом входе во вьюпорт) */
+  .lep-reveal, .fade-in { opacity:0; transform:translateY(34px) scale(.98); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); will-change:opacity,transform; }
+  .lep-reveal.in, .fade-in.visible { opacity:1; transform:none; }
+  /* Текст: заголовки приоткрываются шторкой поверх появления блока */
+  .section-title { clip-path:inset(0 -6% 100% -6%); transition:clip-path 1.05s cubic-bezier(.65,0,.35,1) .08s; }
+  .lep-reveal.in .section-title, .fade-in.visible .section-title { clip-path:inset(0 -6% 0% -6%); }
+  @media (prefers-reduced-motion: reduce){ .lep-reveal, .fade-in, .section-title{opacity:1!important;transform:none!important;transition:none!important;clip-path:none!important;} }
   /* BURGER + DRAWER MENU */
   .lep-burger { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--black,#1e0000); transition:all .2s; flex-shrink:0; }
   .lep-burger:hover { background:var(--pink,#500805); color:#fff; }
@@ -423,23 +426,37 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
-  /* ─── Появление блоков при скролле ─── */
+  /* ─── Появление блоков при скролле — повторяется при каждом входе во вьюпорт ─── */
   let revealIO = null;
-  function reveal(el) {
+  function reveal(el, idx) {
+    if (idx && !el.style.transitionDelay && !/(^|\s)d[1-9](\s|$)/.test(el.className)) {
+      el.style.transitionDelay = Math.min(idx * 0.1, 0.5) + 's';
+    }
     if (!revealIO) {
       revealIO = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in', 'visible'); revealIO.unobserve(e.target); } });
-      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        entries.forEach(e => {
+          e.target.classList.toggle('in', e.isIntersecting);
+          e.target.classList.toggle('visible', e.isIntersecting);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
     }
     revealIO.observe(el);
   }
   function setupReveal() {
-    if (prefersReduced) return;
-    // Страницы со своей системой .fade-in — просто страхуем наблюдателем
-    const existing = document.querySelectorAll('.fade-in:not(.visible)');
-    if (existing.length >= 2) { existing.forEach(reveal); return; }
+    const existing = [...document.querySelectorAll('.fade-in')];
+    if (existing.length >= 2) {
+      if (prefersReduced) { existing.forEach(el => el.classList.add('visible')); return; }
+      const seen = new Map();
+      existing.forEach(el => {
+        const idx = seen.get(el.parentElement) || 0;
+        seen.set(el.parentElement, idx + 1);
+        reveal(el, idx);
+      });
+      return;
+    }
     // Иначе — авто-появление верхнеуровневых блоков страницы
     const skip = new Set(['lep-header', 'lep-footer', 'lep-preloader', 'scrim', 'toastWrap', 'drawer', 'drawerBg', 'modal', 'modalOverlay', 'popup', 'popupOverlay', 'drawerOverlay']);
+    let idx = 0;
     [...document.body.children].forEach(el => {
       const tag = el.tagName.toLowerCase();
       if (!['section', 'div', 'main', 'article'].includes(tag)) return;
@@ -452,8 +469,48 @@
       const r = el.getBoundingClientRect();
       if (r.height < 60) return; // пропускаем мелкие/служебные блоки
       el.classList.add('lep-reveal');
-      reveal(el);
+      if (prefersReduced) { el.classList.add('in'); return; }
+      reveal(el, idx++);
     });
+  }
+
+  /* ─── Счётчики цифр-достижений (.js-count) — считают вверх при каждом входе во вьюпорт ─── */
+  function lepFmtCount(v, decimals) {
+    const s = v.toFixed(decimals);
+    const parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return parts.join('.');
+  }
+  function initCounters() {
+    const els = [...document.querySelectorAll('.js-count')];
+    if (!els.length || prefersReduced) return;
+    els.forEach(el => {
+      const m = el.textContent.trim().match(/^([^\d]*)(\d[\d\s.,]*\d|\d)([^\d]*)$/);
+      if (!m) return;
+      const decimals = m[2].includes('.') ? m[2].split('.')[1].length : 0;
+      const target = parseFloat(m[2].replace(/\s/g, '').replace(',', '.'));
+      if (isNaN(target)) return;
+      el.__lc = { prefix: m[1], suffix: m[3], decimals, target };
+    });
+    function run(el) {
+      const c = el.__lc; if (!c) return;
+      if (el.__lcRaf) cancelAnimationFrame(el.__lcRaf);
+      if (el.__lcTimer) clearTimeout(el.__lcTimer);
+      el.__lcTimer = setTimeout(() => {
+        const dur = 1300; let t0 = null;
+        (function step(ts) {
+          if (!t0) t0 = ts;
+          const p = Math.min((ts - t0) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = c.prefix + lepFmtCount(eased * c.target, c.decimals) + c.suffix;
+          if (p < 1) el.__lcRaf = requestAnimationFrame(step);
+        })(performance.now());
+      }, 550);
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) run(e.target); });
+    }, { threshold: 0.5 });
+    els.forEach(el => { if (el.__lc) io.observe(el); });
   }
 
   function mount() {
@@ -464,6 +521,7 @@
     if (f) f.innerHTML = footerHTML();
     mountMenu();
     setupReveal();
+    initCounters();
     // сообщаем корзине, что шапка готова (если cart.js уже загружен)
     try { window.dispatchEvent(new CustomEvent('lep-chrome-ready')); } catch (e) {}
   }

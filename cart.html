@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Корзина — Лепестория</title>
+<title>Корзина — Ракурс</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1342,7 +1342,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         </div>
 
         <div class="promo-active" id="promoActive" style="display:none;">
-          <span><strong id="promoCode">LEPESTORIA15</strong> · скидка <span id="promoPct">15</span>% применена</span>
+          <span><strong id="promoCode">RAKURS15</strong> · скидка <span id="promoPct">15</span>% применена</span>
           <button id="promoRemove">×</button>
         </div>
 
@@ -1467,7 +1467,7 @@ document.querySelectorAll('.slot').forEach(s => {
     const fmt = n => Math.round(n).toLocaleString('ru-RU');
     const decl = (n, f) => { n = Math.abs(n) % 100; const n1 = n % 10; if (n > 10 && n < 20) return f[2]; if (n1 > 1 && n1 < 5) return f[1]; if (n1 === 1) return f[0]; return f[2]; };
     const FALLBACK = 'linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)';
-    const PROMOS = { 'LEPESTORIA15': 0.15, 'ВЕСНА10': 0.10, 'WELCOME': 0.10 };
+    const PROMOS = { 'RAKURS15': 0.15, 'ВЕСНА10': 0.10, 'WELCOME': 0.10 };
     let promo = null;
 
     function itemHTML(it) {

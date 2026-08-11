@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Лепестория — Цветы оптом в Москве для бизнеса</title>
+<title>Ракурс — Цветы оптом в Москве для бизнеса</title>
 <meta name="description" content="Оптовые поставки цветов в Москве: прямые контракты с фермами Эквадора, Голландии и Кении. От 50 стеблей, доставка с 6:00, персональный менеджер. Для цветочных магазинов, HoReCa и event-агентств.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,10 +175,10 @@ section { padding: 120px 0; }
 .tier .btn { width: 100%; justify-content: center; }
 
 /* ─── LOGISTICS ─── */
-.logi { background: #500805; color: var(--white); }
+.logi { background: #6b2318; color: var(--white); }
 .logi .section-label { color: var(--gray-400); }
 .logi .section-title { color: var(--white); }
-.logi .section-title em { color: var(--pink); }
+.logi .section-title em { color: #bc6d4f; }
 .logi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .logi-steps { position: relative; }
 .logi-step { display: grid; grid-template-columns: auto 1fr; gap: 28px; padding-bottom: 40px; position: relative; }
@@ -351,10 +351,10 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><div class="hero-stat-num">от <span>50</span></div><div class="hero-stat-label">стеблей — минимальный заказ</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">от <span class="js-count">50</span></div><div class="hero-stat-label">стеблей — минимальный заказ</div></div>
         <div class="hero-stat"><div class="hero-stat-num"><span>6:00</span></div><div class="hero-stat-label">доставка ранним утром</div></div>
-        <div class="hero-stat"><div class="hero-stat-num"><span>4</span> страны</div><div class="hero-stat-label">прямые поставки с ферм</div></div>
-        <div class="hero-stat"><div class="hero-stat-num">до <span>−15%</span></div><div class="hero-stat-label">скидка по объёму</div></div>
+        <div class="hero-stat"><div class="hero-stat-num"><span class="js-count">4</span> страны</div><div class="hero-stat-label">прямые поставки с ферм</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">до <span class="js-count">−15%</span></div><div class="hero-stat-label">скидка по объёму</div></div>
       </div>
     </div>
   </div>
@@ -816,12 +816,6 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 <div id="lep-footer"></div>
 
 <script>
-// ─── FADE-IN ON SCROLL ───
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
-
 // ─── FAQ аккордеон ───
 function toggleOptFaq(btn){
   const item = btn.closest('.faq-item');

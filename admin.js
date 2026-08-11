@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════
-   ЛЕПЕСТОРИЯ · Админ-панель — данные + логика
+   РАКУРС · Админ-панель — данные + логика
    Всё сохраняется в localStorage (lep_admin_v1)
 ════════════════════════════════════════════════ */
 const LS = 'lep_admin_v1';
@@ -144,7 +144,7 @@ function exportProductsCSV(){
   const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'lepestoria-tovary-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.download = 'rakurs-tovary-' + new Date().toISOString().slice(0,10) + '.csv';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast('Экспортировано товаров: ' + items.length, true);

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Лепестория — Цветочная подписка в Москве</title>
-<meta name="description" content="Цветочная подписка Лепестория: свежий букет каждую неделю, две недели или месяц. Соберите свой формат — бюджет, частота, стиль. Доставка по Москве.">
+<title>Ракурс — Цветочная подписка в Москве</title>
+<meta name="description" content="Цветочная подписка Ракурс: свежий букет каждую неделю, две недели или месяц. Соберите свой формат — бюджет, частота, стиль. Доставка по Москве.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -247,11 +247,11 @@ section { padding: 120px 0; }
 .faq-a-inner { padding-bottom: 26px; font-size: 15.5px; color: var(--gray-500); line-height: 1.7; max-width: 620px; }
 
 /* ─── ORDER FORM ─── */
-.order { background: var(--black); color: var(--white); }
+.order { background: #2e0d09; color: var(--white); }
 .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .order-intro .section-label { color: var(--gray-400); }
 .order-intro .section-title { color: var(--white); }
-.order-intro .section-title em { color: var(--pink); }
+.order-intro .section-title em { color: #bc6d4f; }
 .order-body { font-size: 17px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-top: 24px; max-width: 440px; font-weight: 300; }
 .order-perks { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
 .order-perk { display: flex; gap: 16px; align-items: flex-start; }
@@ -368,10 +368,10 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
       <a href="#how" class="btn btn-outline-light">Как это работает</a>
     </div>
     <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-num">−15%</div><div class="hero-stat-label">Дешевле разовых букетов</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">2 400+</div><div class="hero-stat-label">Активных подписок</div></div>
+      <div class="hero-stat"><div class="hero-stat-num js-count">−15%</div><div class="hero-stat-label">Дешевле разовых букетов</div></div>
+      <div class="hero-stat"><div class="hero-stat-num js-count">2 400+</div><div class="hero-stat-label">Активных подписок</div></div>
       <div class="hero-stat"><div class="hero-stat-num">1 клик</div><div class="hero-stat-label">Пауза или отмена</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">4.9</div><div class="hero-stat-label">Средняя оценка</div></div>
+      <div class="hero-stat"><div class="hero-stat-num js-count">4.9</div><div class="hero-stat-label">Средняя оценка</div></div>
     </div>
   </div>
 </section>
@@ -752,12 +752,6 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 <div id="lep-footer"></div>
 
 <script>
-// ─── FADE-IN ON SCROLL ───
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
-
 // ─── CONSTRUCTOR ───
 const state = { budget: 4000, per: 4, disc: 0.15, freqLabel: 'Раз в неделю', style: 'Нежная пастель', term: 1 };
 const fmt = n => n.toLocaleString('ru-RU');

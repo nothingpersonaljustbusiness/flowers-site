@@ -170,9 +170,9 @@
             <button class="active" data-view="grid">Сетка</button>
             <button data-view="table">Список</button>
           </div>
-          <button class="btn btn-ghost btn-sm" onclick="exportProductsCSV()" title="Скачать таблицу товаров"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Экспорт CSV</button>
-          <button class="btn btn-ghost btn-sm" onclick="triggerImportCSV()" title="Загрузить из CSV/Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Импорт CSV</button>
-          <input type="file" id="prodImportFile" accept=".csv" style="display:none" onchange="handleImportCSV(this)">
+          <button class="btn btn-ghost btn-sm" onclick="exportProductsCSV()" title="Скачать таблицу товаров (.xlsx)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Экспорт Excel</button>
+          <button class="btn btn-ghost btn-sm" onclick="triggerImportCSV()" title="Загрузить из Excel или Google Таблиц (экспортированных в .xlsx/.csv)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Импорт Excel</button>
+          <input type="file" id="prodImportFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleImportCSV(this)">
         </div>
         <div class="prod-grid" id="prodGrid"></div>
         <div class="table-wrap" id="prodTableWrap" style="display:none">
@@ -291,6 +291,7 @@
 
 <div class="toast-wrap" id="toastWrap"></div>
 
+<script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="store.js"></script>
 <script src="admin.js"></script>
 </body>

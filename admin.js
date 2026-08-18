@@ -115,38 +115,39 @@ function save(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch(
 function getProducts(){ return LepStore.getProducts(); }
 function setProducts(arr){ LepStore.setProducts(arr); }
 
-/* ════════ ЭКСПОРТ / ИМПОРТ ТОВАРОВ (CSV — открывается в Excel/Google Таблицах) ════════ */
-const CSV_COLS = ['id','name','cat','price','oldPrice','sku','stock','status','composition','size','sizeCode','color','style','desc','occasions','flowers','badge'];
-function csvField_(v){ v = (v===undefined||v===null) ? '' : String(v); return /[",\n;]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
-function parseCSV_(text){
-  const rows = []; let row = [], field = '', inQ = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i], next = text[i+1];
-    if (inQ) {
-      if (c === '"' && next === '"') { field += '"'; i++; }
-      else if (c === '"') { inQ = false; }
-      else field += c;
-    } else if (c === '"') inQ = true;
-    else if (c === ',') { row.push(field); field = ''; }
-    else if (c === '\r') { /* skip */ }
-    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
-    else field += c;
-  }
-  if (field.length || row.length) { row.push(field); rows.push(row); }
-  return rows.filter(r => !(r.length === 1 && r[0].trim() === ''));
+/* ════════ ЭКСПОРТ / ИМПОРТ ТОВАРОВ (Excel .xlsx — открывается в Excel и Google Таблицах) ════════
+   Фото файлом через таблицу не передаются (ячейка не тянет base64-картинку):
+   колонка photos принимает ссылки на уже размещённые фото через «; », например
+   с Google Drive («доступ по ссылке») или любого CDN. Уже загруженные в карточке
+   файлы при экспорте помечаются как [загружено] — заменить их можно только в карточке товара. */
+const XLS_COLS = ['id','name','cat','price','oldPrice','sku','stock','status','composition','size','sizeCode','color','style','desc','occasions','flowers','badge','photos'];
+function photosToCell_(photos){
+  if (!Array.isArray(photos) || !photos.length) return '';
+  return photos.map(ph => {
+    const m = /^url\((['"]?)(.*?)\1\)$/.exec(ph || '');
+    if (!m) return '';
+    return /^data:/.test(m[2]) ? '[загружено]' : m[2];
+  }).filter(Boolean).join('; ');
+}
+function cellToPhotos_(cell){
+  if (!cell) return [];
+  return String(cell).split(';').map(s => s.trim()).filter(s => s && s !== '[загружено]' && /^https?:\/\//.test(s)).map(u => `url('${u}')`);
 }
 function exportProductsCSV(){
   const items = getProducts();
-  const lines = [CSV_COLS.join(',')];
-  items.forEach(p => {
-    lines.push(CSV_COLS.map(k => csvField_(Array.isArray(p[k]) ? p[k].join(';') : p[k])).join(','));
+  const rows = items.map(p => {
+    const row = {};
+    XLS_COLS.forEach(k => {
+      if (k === 'photos') row.photos = photosToCell_(p.photos);
+      else row[k] = Array.isArray(p[k]) ? p[k].join('; ') : (p[k] === undefined ? '' : p[k]);
+    });
+    return row;
   });
-  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'rakurs-tovary-' + new Date().toISOString().slice(0,10) + '.csv';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const ws = XLSX.utils.json_to_sheet(rows, { header: XLS_COLS });
+  ws['!cols'] = XLS_COLS.map(k => ({ wch: k==='desc'?40:k==='photos'?34:k==='name'?26:14 }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Товары');
+  XLSX.writeFile(wb, 'rakurs-tovary-' + new Date().toISOString().slice(0,10) + '.xlsx');
   toast('Экспортировано товаров: ' + items.length, true);
 }
 function triggerImportCSV(){ document.getElementById('prodImportFile').click(); }
@@ -155,45 +156,46 @@ function handleImportCSV(input){
   const reader = new FileReader();
   reader.onload = () => {
     try {
-      const rows = parseCSV_(String(reader.result));
-      if (rows.length < 2) { toast('Файл пуст или без строк данных', false); input.value=''; return; }
-      const header = rows[0].map(h => h.trim());
-      const idx = {}; header.forEach((h,i) => idx[h] = i);
-      if (idx.name === undefined || idx.price === undefined) { toast('В файле нет колонок name и price', false); input.value=''; return; }
+      const wb = XLSX.read(reader.result, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+      if (!rows.length) { toast('Файл пуст или без строк данных', false); input.value=''; return; }
+      if (!('name' in rows[0]) || !('price' in rows[0])) { toast('В файле нет колонок name и price', false); input.value=''; return; }
       const existing = getProducts();
       const byId = {}; existing.forEach(p => byId[p.id] = p);
       let added = 0, updated = 0;
-      const get = (r,k) => idx[k] !== undefined ? (r[idx[k]] || '').trim() : '';
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i]; if (!r.length || (r.length === 1 && !r[0])) continue;
-        const name = get(r,'name'); if (!name) continue;
+      rows.forEach((r, i) => {
+        const name = String(r.name || '').trim(); if (!name) return;
         const data = {
-          name, cat: get(r,'cat') || 'Готовый букет',
-          price: parseFloat(get(r,'price')) || 0,
-          status: get(r,'status') || 'active',
-          sku: get(r,'sku'), composition: get(r,'composition'), size: get(r,'size'),
-          sizeCode: get(r,'sizeCode') || 'M', color: get(r,'color'), style: get(r,'style'), desc: get(r,'desc'),
-          occasions: get(r,'occasions') ? get(r,'occasions').split(';').map(s=>s.trim()).filter(Boolean) : [],
-          flowers: get(r,'flowers') ? get(r,'flowers').split(';').map(s=>s.trim()).filter(Boolean) : [],
-          stock: get(r,'stock') ? parseInt(get(r,'stock'),10) || 0 : 0,
+          name, cat: String(r.cat || '').trim() || 'Готовый букет',
+          price: parseFloat(r.price) || 0,
+          status: String(r.status || '').trim() || 'active',
+          sku: String(r.sku || '').trim(), composition: String(r.composition || '').trim(), size: String(r.size || '').trim(),
+          sizeCode: String(r.sizeCode || '').trim() || 'M', color: String(r.color || '').trim(), style: String(r.style || '').trim(), desc: String(r.desc || '').trim(),
+          occasions: String(r.occasions || '').split(';').map(s=>s.trim()).filter(Boolean),
+          flowers: String(r.flowers || '').split(';').map(s=>s.trim()).filter(Boolean),
+          stock: r.stock !== '' ? (parseInt(r.stock,10) || 0) : 0,
         };
-        const oldPriceRaw = get(r,'oldPrice'); if (oldPriceRaw) data.oldPrice = parseFloat(oldPriceRaw) || undefined;
-        const badgeRaw = get(r,'badge'); if (badgeRaw) data.badge = badgeRaw;
-        const id = get(r,'id');
-        if (id && byId[id]) { Object.assign(byId[id], data); updated++; }
-        else {
+        const oldPriceRaw = r.oldPrice; if (oldPriceRaw !== '' && oldPriceRaw !== undefined) data.oldPrice = parseFloat(oldPriceRaw) || undefined;
+        const badgeRaw = String(r.badge || '').trim(); if (badgeRaw) data.badge = badgeRaw;
+        const newPhotos = cellToPhotos_(r.photos);
+        const id = String(r.id || '').trim();
+        if (id && byId[id]) {
+          if (newPhotos.length) data.photos = newPhotos;
+          Object.assign(byId[id], data); updated++;
+        } else {
           const newId = id || ('p' + Date.now() + '_' + i);
-          const np = Object.assign({ id: newId, photos: ['linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)'], letter: (name[0]||'Т').toUpperCase(), sold: 0, rating: 5, reviews: 0 }, data);
+          const np = Object.assign({ id: newId, photos: newPhotos.length ? newPhotos : ['linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)'], letter: (name[0]||'Т').toUpperCase(), sold: 0, rating: 5, reviews: 0 }, data);
           existing.push(np); byId[newId] = np; added++;
         }
-      }
+      });
       setProducts(existing);
       renderProducts(); refreshBadges();
       toast(`Импорт готов — добавлено: ${added}, обновлено: ${updated}`, true);
-    } catch(err) { console.warn('CSV import error', err); toast('Не удалось прочитать файл', false); }
+    } catch(err) { console.warn('Excel import error', err); toast('Не удалось прочитать файл — проверьте формат .xlsx/.csv', false); }
     input.value = '';
   };
-  reader.readAsText(file, 'utf-8');
+  reader.readAsArrayBuffer(file);
 }
 function getMCs(){ return LepStore.getMasterclasses(); }
 function setMCs(arr){ LepStore.setMasterclasses(arr); }
@@ -439,7 +441,7 @@ function openProduct(id){
         <div class="dropzone" id="dropzone" onclick="document.getElementById('photoInput').click()">
           ${svg(I.upload,1.6)}
           <div class="dropzone-title">Перетащите фото сюда или <em>выберите файлы</em></div>
-          <div class="dropzone-sub">JPG, PNG до ~2 МБ · можно несколько</div>
+          <div class="dropzone-sub">JPG, PNG — сжимаются автоматически · можно несколько</div>
           <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)">
         </div>
         <div class="dz-preview" id="dzPreview"></div>
@@ -505,9 +507,31 @@ function setupDropzone(){
 function handleFiles(files){
   [...files].forEach(file=>{
     if(!file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = e=>{ uploadPhotos.push(`url('${e.target.result}')`); renderDzPreview(); };
-    reader.readAsDataURL(file);
+    compressImage_(file, 1400, 0.82)
+      .then(dataUrl=>{ uploadPhotos.push(`url('${dataUrl}')`); renderDzPreview(); })
+      .catch(()=>{ const reader = new FileReader(); reader.onload = e=>{ uploadPhotos.push(`url('${e.target.result}')`); renderDzPreview(); }; reader.readAsDataURL(file); });
+  });
+}
+// Пережимаем фото на клиенте перед сохранением в localStorage — иначе при
+// большом каталоге хранилище (лимит ~5-10 МБ на весь сайт) быстро переполнится.
+function compressImage_(file, maxSide, quality){
+  return new Promise((resolve, reject)=>{
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let { width, height } = img;
+      if (width > maxSide || height > maxSide) {
+        const scale = maxSide / Math.max(width, height);
+        width = Math.round(width*scale); height = Math.round(height*scale);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = reject;
+    img.src = url;
   });
 }
 function renderDzPreview(){
@@ -554,16 +578,17 @@ function saveProduct(e){
   }
   if(!data.oldPrice) delete data.oldPrice;
   const list = getProducts();
+  const label = editingProductId ? 'сохранён' : 'добавлен';
   if(editingProductId){
     const p = list.find(x=>x.id===editingProductId);
     Object.assign(p, data);
-    toast('Товар «'+name+'» сохранён', true);
   } else {
     list.unshift(Object.assign({ id:'p'+Date.now(), letter:(name[0]||'·').toUpperCase(), grad:'pink', sold:0, rating:5.0, reviews:0 }, data));
-    toast('Товар «'+name+'» добавлен', true);
   }
-  setProducts(list);
+  const ok = setProducts(list);
   save(); renderProducts(); renderDashboard(); closeDrawer();
+  if(ok) toast('Товар «'+name+'» '+label, true);
+  else toast('Хранилище браузера переполнено — товар не сохранён. Удалите старые фото/товары и попробуйте снова', false);
   return false;
 }
 

@@ -114,12 +114,13 @@
   /* Состав — короткие теги под селектором */
   const compWrap = document.querySelector('.compos');
   const compSelector = compWrap ? compWrap.closest('.selector') : null;
-  const parts = (d.composition || '').split(',').map(s => s.trim()).filter(Boolean);
+  const compItems = Array.isArray(d.composition) ? d.composition
+    : (d.composition || '').split(',').map(s => s.trim()).filter(Boolean).map(name => ({ name }));
   if (compSelector) {
-    if (parts.length) {
-      compWrap.innerHTML = parts.map(p => '<span class="compos-tag">' + p + '</span>').join('');
+    if (compItems.length) {
+      compWrap.innerHTML = compItems.map(it => '<span class="compos-tag">' + it.name + '</span>').join('');
       const hint = compSelector.querySelector('.selector-hint');
-      if (hint) hint.textContent = parts.length + ' ' + decl(parts.length, ['позиция', 'позиции', 'позиций']);
+      if (hint) hint.textContent = compItems.length + ' ' + decl(compItems.length, ['позиция', 'позиции', 'позиций']);
     } else {
       compSelector.style.display = 'none';
     }
@@ -144,17 +145,21 @@
   if (d.id !== 'p1') {
     const descText = document.querySelector('.desc-text');
     if (descText) descText.innerHTML = '<p>' + (d.desc || 'Описание появится совсем скоро.') + '</p>';
-    const compList = document.querySelector('.composition-list');
-    if (compList) {
-      compList.innerHTML = parts.length ? parts.map(p =>
-        '<div class="comp-card"><div class="comp-card-head"><div class="comp-card-name">' + p + '</div><div class="comp-card-count">—</div></div></div>'
-      ).join('') : '<div class="comp-card"><div class="comp-card-info">Состав уточняется у флориста.</div></div>';
-    }
+  }
+  /* Состав — карточки-позиции (единый источник с админки, для всех товаров без исключений) */
+  const compList = document.querySelector('.composition-list');
+  if (compList) {
+    compList.innerHTML = compItems.length ? compItems.map(it => {
+      const nameHTML = it.name + (it.variety ? ' <em>' + it.variety + '</em>' : '');
+      const countHTML = it.qty ? it.qty + '<small> ' + (it.unit || 'шт') + '</small>' : '—';
+      const infoHTML = it.desc ? '<div class="comp-card-info">' + it.desc + '</div>' : '';
+      return '<div class="comp-card"><div class="comp-card-head"><div class="comp-card-name">' + nameHTML + '</div><div class="comp-card-count">' + countHTML + '</div></div>' + infoHTML + '</div>';
+    }).join('') : '<div class="comp-card"><div class="comp-card-info">Состав уточняется у флориста.</div></div>';
   }
 
   /* Счётчики вкладок */
   const compCount = document.querySelector('.tab-btn[data-tab="compos"] .count');
-  if (compCount) compCount.textContent = parts.length || '—';
+  if (compCount) compCount.textContent = compItems.length || '—';
   const revCount = document.querySelector('#reviewsTab .count');
   if (revCount) revCount.textContent = d.reviews || 0;
 })();

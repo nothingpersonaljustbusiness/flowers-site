@@ -296,6 +296,13 @@ table.tbl { width: 100%; border-collapse: collapse; }
 .field textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.comp-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.comp-row { display: grid; grid-template-columns: 1.4fr 1fr 72px 72px 32px; gap: 8px; align-items: center; }
+.comp-row input { width: 100%; border: 1px solid var(--gray-300); padding: 9px 10px; font-size: 13px; color: var(--black); background: #fff; transition: border-color 0.18s; }
+.comp-row input:focus { outline: none; border-color: var(--pink); }
+.comp-row-x { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gray-400); transition: all 0.15s; flex-shrink: 0; }
+.comp-row-x:hover { background: #fdf0ee; color: #d33; }
+.comp-row-x svg { width: 14px; height: 14px; }
 
 /* image upload dropzone */
 .dropzone { border: 1.5px dashed var(--gray-300); border-radius: 8px; padding: 26px; text-align: center; cursor: pointer; transition: all 0.18s; background: var(--gray-50); position: relative; }

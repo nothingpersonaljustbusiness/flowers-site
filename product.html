@@ -7,7 +7,7 @@
 <meta name="description" content="Авторский букет «Розовый рассвет» из пионов, роз и эустомы. Доставка по Москве от 60 минут.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -25,6 +25,7 @@
   --pink: #500805;
   --pink-hover: #1e0000;
   --pink-soft: #bc6d4f;
+  --accent-light: #e8ccc1;
   --green: #2e8a4e;
 
   --container: 1640px;
@@ -51,7 +52,7 @@ img { max-width: 100%; display: block; }
 .topbar-inner { display: flex; justify-content: space-between; align-items: center; height: 36px; }
 .topbar-left { display: flex; gap: 28px; align-items: center; }
 .topbar-item { display: flex; align-items: center; gap: 8px; opacity: 0.78; }
-.topbar-item span { color: var(--pink); }
+.topbar-item span { color: var(--accent-light); }
 .topbar-socials { display: flex; gap: 16px; }
 .topbar-socials a { opacity: 0.65; transition: opacity 0.2s; }
 .topbar-socials a:hover { opacity: 1; color: var(--pink); }
@@ -224,8 +225,8 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
   margin-bottom: 12px;
 }
 .info-title {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
   font-size: clamp(36px, 4.5vw, 56px);
   letter-spacing: -0.035em;
   line-height: 0.98;
@@ -1001,8 +1002,8 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
 }
 .section-label::before { content: ''; width: 24px; height: 1px; background: var(--pink); }
 .section-title {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 700;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
   font-size: clamp(32px, 4vw, 56px);
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -1071,6 +1072,40 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
 }
 .sim-add:hover { background: var(--pink); transform: scale(1.1); }
 .sim-add svg { width: 13px; height: 13px; }
+.sim-img{position:relative}
+.card-actions{position:absolute;left:14px;right:14px;bottom:14px;z-index:5;display:flex;gap:8px;opacity:0;transform:translateY(12px);transition:all .3s}
+.sim-card:hover .card-actions{opacity:1;transform:translateY(0)}
+.card-eye-btn{width:40px;height:40px;background:var(--white);color:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.card-eye-btn:hover{background:var(--black);color:var(--white)}
+.card-eye-btn svg{width:16px;height:16px}
+.card-1click-btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--pink);color:var(--white);border-radius:999px;padding:11px 12px;font-size:12px;font-weight:700;white-space:nowrap;transition:all .2s}
+.card-1click-btn svg{width:14px;height:14px;flex-shrink:0}
+.card-1click-btn:hover{background:var(--pink-hover);transform:translateY(-1px)}
+.card-qty{display:flex;align-items:center;height:38px;background:var(--black);color:var(--white);border-radius:999px;flex-shrink:0;transition:background .2s}
+.card-qty button{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;color:inherit;flex-shrink:0}
+.card-qty .qty-minus{display:none}
+.card-qty .qty-val{display:none;min-width:20px;text-align:center;font-size:13px;font-weight:700;align-items:center;justify-content:center}
+.card-qty.has-qty .qty-minus,.card-qty.has-qty .qty-val{display:flex}
+.card-qty:hover{background:var(--pink)}
+.qp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+.qp-overlay.open{opacity:1;pointer-events:auto}
+.qp-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);width:min(420px,calc(100vw - 40px));background:var(--white);z-index:301;border-radius:16px;padding:32px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.qp-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.qp-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.qp-close:hover{background:var(--black);color:var(--white)}
+.qp-close svg{width:16px;height:16px}
+.qp-product{display:flex;gap:14px;align-items:center;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--gray-200)}
+.qp-img{width:64px;height:64px;border-radius:10px;background-size:cover;background-position:center;flex-shrink:0;background-color:var(--gray-100)}
+.qp-name{font-weight:700;font-size:15px;margin-bottom:4px}
+.qp-price{font-size:14px;color:var(--gray-500)}
+.qp-title{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;margin-bottom:8px}
+.qp-sub{font-size:13.5px;color:var(--gray-500);margin-bottom:18px;line-height:1.5}
+.qp-input{width:100%;padding:13px 16px;border:1px solid var(--gray-200);border-radius:10px;font-size:14px;font-family:inherit;margin-bottom:10px;display:block}
+.qp-input:focus{outline:none;border-color:var(--black)}
+.qp-success{display:none;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px 0;font-weight:600;color:var(--black)}
+.qp-success.show{display:flex}
+.qp-success svg{width:40px;height:40px;color:var(--green,#2e8a4e)}
+@media (max-width:600px){.qp-modal{padding:24px}}
 
 /* ─── FOOTER ─── */
 footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
@@ -1085,10 +1120,10 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 .footer-col ul { list-style: none; }
 .footer-col li { margin-bottom: 12px; }
 .footer-col a { font-size: 14px; color: rgba(255,255,255,0.55); transition: color 0.2s; }
-.footer-col a:hover { color: var(--pink); }
+.footer-col a:hover { color: var(--accent-light); }
 .footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 12px; color: rgba(255,255,255,0.35); }
 .footer-bottom a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
-.footer-bottom a:hover { color: var(--pink); }
+.footer-bottom a:hover { color: var(--accent-light); }
 @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; } }
 @media (max-width: 600px) { .footer-top { grid-template-columns: 1fr; } }
 
@@ -1625,73 +1660,73 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
       <div class="similar-track" id="simTrack">
 
         <article class="sim-card">
-          <div class="sim-img" style="background: linear-gradient(135deg, #ffdbe8 0%, #ff95b5 100%);"></div>
+          <div class="sim-img" style="background: linear-gradient(135deg, #ffdbe8 0%, #ff95b5 100%);"><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div></div>
           <div class="sim-body">
             <div class="sim-cat">Готовый букет</div>
             <div class="sim-name">Розовое облако</div>
             <div class="sim-row">
               <div class="sim-price">3 800 ₽</div>
-              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
 
         <article class="sim-card">
-          <div class="sim-img" style="background: linear-gradient(135deg, #f4e5e0 0%, #d4b8a8 100%);"></div>
+          <div class="sim-img" style="background: linear-gradient(135deg, #f4e5e0 0%, #d4b8a8 100%);"><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div></div>
           <div class="sim-body">
             <div class="sim-cat">Монобукет</div>
             <div class="sim-name">Пионы · 25 шт</div>
             <div class="sim-row">
               <div class="sim-price">5 200 ₽</div>
-              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
 
         <article class="sim-card">
-          <div class="sim-img" style="background: linear-gradient(135deg, #e8d5dc 0%, #b88a98 100%);"></div>
+          <div class="sim-img" style="background: linear-gradient(135deg, #e8d5dc 0%, #b88a98 100%);"><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div></div>
           <div class="sim-body">
             <div class="sim-cat">Авторский букет</div>
             <div class="sim-name">Сирень и пион</div>
             <div class="sim-row">
               <div class="sim-price">9 200 ₽</div>
-              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
 
         <article class="sim-card">
-          <div class="sim-img" style="background: linear-gradient(135deg, #fff0f4 0%, #f4c8d4 100%);"></div>
+          <div class="sim-img" style="background: linear-gradient(135deg, #fff0f4 0%, #f4c8d4 100%);"><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div></div>
           <div class="sim-body">
             <div class="sim-cat">Авторский букет</div>
             <div class="sim-name">Утренний шёлк</div>
             <div class="sim-row">
               <div class="sim-price">8 900 ₽</div>
-              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
 
         <article class="sim-card">
-          <div class="sim-img" style="background: linear-gradient(135deg, #ffd8e0 0%, #ff95a8 100%);"></div>
+          <div class="sim-img" style="background: linear-gradient(135deg, #ffd8e0 0%, #ff95a8 100%);"><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div></div>
           <div class="sim-body">
             <div class="sim-cat">Монобукет</div>
             <div class="sim-name">Тюльпаны · 51 шт</div>
             <div class="sim-row">
               <div class="sim-price">4 400 ₽</div>
-              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
 
         <article class="sim-card">
-          <div class="sim-img" style="background: linear-gradient(135deg, #f0e0e8 0%, #c898b8 100%);"></div>
+          <div class="sim-img" style="background: linear-gradient(135deg, #f0e0e8 0%, #c898b8 100%);"><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div></div>
           <div class="sim-body">
             <div class="sim-cat">Готовый букет</div>
             <div class="sim-name">Эустома и розы</div>
             <div class="sim-row">
               <div class="sim-price">4 200 ₽</div>
-              <button class="sim-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1925,27 +1960,60 @@ simNav(0);
     // Переход в карточку товара по клику
     card.style.cursor = 'pointer';
     card.addEventListener('click', e => {
-      if (e.target.closest('.sim-add')) return;
+      if (e.target.closest('.card-qty, .card-actions')) return;
       if (prod) window.location.href = 'product.html?id=' + encodeURIComponent(prod.id);
       else window.location.href = 'catalog.html';
     });
-    // Кнопка «+» — добавить в корзину
-    const addBtn = card.querySelector('.sim-add');
-    if (addBtn) addBtn.addEventListener('click', e => {
+    const eyeBtn = card.querySelector('.card-eye-btn');
+    if (eyeBtn) eyeBtn.addEventListener('click', e => {
       e.stopPropagation();
-      if (!window.LepCart) return;
-      if (prod) {
-        LepCart.add({ id: prod.id, name: prod.name, cat: prod.cat, price: prod.price,
-          oldPrice: prod.oldPrice || 0, photo: (prod.photos && prod.photos[0]) || '',
-          size: prod.size, composition: prod.composition }, 1);
-      } else {
-        const priceTxt = (card.querySelector('.sim-price') || {}).textContent || '0';
-        const price = parseInt(priceTxt.replace(/\D/g, ''), 10) || 0;
-        const cat = (card.querySelector('.sim-cat') || {}).textContent || '';
-        LepCart.add({ id: 'sim-' + name.trim(), name: name.trim(), cat, price, photo: '' }, 1);
-      }
-      LepCart.toast('Добавлено в корзину');
+      if (prod) window.location.href = 'product.html?id=' + encodeURIComponent(prod.id);
+      else window.location.href = 'catalog.html';
     });
+    const oneClickBtn = card.querySelector('.card-1click-btn');
+    if (oneClickBtn) oneClickBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (prod) qpOpen({ name: prod.name, price: prod.price, photo: (prod.photos && prod.photos[0]) || '' });
+      else {
+        const priceTxt = (card.querySelector('.sim-price') || {}).textContent || '0';
+        qpOpen({ name: name.trim(), price: parseInt(priceTxt.replace(/\D/g, ''), 10) || 0, photo: '' });
+      }
+    });
+    const qtyEl = card.querySelector('.card-qty');
+    if (qtyEl) {
+      const qid = prod ? prod.id : ('sim-' + name.trim());
+      const syncQty = () => {
+        const it = window.LepCart ? LepCart.find(qid) : null;
+        const q = it ? (it.qty || 0) : 0;
+        qtyEl.querySelector('.qty-val').textContent = q;
+        qtyEl.classList.toggle('has-qty', q > 0);
+      };
+      qtyEl.querySelector('.qty-plus').addEventListener('click', e => {
+        e.stopPropagation();
+        if (!window.LepCart) return;
+        const ex = LepCart.find(qid);
+        if (ex) { LepCart.setQty(qid, (ex.qty || 1) + 1); return; }
+        if (prod) {
+          LepCart.add({ id: prod.id, name: prod.name, cat: prod.cat, price: prod.price,
+            oldPrice: prod.oldPrice || 0, photo: (prod.photos && prod.photos[0]) || '',
+            size: prod.size, composition: prod.composition }, 1);
+        } else {
+          const priceTxt = (card.querySelector('.sim-price') || {}).textContent || '0';
+          const price = parseInt(priceTxt.replace(/\D/g, ''), 10) || 0;
+          const cat = (card.querySelector('.sim-cat') || {}).textContent || '';
+          LepCart.add({ id: qid, name: name.trim(), cat, price, photo: '' }, 1);
+        }
+        LepCart.toast('Добавлено в корзину');
+      });
+      qtyEl.querySelector('.qty-minus').addEventListener('click', e => {
+        e.stopPropagation();
+        if (!window.LepCart) return;
+        const ex = LepCart.find(qid); if (!ex) return;
+        if ((ex.qty || 1) <= 1) LepCart.remove(qid); else LepCart.setQty(qid, ex.qty - 1);
+      });
+      syncQty();
+      window.addEventListener('lep-cart-change', syncQty);
+    }
   });
   // Наведение мышью на фото — листает снимки товара, не заходя в карточку.
   // LepScrub (site-chrome.js) грузится с defer и может быть ещё не готов —
@@ -2131,5 +2199,58 @@ simNav(0);
 </script>
 
 
+<div class="qp-overlay" id="qpOverlay" onclick="if(event.target===this) qpClose()"></div>
+<div class="qp-modal" id="qpModal" role="dialog" aria-modal="true">
+  <button class="qp-close" onclick="qpClose()" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="qp-product">
+    <div class="qp-img" id="qpImg"></div>
+    <div><div class="qp-name" id="qpName"></div><div class="qp-price" id="qpPrice"></div></div>
+  </div>
+  <div id="qpForm">
+    <div class="qp-title">Купить в один клик</div>
+    <p class="qp-sub">Оставьте телефон — перезвоним и подтвердим заказ.</p>
+    <input type="tel" class="qp-input" id="qpPhone" placeholder="+7 (___) ___-__-__">
+    <input type="text" class="qp-input" id="qpNameInput" placeholder="Имя (необязательно)">
+    <button class="btn btn-pink" style="width:100%" onclick="qpSubmit()">Отправить</button>
+  </div>
+  <div class="qp-success" id="qpSuccess">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+    Заявка принята! Мы скоро позвоним.
+  </div>
+</div>
+<script>
+let qpItem = null;
+function qpOpen(item){
+  qpItem = item || {};
+  document.getElementById('qpImg').style.background = qpItem.photo || 'linear-gradient(135deg,#ffe5ec,#ff95a8)';
+  document.getElementById('qpName').textContent = qpItem.name || '';
+  document.getElementById('qpPrice').textContent = qpItem.price ? qpItem.price.toLocaleString('ru-RU') + ' ₽' : '';
+  document.getElementById('qpForm').style.display = '';
+  document.getElementById('qpSuccess').classList.remove('show');
+  document.getElementById('qpPhone').value = '';
+  document.getElementById('qpNameInput').value = '';
+  document.getElementById('qpOverlay').classList.add('open');
+  document.getElementById('qpModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function qpClose(){
+  document.getElementById('qpOverlay').classList.remove('open');
+  document.getElementById('qpModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function qpSubmit(){
+  const phone = document.getElementById('qpPhone').value.trim();
+  if(!phone){ document.getElementById('qpPhone').style.borderColor = 'var(--pink)'; return; }
+  const nm = document.getElementById('qpNameInput').value.trim();
+  if (window.LepStore && LepStore.submitApplication) {
+    LepStore.submitApplication({ type:'Заказ в 1 клик', name: nm || 'Без имени', contact: phone, phone,
+      message: [qpItem && qpItem.name, qpItem && qpItem.price ? (qpItem.price.toLocaleString('ru-RU')+' ₽') : ''].filter(Boolean).join(' · ') });
+  }
+  document.getElementById('qpForm').style.display = 'none';
+  document.getElementById('qpSuccess').classList.add('show');
+  setTimeout(qpClose, 2200);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') qpClose(); });
+</script>
 </body>
 </html>

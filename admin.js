@@ -421,12 +421,14 @@ function delProduct(id){ const list=getProducts(); const p=list.find(x=>x.id===i
 /* ─── Форма товара (загрузка фото) ─── */
 let editingProductId = null;
 let uploadPhotos = []; // dataURLs
+let compRows = []; // состав букета: [{name,variety,qty,unit}]
 function openProduct(id){
   editingProductId = id || null;
   const p = id ? getProducts().find(x=>x.id===id) : null;
   document.getElementById('drawerTitle').textContent = p ? 'Редактировать товар' : 'Новый товар';
   document.getElementById('drawerSub').textContent = p ? p.sku : 'Заполните карточку и загрузите фото';
   uploadPhotos = p && p.photos ? [...p.photos] : [];
+  compRows = p && p.composition ? (Array.isArray(p.composition) ? p.composition.map(r=>({...r})) : String(p.composition).split(',').map(s=>s.trim()).filter(Boolean).map(name=>({name,variety:'',qty:'',unit:'шт'}))) : [];
   const F = LepStore.FILTERS;
   const catOpts = CATS.map(c=>`<option value="${c}" ${p&&p.cat===c?'selected':''}>${c}</option>`).join('');
   const colorOpts = `<option value="">— не указан —</option>`+F.colors.map(c=>`<option value="${c.value}" ${p&&p.color===c.value?'selected':''}>${c.value}</option>`).join('');
@@ -465,7 +467,11 @@ function openProduct(id){
       </div>
       <div class="field"><label>Повод</label><div class="pickchips">${occChips}</div></div>
       <div class="field"><label>Состав <span class="hint">(цветы для фильтра)</span></label><div class="pickchips">${flowerChips}</div></div>
-      <div class="field"><label>Состав — текст для карточки</label><input type="text" id="f-comp" value="${p?(p.composition||'').replace(/"/g,'&quot;'):''}" placeholder="Напр. Пионы, розы, эустома"></div>
+      <div class="field">
+        <label>Состав букета <span class="hint">— позиции с количеством, показываются на карточке товара</span></label>
+        <div class="comp-rows" id="compRows"></div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="addCompRow()">+ Добавить позицию</button>
+      </div>
       <div class="field-row">
         <div class="field"><label>Размер — подпись</label><input type="text" id="f-size" value="${p?(p.size||''):''}" placeholder="M · 28×35 см"></div>
         <div class="field"><label>Бейдж <span class="hint">(необязательно)</span></label><input type="text" id="f-badge" value="${p&&p.badge?p.badge:''}" placeholder="Хит / −15% / Новинка"></div>
@@ -491,9 +497,24 @@ function openProduct(id){
     <button class="btn btn-ghost" onclick="closeDrawer()">Отмена</button>
     <button class="btn btn-pink" onclick="document.getElementById('prodForm').requestSubmit()">${svg(I.check)} ${p?'Сохранить':'Добавить товар'}</button>`;
   renderDzPreview();
+  renderCompRows();
   setupDropzone();
   openDrawer();
 }
+function renderCompRows(){
+  const wrap = document.getElementById('compRows'); if(!wrap) return;
+  wrap.innerHTML = compRows.map((r,i)=>`
+    <div class="comp-row">
+      <input type="text" placeholder="Название (Пион)" value="${(r.name||'').replace(/"/g,'&quot;')}" oninput="updateCompRow(${i},'name',this.value)">
+      <input type="text" placeholder="Сорт" value="${(r.variety||'').replace(/"/g,'&quot;')}" oninput="updateCompRow(${i},'variety',this.value)">
+      <input type="number" placeholder="Кол-во" min="0" value="${r.qty||''}" oninput="updateCompRow(${i},'qty',this.value)">
+      <input type="text" placeholder="шт" value="${(r.unit||'шт').replace(/"/g,'&quot;')}" oninput="updateCompRow(${i},'unit',this.value)">
+      <button type="button" class="comp-row-x" onclick="removeCompRow(${i})">${svg(I.x,2.2)}</button>
+    </div>`).join('') || '<div class="hint" style="padding:4px 0">Состав пока не заполнен — добавьте позицию.</div>';
+}
+function addCompRow(){ compRows.push({name:'',variety:'',qty:'',unit:'шт'}); renderCompRows(); }
+function removeCompRow(i){ compRows.splice(i,1); renderCompRows(); }
+function updateCompRow(i,key,val){ if(compRows[i]) compRows[i][key] = key==='qty' ? (val===''?'':+val) : val; }
 let visState = 'active';
 function setVis(v){ visState=v; document.querySelectorAll('#visSeg button').forEach(b=>b.classList.toggle('active', b.dataset.vis===v)); }
 function setupDropzone(){
@@ -558,7 +579,7 @@ function saveProduct(e){
     sizeCode: document.getElementById('f-sizecode').value,
     style: document.getElementById('f-style').value,
     occasions, flowers,
-    composition: document.getElementById('f-comp').value.trim(),
+    composition: compRows.filter(r=>r.name&&r.name.trim()).map(r=>({name:r.name.trim(),variety:(r.variety||'').trim(),qty:r.qty?+r.qty:0,unit:(r.unit||'шт').trim()})),
     size: document.getElementById('f-size').value.trim(),
     badge: document.getElementById('f-badge').value.trim(),
     desc: document.getElementById('f-desc').value.trim(),

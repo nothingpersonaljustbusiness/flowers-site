@@ -6,7 +6,7 @@
 <title>Корзина — Ракурс</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -23,6 +23,7 @@
   --pink: #500805;
   --pink-hover: #1e0000;
   --pink-soft: #bc6d4f;
+  --accent-light: #e8ccc1;
   --green: #2e8a4e;
 
   --container: 1640px;
@@ -50,7 +51,7 @@ input, select, textarea { font-family: inherit; }
 .topbar-inner { display: flex; justify-content: space-between; align-items: center; height: 36px; }
 .topbar-left { display: flex; gap: 28px; align-items: center; }
 .topbar-item { display: flex; align-items: center; gap: 8px; opacity: 0.78; }
-.topbar-item span { color: var(--pink); }
+.topbar-item span { color: var(--accent-light); }
 .topbar-socials { display: flex; gap: 16px; }
 .topbar-socials a { opacity: 0.65; transition: opacity 0.2s; }
 .topbar-socials a:hover { opacity: 1; color: var(--pink); }
@@ -112,8 +113,8 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
   flex-wrap: wrap;
 }
 .page-title h1 {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
   font-size: clamp(40px, 5vw, 72px);
   letter-spacing: -0.035em;
   line-height: 0.98;
@@ -238,8 +239,8 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
   letter-spacing: -0.01em;
 }
 .section-title {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 700;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
   font-size: 24px;
   letter-spacing: -0.02em;
   flex: 1;
@@ -582,6 +583,41 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
 }
 .delivery-type-name { font-weight: 700; font-size: 15px; }
 .delivery-type-meta { font-size: 12px; color: var(--gray-500); }
+.delivery-type.active .delivery-type-meta { color: var(--black); }
+.field-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pickup-stores { display: flex; flex-direction: column; gap: 12px; }
+.pickup-store { display: flex; align-items: flex-start; gap: 14px; border: 1px solid var(--gray-200); border-radius: 12px; padding: 16px 18px; cursor: pointer; transition: all 0.2s; }
+.pickup-store:hover { border-color: var(--black); }
+.pickup-store.active { border-color: var(--pink); background: var(--pink-soft); }
+.pickup-store-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--gray-300); flex-shrink: 0; margin-top: 2px; position: relative; transition: border-color 0.2s; }
+.pickup-store.active .pickup-store-radio { border-color: var(--pink); }
+.pickup-store.active .pickup-store-radio::after { content: ''; position: absolute; top: 3px; left: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+.pickup-store-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.pickup-store-addr { font-size: 13px; color: var(--gray-500); margin-bottom: 2px; }
+.pickup-store-hours { font-size: 12px; color: var(--gray-500); }
+.pickup-store.active .pickup-store-addr, .pickup-store.active .pickup-store-hours { color: var(--black); }
+.time-tab-cal { padding: 0 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.time-tab-cal svg { width: 16px; height: 16px; }
+#timeTabs { flex-wrap: wrap; position: relative; }
+.cal-popover { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; width: 272px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.14); padding: 16px; display: none; }
+.cal-popover.show { display: block; }
+.cal-pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cal-pop-title { font-weight: 700; font-size: 14px; text-transform: capitalize; }
+.cal-pop-nav { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gray-500); transition: all 0.15s; }
+.cal-pop-nav:hover { background: var(--gray-100); color: var(--black); }
+.cal-pop-nav svg { width: 14px; height: 14px; }
+.cal-pop-nav:disabled { opacity: 0.3; cursor: default; }
+.cal-pop-nav:disabled:hover { background: none; }
+.cal-pop-wd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px; }
+.cal-pop-wd span { font-size: 10.5px; color: var(--gray-400); text-align: center; text-transform: uppercase; font-weight: 600; }
+.cal-pop-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal-pop-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; border-radius: 8px; cursor: pointer; transition: all 0.15s; color: var(--black); }
+.cal-pop-day:hover { background: var(--gray-100); }
+.cal-pop-day.disabled { color: var(--gray-300); cursor: default; pointer-events: none; }
+.cal-pop-day.empty { visibility: hidden; cursor: default; }
+.cal-pop-day.today { font-weight: 700; color: var(--pink); }
+.cal-pop-day.selected { background: var(--pink); color: var(--white); font-weight: 700; }
+@media (max-width: 640px) { .field-split { grid-template-columns: 1fr; gap: 0; } .time-tab-cal { padding: 0 10px; } .cal-popover { right: -16px; width: 260px; } }
 
 /* Time slots */
 .time-block {
@@ -875,7 +911,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
   max-width: calc(100vw - 32px); overflow: hidden;
 }
 .cart-undo.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
-.cart-undo-ic { width: 18px; height: 18px; color: var(--pink); flex-shrink: 0; }
+.cart-undo-ic { width: 18px; height: 18px; color: var(--accent-light); flex-shrink: 0; }
 .cart-undo-text { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cart-undo-btn {
   background: var(--white); color: var(--black);
@@ -941,10 +977,10 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 .footer-col ul { list-style: none; }
 .footer-col li { margin-bottom: 12px; }
 .footer-col a { font-size: 14px; color: rgba(255,255,255,0.55); transition: color 0.2s; }
-.footer-col a:hover { color: var(--pink); }
+.footer-col a:hover { color: var(--accent-light); }
 .footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 12px; color: rgba(255,255,255,0.35); }
 .footer-bottom a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
-.footer-bottom a:hover { color: var(--pink); }
+.footer-bottom a:hover { color: var(--accent-light); }
 @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; } }
 @media (max-width: 600px) { .footer-top { grid-template-columns: 1fr; } }
 
@@ -1201,7 +1237,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         </div>
 
         <div class="delivery-types">
-          <div class="delivery-type active" onclick="setDeliveryType(this)">
+          <div class="delivery-type active" data-type="delivery" onclick="setDeliveryType(this)">
             <div class="delivery-type-head">
               <div class="delivery-type-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
@@ -1211,7 +1247,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
             <div class="delivery-type-name">Курьером по Москве</div>
             <div class="delivery-type-meta">от 60 мин · от 290 ₽</div>
           </div>
-          <div class="delivery-type" onclick="setDeliveryType(this)">
+          <div class="delivery-type" data-type="pickup" onclick="setDeliveryType(this)">
             <div class="delivery-type-head">
               <div class="delivery-type-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1223,34 +1259,86 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
           </div>
         </div>
 
+        <div id="deliveryFields">
         <div class="form-grid" style="margin-bottom: 24px;">
           <div class="field full">
             <label class="field-label">Адрес доставки</label>
             <input type="text" class="field-input" placeholder="Город, улица, дом" value="Москва, ул. Тверская, 15">
           </div>
-          <div class="field">
+          <div class="field full">
             <label class="field-label">Квартира / офис</label>
             <input type="text" class="field-input" placeholder="42">
           </div>
-          <div class="field">
-            <label class="field-label">Подъезд / этаж <span class="opt">(необязательно)</span></label>
-            <input type="text" class="field-input" placeholder="2 подъезд, 5 этаж">
+          <div class="field full">
+            <div class="field-split">
+              <div>
+                <label class="field-label">Подъезд <span class="opt">(необязательно)</span></label>
+                <input type="text" class="field-input" placeholder="2">
+              </div>
+              <div>
+                <label class="field-label">Этаж <span class="opt">(необязательно)</span></label>
+                <input type="text" class="field-input" placeholder="5">
+              </div>
+            </div>
           </div>
           <div class="field full">
             <label class="field-label">Комментарий курьеру <span class="opt">(необязательно)</span></label>
             <textarea class="field-textarea" placeholder="Код домофона, ориентир, пожелания..."></textarea>
           </div>
         </div>
+        </div>
+
+        <div id="pickupFields" style="display:none">
+          <div class="field-label" style="margin-bottom:14px">Точка самовывоза</div>
+          <div class="pickup-stores">
+            <div class="pickup-store active" data-store="center" onclick="setPickupStore(this)">
+              <div class="pickup-store-radio"></div>
+              <div>
+                <div class="pickup-store-name">Ракурс · Центр</div>
+                <div class="pickup-store-addr">ул. Большая Дмитровка, 7/5 · м. Охотный Ряд</div>
+                <div class="pickup-store-hours">Ежедневно, 09:00 — 22:00</div>
+              </div>
+            </div>
+            <div class="pickup-store" data-store="presnya" onclick="setPickupStore(this)">
+              <div class="pickup-store-radio"></div>
+              <div>
+                <div class="pickup-store-name">Ракурс · Пресня</div>
+                <div class="pickup-store-addr">Пресненская наб., 10, БЦ «Башня» · м. Выставочная</div>
+                <div class="pickup-store-hours">Ежедневно, 09:00 — 22:00</div>
+              </div>
+            </div>
+            <div class="pickup-store" data-store="south" onclick="setPickupStore(this)">
+              <div class="pickup-store-radio"></div>
+              <div>
+                <div class="pickup-store-name">Ракурс · Юг</div>
+                <div class="pickup-store-addr">Профсоюзная ул., 61 · м. Новые Черёмушки</div>
+                <div class="pickup-store-hours">Ежедневно, 08:00 — 23:00</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- Time -->
         <div class="time-block">
           <div class="time-label-row">
-            <div class="field-label" style="margin: 0;">Время доставки</div>
+            <div class="field-label" style="margin: 0;" id="timeBlockLabel">Время доставки</div>
             <div class="time-tabs" id="timeTabs">
               <button class="time-tab active">Сегодня</button>
               <button class="time-tab">Завтра</button>
               <button class="time-tab">—</button>
               <button class="time-tab">—</button>
+              <button class="time-tab-cal" id="calTabBtn" type="button" aria-label="Выбрать дату в календаре" title="Другая дата">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              </button>
+              <div class="cal-popover" id="calPopover">
+                <div class="cal-pop-head">
+                  <button type="button" class="cal-pop-nav" id="calPrev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <div class="cal-pop-title" id="calPopTitle"></div>
+                  <button type="button" class="cal-pop-nav" id="calNext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+                <div class="cal-pop-wd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+                <div class="cal-pop-grid" id="calPopGrid"></div>
+              </div>
             </div>
           </div>
           <div class="slots">
@@ -1409,9 +1497,40 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 
 <script>
 // Delivery type
+let deliveryMode = 'delivery';
 function setDeliveryType(el) {
   document.querySelectorAll('.delivery-type').forEach(x => x.classList.remove('active'));
   el.classList.add('active');
+  deliveryMode = el.dataset.type || 'delivery';
+  const pickup = deliveryMode === 'pickup';
+  const df = document.getElementById('deliveryFields');
+  const pf = document.getElementById('pickupFields');
+  if (df) df.style.display = pickup ? 'none' : '';
+  if (pf) pf.style.display = pickup ? '' : 'none';
+  const lbl = document.getElementById('timeBlockLabel');
+  if (lbl) lbl.textContent = pickup ? 'Время самовывоза' : 'Время доставки';
+  updateSummarySub();
+}
+function setPickupStore(el) {
+  document.querySelectorAll('.pickup-store').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  updateSummarySub();
+}
+function updateSummarySub() {
+  const sub = document.getElementById('summarySub');
+  if (!sub) return;
+  const activeTab = document.querySelector('.time-tab.active, .time-tab-cal.active');
+  let when = 'сегодня';
+  if (activeTab) {
+    if (activeTab.classList.contains('time-tab-cal')) when = activeTab.dataset.date || 'выбранная дата';
+    else when = activeTab.textContent.includes('Сегодня') ? 'сегодня' : activeTab.textContent.includes('Завтра') ? 'завтра' : (activeTab.dataset.date || activeTab.textContent.trim());
+  }
+  if (deliveryMode === 'pickup') {
+    const store = document.querySelector('.pickup-store.active .pickup-store-name');
+    sub.textContent = 'Самовывоз · ' + (store ? store.textContent : '') + ' · ' + when;
+  } else {
+    sub.textContent = 'Доставка · ' + when;
+  }
 }
 
 // Pay method
@@ -1433,21 +1552,71 @@ function setPayMethod(el) {
     else t.innerHTML = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' <small style="opacity:.6">· ' + WD[d.getDay()] + '</small>';
     t.dataset.date = d.toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
   });
-  const sub = document.getElementById('summarySub');
-  if (sub) sub.textContent = 'Доставка ' + now.toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
+  updateSummarySub();
 })();
 
 document.querySelectorAll('.time-tab').forEach(t => {
   t.addEventListener('click', () => {
-    document.querySelectorAll('.time-tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.time-tab, .time-tab-cal').forEach(x => x.classList.remove('active'));
     t.classList.add('active');
-    const sub = document.getElementById('summarySub');
-    if (sub && t.dataset.date) {
-      const lbl = t.textContent.includes('Сегодня') ? 'сегодня' : t.textContent.includes('Завтра') ? 'завтра' : t.dataset.date;
-      sub.textContent = 'Доставка · ' + lbl;
-    }
+    updateSummarySub();
   });
 });
+
+// Календарь — выбор произвольной даты (компактный попап)
+(function () {
+  const calBtn = document.getElementById('calTabBtn');
+  const pop = document.getElementById('calPopover');
+  const grid = document.getElementById('calPopGrid');
+  const title = document.getElementById('calPopTitle');
+  const prevBtn = document.getElementById('calPrev');
+  const nextBtn = document.getElementById('calNext');
+  if (!calBtn || !pop || !grid) return;
+  const CAL_MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + 60);
+  let viewYear = today.getFullYear(), viewMonth = today.getMonth(), selected = null;
+
+  function render() {
+    title.textContent = CAL_MONTHS[viewMonth] + ' ' + viewYear;
+    const first = new Date(viewYear, viewMonth, 1);
+    let startOffset = first.getDay() - 1; if (startOffset < 0) startOffset = 6;
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    let html = '';
+    for (let i = 0; i < startOffset; i++) html += '<div class="cal-pop-day empty"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(viewYear, viewMonth, d);
+      const disabled = dt < today || dt > maxDate;
+      const isToday = dt.getTime() === today.getTime();
+      const isSel = selected && dt.getTime() === selected.getTime();
+      html += '<div class="cal-pop-day' + (disabled ? ' disabled' : '') + (isToday ? ' today' : '') + (isSel ? ' selected' : '') + '" data-d="' + d + '">' + d + '</div>';
+    }
+    grid.innerHTML = html;
+    prevBtn.disabled = new Date(viewYear, viewMonth, 0) < today;
+    nextBtn.disabled = new Date(viewYear, viewMonth + 1, 1) > maxDate;
+  }
+  grid.addEventListener('click', e => {
+    const cell = e.target.closest('.cal-pop-day');
+    if (!cell || cell.classList.contains('disabled') || cell.classList.contains('empty')) return;
+    const d = parseInt(cell.dataset.d, 10);
+    selected = new Date(viewYear, viewMonth, d);
+    document.querySelectorAll('.time-tab, .time-tab-cal').forEach(x => x.classList.remove('active'));
+    calBtn.classList.add('active');
+    const lbl = d + ' ' + CAL_MONTHS[viewMonth];
+    calBtn.dataset.date = lbl;
+    calBtn.title = 'Выбрано: ' + lbl;
+    pop.classList.remove('show');
+    render();
+    updateSummarySub();
+  });
+  prevBtn.addEventListener('click', () => { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } render(); });
+  nextBtn.addEventListener('click', () => { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } render(); });
+  calBtn.addEventListener('click', e => { e.stopPropagation(); pop.classList.toggle('show'); });
+  document.addEventListener('click', e => {
+    if (!pop.contains(e.target) && !calBtn.contains(e.target)) pop.classList.remove('show');
+  });
+  render();
+})();
 
 // Time slots
 document.querySelectorAll('.slot').forEach(s => {

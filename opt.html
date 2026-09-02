@@ -7,7 +7,7 @@
 <meta name="description" content="Оптовые поставки цветов в Москве: прямые контракты с фермами Эквадора, Голландии и Кении. От 50 стеблей, доставка с 6:00, персональный менеджер. Для цветочных магазинов, HoReCa и event-агентств.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -25,6 +25,7 @@
   --pink: #500805;
   --pink-hover: #1e0000;
   --pink-soft: #bc6d4f;
+  --accent-light: #e8ccc1;
   --pink-50: #e8ccc1;
   --container: 1640px;
   --gutter: 48px;
@@ -52,7 +53,7 @@ input, select, textarea { font-family: inherit; }
 .topbar-inner { display: flex; justify-content: space-between; align-items: center; height: 36px; }
 .topbar-left { display: flex; gap: 28px; align-items: center; }
 .topbar-item { display: flex; align-items: center; gap: 8px; opacity: 0.78; }
-.topbar-item span { color: var(--pink); }
+.topbar-item span { color: var(--accent-light); }
 .topbar-socials { display: flex; gap: 16px; }
 .topbar-socials a { opacity: 0.65; transition: opacity 0.2s; }
 .topbar-socials a:hover { opacity: 1; color: var(--pink); }
@@ -102,8 +103,8 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
 .breadcrumbs .current { color: var(--white); }
 .hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--white); margin-bottom: 26px; opacity: 0; transform: translateY(16px); animation: rise 0.7s ease 0.2s forwards; }
 .hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--pink); }
-.hero-title { font-weight: 800; font-size: clamp(46px, 5.6vw, 92px); line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 28px; opacity: 0; transform: translateY(24px); animation: rise 0.9s cubic-bezier(0.4,0,0.2,1) 0.32s forwards; }
-.hero-title em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: #bc6d4f; }
+.hero-title { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(50px, 6vw, 98px); line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 28px; opacity: 0; transform: translateY(24px); animation: rise 0.9s cubic-bezier(0.4,0,0.2,1) 0.32s forwards; }
+.hero-title em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: var(--accent-light); }
 .hero-desc { font-size: 18px; line-height: 1.65; color: rgba(255,255,255,0.78); max-width: 520px; margin-bottom: 36px; font-weight: 300; opacity: 0; transform: translateY(18px); animation: rise 0.8s ease 0.46s forwards; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; transform: translateY(18px); animation: rise 0.8s ease 0.58s forwards; }
 .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.14); opacity: 0; transform: translateY(18px); animation: rise 0.8s ease 0.7s forwards; }
@@ -125,7 +126,7 @@ section { padding: 120px 0; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; gap: 40px; }
 .section-label { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--gray-500); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
 .section-label::before { content: ''; width: 24px; height: 1px; background: var(--pink); }
-.section-title { font-weight: 700; font-size: clamp(36px, 4.5vw, 68px); line-height: 0.98; letter-spacing: -0.035em; color: var(--black); max-width: 760px; }
+.section-title { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4.8vw, 72px); line-height: 0.98; letter-spacing: -0.01em; color: var(--black); max-width: 760px; }
 .section-title em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: var(--pink); }
 .section-side { max-width: 380px; }
 .section-side p { font-size: 15px; color: var(--gray-500); line-height: 1.7; }
@@ -178,7 +179,7 @@ section { padding: 120px 0; }
 .logi { background: #6b2318; color: var(--white); }
 .logi .section-label { color: var(--gray-400); }
 .logi .section-title { color: var(--white); }
-.logi .section-title em { color: #bc6d4f; }
+.logi .section-title em { color: var(--accent-light); }
 .logi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .logi-steps { position: relative; }
 .logi-step { display: grid; grid-template-columns: auto 1fr; gap: 28px; padding-bottom: 40px; position: relative; }
@@ -253,10 +254,10 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 .footer-col ul { list-style: none; }
 .footer-col li { margin-bottom: 12px; }
 .footer-col a { font-size: 14px; color: rgba(255,255,255,0.55); transition: color 0.2s; }
-.footer-col a:hover { color: var(--pink); }
+.footer-col a:hover { color: var(--accent-light); }
 .footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 12px; color: rgba(255,255,255,0.35); }
 .footer-bottom a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
-.footer-bottom a:hover { color: var(--pink); }
+.footer-bottom a:hover { color: var(--accent-light); }
 
 /* ─── FADE IN ─── */
 .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1), transform 0.9s cubic-bezier(0.4,0,0.2,1); }

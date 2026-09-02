@@ -9,6 +9,7 @@
   --gray-400: #a3a3a3; --gray-500: #737373; --gray-700: #404040;
   --pink: #500805; --pink-hover: #1e0000; --pink-soft: #bc6d4f;
   --green: #1f8a5b; --green-soft: #e6f4ed;
+  --accent-light: #e8ccc1; --text-light: #ffffff; --text-light-soft: rgba(255,255,255,.68);
   --container: 1640px; --gutter: 48px;
 }
 html { scroll-behavior: smooth; }
@@ -30,10 +31,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .page-hero { background: var(--black); color: var(--white); padding: 84px 0 96px; position: relative; overflow: hidden; }
 .page-hero-word { position: absolute; right: -30px; bottom: -90px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 360px; line-height: 0.8; color: rgba(255,255,255,0.04); pointer-events: none; }
 .page-hero .container { position: relative; z-index: 2; }
-.page-hero .section-label { color: var(--pink); }
-.page-hero .section-label::before { background: var(--pink); }
-.page-hero h1 { font-weight: 700; font-size: clamp(40px, 6vw, 84px); letter-spacing: -0.03em; line-height: 1; margin: 24px 0 0; }
-.page-hero h1 em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink); }
+.page-hero .section-label { color: var(--accent-light); }
+.page-hero .section-label::before { background: var(--accent-light); }
+.page-hero h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 6.4vw, 90px); letter-spacing: -0.01em; line-height: 1; margin: 24px 0 0; }
+.page-hero h1 em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--accent-light); }
 .page-hero p { margin-top: 24px; font-size: clamp(16px, 1.5vw, 19px); color: rgba(255,255,255,0.65); max-width: 620px; line-height: 1.7; font-weight: 300; }
 .crumbs { font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 30px; display: flex; gap: 8px; }
 .crumbs a:hover { color: var(--pink); }
@@ -48,7 +49,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .prose { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
 .prose-lead { font-size: clamp(20px, 2.2vw, 26px); font-weight: 300; line-height: 1.5; letter-spacing: -0.01em; color: var(--black); margin-bottom: 48px; }
 .prose-lead em { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--pink); }
-.prose h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 48px 0 16px; }
+.prose h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 30px; letter-spacing: -0.005em; margin: 48px 0 16px; }
 .prose h2:first-child { margin-top: 0; }
 .prose h2 em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink); }
 .prose h3 { font-size: 18px; font-weight: 700; margin: 28px 0 10px; }
@@ -106,7 +107,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* ─── CONTACT CTA ─── */
 .page-cta { background: var(--pink-soft); padding: 72px 0; margin-top: 80px; }
 .page-cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; max-width: var(--container); }
-.page-cta h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.page-cta h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.005em; line-height: 1.1; }
 .page-cta h2 em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink); }
 .page-cta p { font-size: 15px; color: var(--gray-700); margin-top: 10px; }
 .page-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }

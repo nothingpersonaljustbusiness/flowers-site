@@ -6,14 +6,14 @@
 <title>Ракурс — Личный кабинет</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --black: #1e0000; --black-soft: #500805; --white: #ffffff;
   --gray-50: #fafafa; --gray-100: #f4f4f4; --gray-200: #e8e8e8; --gray-300: #d4d4d4;
   --gray-400: #a3a3a3; --gray-500: #737373; --gray-700: #404040;
-  --pink: #500805; --pink-hover: #1e0000; --pink-soft: #bc6d4f; --pink-50: #e8ccc1;
+  --pink: #500805; --pink-hover: #1e0000; --pink-soft: #bc6d4f; --pink-50: #e8ccc1; --accent-light: #e8ccc1;
   --green: #1f8a5b; --green-soft: #e6f4ed; --amber: #b8860b; --amber-soft: #fbf3e0; --blue:#2a6fdb; --blue-soft:#e8f0fd;
   --container: 1640px; --gutter: 48px;
 }
@@ -30,7 +30,7 @@ input, select, textarea { font-family: inherit; }
 .topbar-inner { display: flex; justify-content: space-between; align-items: center; height: 36px; }
 .topbar-left { display: flex; gap: 28px; align-items: center; }
 .topbar-item { display: flex; align-items: center; gap: 8px; opacity: 0.78; }
-.topbar-item span { color: var(--pink); }
+.topbar-item span { color: var(--accent-light); }
 header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-200); }
 .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; gap: 32px; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; color: var(--black); }
@@ -95,7 +95,7 @@ body.authed #authView { display: none; }
 .cab-head { background: var(--black); color: var(--white); padding: 56px 0 80px; }
 .cab-head-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
 .cab-hello-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); font-weight: 600; margin-bottom: 14px; }
-.cab-hello { font-weight: 700; font-size: clamp(34px, 4vw, 56px); letter-spacing: -0.03em; line-height: 1; }
+.cab-hello { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 60px); letter-spacing: -0.01em; line-height: 1; }
 .cab-hello em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink); }
 .cab-head-meta { display: flex; gap: 36px; }
 .cab-head-stat .v { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 32px; line-height: 1; }

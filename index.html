@@ -7,7 +7,7 @@
 <meta name="description" content="Ракурс — авторские букеты, готовые композиции, цветочная подписка и мастер-классы по флористике. Доставка по Москве.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Общие модули: товары, единая шапка/подвал, корзина -->
 <script src="store.js" defer></script>
 <script src="site-chrome.js" defer></script>
@@ -31,6 +31,7 @@
   --pink-hover: #1e0000;
   --pink-soft: #bc6d4f;
   --pink-50: #e8ccc1;
+  --accent-light: #e8ccc1;
 
   --container: 1640px;
   --gutter: 48px;
@@ -79,7 +80,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
 }
 .topbar-item { display: flex; align-items: center; gap: 8px; opacity: 0.78; }
-.topbar-item span { color: var(--pink); }
+.topbar-item span { color: var(--accent-light); }
 .topbar-socials { display: flex; gap: 16px; }
 .topbar-socials a { opacity: 0.65; transition: opacity 0.2s; }
 .topbar-socials a:hover { opacity: 1; color: var(--pink); }
@@ -246,8 +247,8 @@ header {
 }
 .hero-slide.active .hero-tag { opacity: 0.85; transform: translateY(0); }
 .hero-title {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
   font-size: clamp(44px, 5.6vw, 96px);
   line-height: 0.96;
   letter-spacing: -0.035em;
@@ -423,8 +424,8 @@ section { padding: 120px 0; }
   background: var(--pink);
 }
 .section-title {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 700;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
   font-size: clamp(36px, 4.5vw, 72px);
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -704,6 +705,39 @@ section { padding: 120px 0; }
 }
 .product-add:hover { background: var(--pink); transform: scale(1.1); }
 .product-add svg { width: 14px; height: 14px; }
+.card-actions{position:absolute;left:14px;right:14px;bottom:14px;z-index:5;display:flex;gap:8px;opacity:0;transform:translateY(12px);transition:all .3s}
+.product-card:hover .card-actions{opacity:1;transform:translateY(0)}
+.card-eye-btn{width:40px;height:40px;background:var(--white);color:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.card-eye-btn:hover{background:var(--black);color:var(--white)}
+.card-eye-btn svg{width:16px;height:16px}
+.card-1click-btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--pink);color:var(--white);border-radius:999px;padding:11px 12px;font-size:12px;font-weight:700;white-space:nowrap;transition:all .2s}
+.card-1click-btn svg{width:14px;height:14px;flex-shrink:0}
+.card-1click-btn:hover{background:var(--pink-hover);transform:translateY(-1px)}
+.card-qty{display:flex;align-items:center;height:38px;background:var(--black);color:var(--white);border-radius:999px;flex-shrink:0;transition:background .2s}
+.card-qty button{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;color:inherit;flex-shrink:0}
+.card-qty .qty-minus{display:none}
+.card-qty .qty-val{display:none;min-width:20px;text-align:center;font-size:13px;font-weight:700;align-items:center;justify-content:center}
+.card-qty.has-qty .qty-minus,.card-qty.has-qty .qty-val{display:flex}
+.card-qty:hover{background:var(--pink)}
+.qp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+.qp-overlay.open{opacity:1;pointer-events:auto}
+.qp-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);width:min(420px,calc(100vw - 40px));background:var(--white);z-index:301;border-radius:16px;padding:32px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.qp-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.qp-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.qp-close:hover{background:var(--black);color:var(--white)}
+.qp-close svg{width:16px;height:16px}
+.qp-product{display:flex;gap:14px;align-items:center;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--gray-200)}
+.qp-img{width:64px;height:64px;border-radius:10px;background-size:cover;background-position:center;flex-shrink:0;background-color:var(--gray-100)}
+.qp-name{font-weight:700;font-size:15px;margin-bottom:4px}
+.qp-price{font-size:14px;color:var(--gray-500)}
+.qp-title{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;margin-bottom:8px}
+.qp-sub{font-size:13.5px;color:var(--gray-500);margin-bottom:18px;line-height:1.5}
+.qp-input{width:100%;padding:13px 16px;border:1px solid var(--gray-200);border-radius:10px;font-size:14px;font-family:inherit;margin-bottom:10px;display:block}
+.qp-input:focus{outline:none;border-color:var(--black)}
+.qp-success{display:none;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px 0;font-weight:600;color:var(--black)}
+.qp-success.show{display:flex}
+.qp-success svg{width:40px;height:40px;color:var(--green,#2e8a4e)}
+@media (max-width:600px){.qp-modal{padding:24px}}
 
 /* ─── ABOUT / FEATURES ─── */
 .about {
@@ -719,7 +753,7 @@ section { padding: 120px 0; }
 .about-text .section-label { color: var(--gray-400); }
 .about-text .section-label::before { background: var(--pink); }
 .about-text .section-title { color: var(--white); }
-.about-text .section-title em { color: #bc6d4f; }
+.about-text .section-title em { color: var(--accent-light); }
 .about-body {
   margin-top: 28px;
   font-size: 17px;
@@ -902,8 +936,8 @@ section { padding: 120px 0; }
   background: var(--pink);
 }
 .duo-title {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 700;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
   font-size: clamp(32px, 3.4vw, 56px);
   letter-spacing: -0.03em;
   line-height: 1;
@@ -998,7 +1032,7 @@ footer {
   color: rgba(255,255,255,0.55);
   transition: color 0.2s;
 }
-.footer-col a:hover { color: var(--pink); }
+.footer-col a:hover { color: var(--accent-light); }
 
 .footer-contacts {
   margin-top: 32px;
@@ -1033,7 +1067,7 @@ footer {
   color: rgba(255,255,255,0.35);
 }
 .footer-bottom a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
-.footer-bottom a:hover { color: var(--pink); }
+.footer-bottom a:hover { color: var(--accent-light); }
 .footer-pay {
   display: flex;
   gap: 12px;
@@ -1332,7 +1366,7 @@ footer {
         <article class="product-card">
           <div class="product-img-wrap">
             <div class="product-img" style="background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%);"></div>
-            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div>
             <div class="product-badge pink">−15%</div>
           </div>
           <div class="product-info">
@@ -1340,7 +1374,7 @@ footer {
             <div class="product-name">Розовый рассвет</div>
             <div class="product-row">
               <div class="product-price"><span class="old">8 900 ₽</span>7 565 ₽</div>
-              <button class="product-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1348,14 +1382,14 @@ footer {
         <article class="product-card">
           <div class="product-img-wrap">
             <div class="product-img" style="background: linear-gradient(135deg, #f4e5e0 0%, #d4b8a8 100%);"></div>
-            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div>
           </div>
           <div class="product-info">
             <div class="product-cat">Монобукет</div>
             <div class="product-name">Пионы 25 шт</div>
             <div class="product-row">
               <div class="product-price">5 200 ₽</div>
-              <button class="product-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1363,7 +1397,7 @@ footer {
         <article class="product-card">
           <div class="product-img-wrap">
             <div class="product-img" style="background: linear-gradient(135deg, #1a1a1a 0%, #3a2a2e 100%);"></div>
-            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div>
             <div class="product-badge">Хит</div>
           </div>
           <div class="product-info">
@@ -1371,7 +1405,7 @@ footer {
             <div class="product-name">Полуночные розы</div>
             <div class="product-row">
               <div class="product-price">12 400 ₽</div>
-              <button class="product-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1379,14 +1413,14 @@ footer {
         <article class="product-card">
           <div class="product-img-wrap">
             <div class="product-img" style="background: linear-gradient(135deg, #ffdbe8 0%, #ff95b5 100%);"></div>
-            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div>
           </div>
           <div class="product-info">
             <div class="product-cat">Готовый букет</div>
             <div class="product-name">Розовое облако</div>
             <div class="product-row">
               <div class="product-price">3 800 ₽</div>
-              <button class="product-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1394,14 +1428,14 @@ footer {
         <article class="product-card">
           <div class="product-img-wrap">
             <div class="product-img" style="background: linear-gradient(135deg, #f0e8d8 0%, #c4b890 100%);"></div>
-            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div>
           </div>
           <div class="product-info">
             <div class="product-cat">Цветы в корзине</div>
             <div class="product-name">Полевая нежность</div>
             <div class="product-row">
               <div class="product-price">6 400 ₽</div>
-              <button class="product-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1409,7 +1443,7 @@ footer {
         <article class="product-card">
           <div class="product-img-wrap">
             <div class="product-img" style="background: linear-gradient(135deg, #e8d5dc 0%, #b88a98 100%);"></div>
-            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div>
             <div class="product-badge pink">Новинка</div>
           </div>
           <div class="product-info">
@@ -1417,7 +1451,7 @@ footer {
             <div class="product-name">Сирень и пион</div>
             <div class="product-row">
               <div class="product-price">9 200 ₽</div>
-              <button class="product-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1425,14 +1459,14 @@ footer {
         <article class="product-card">
           <div class="product-img-wrap">
             <div class="product-img" style="background: linear-gradient(135deg, #ffe0e6 0%, #ff8aa5 100%);"></div>
-            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div>
           </div>
           <div class="product-info">
             <div class="product-cat">Свечи и ароматы</div>
             <div class="product-name">Аромасвеча «Сад»</div>
             <div class="product-row">
               <div class="product-price">1 800 ₽</div>
-              <button class="product-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1440,14 +1474,14 @@ footer {
         <article class="product-card">
           <div class="product-img-wrap">
             <div class="product-img" style="background: linear-gradient(135deg, #f5e8e0 0%, #d4a895 100%);"></div>
-            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <button class="product-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="card-actions"><button class="card-eye-btn" aria-label="Быстрый просмотр" title="Быстрый просмотр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="card-1click-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>В 1 клик</span></button></div>
           </div>
           <div class="product-info">
             <div class="product-cat">Подарок</div>
             <div class="product-name">Мишка Bear · 60 см</div>
             <div class="product-row">
               <div class="product-price">2 400 ₽</div>
-              <button class="product-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="card-qty"><button class="qty-minus" aria-label="Меньше">−</button><span class="qty-val">0</span><button class="qty-plus" aria-label="Больше">+</button></div>
             </div>
           </div>
         </article>
@@ -1704,7 +1738,7 @@ footer {
     .ob-point:nth-child(odd) { padding-right: 28px; border-right: 1px solid rgba(255,255,255,0.12); }
     .ob-point:nth-child(even) { padding-left: 28px; }
     .ob-point:nth-last-child(-n+2) { border-bottom: none; }
-    .ob-point-v { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 40px; color: var(--pink); line-height: 1; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .ob-point-v { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 40px; color: var(--accent-light); line-height: 1; margin-bottom: 10px; letter-spacing: -0.02em; }
     .ob-point-l { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.5; }
     @media (max-width: 1000px) { .ob-inner { grid-template-columns: 1fr; gap: 44px; } }
     @media (max-width: 560px) { .ob-points { grid-template-columns: 1fr; } .ob-point:nth-child(odd) { padding-right: 0; border-right: none; } .ob-point:nth-child(even) { padding-left: 0; } .ob-point { padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.12); } }
@@ -1864,7 +1898,7 @@ function prodSlide(dir) {
     if (pid) card.style.cursor = 'pointer';
     card.addEventListener('click', e => {
       if (moved) { e.preventDefault(); return; }
-      if (e.target.closest('.product-fav, .product-add')) return;
+      if (e.target.closest('.product-fav, .card-qty, .card-actions')) return;
       if (pid) window.location.href = 'product.html?id=' + pid;
     }, true);
     const fav = card.querySelector('.product-fav');
@@ -1887,6 +1921,48 @@ function prodSlide(dir) {
         photo:(p.photos && p.photos[0]) || '', size:p.size, composition:p.composition }, 1);
       LepCart.toast('Добавлено в корзину');
     });
+    const eyeBtn = card.querySelector('.card-eye-btn');
+    if (eyeBtn) eyeBtn.addEventListener('click', e => {
+      e.stopPropagation(); e.preventDefault();
+      if (pid) window.location.href = 'product.html?id=' + pid;
+    });
+    const oneClickBtn = card.querySelector('.card-1click-btn');
+    if (oneClickBtn) oneClickBtn.addEventListener('click', e => {
+      e.stopPropagation(); e.preventDefault();
+      const p2 = (pid && window.LepStore) ? LepStore.getProducts().find(x => x.id === pid) : null;
+      if (p2) qpOpen({ name: p2.name, price: p2.price, photo: (p2.photos && p2.photos[0]) || '' });
+      else {
+        const nm = (card.querySelector('.product-name') || {}).textContent || '';
+        const pr = parseInt(((card.querySelector('.product-price') || {}).textContent || '').replace(/\D/g, ''), 10) || 0;
+        qpOpen({ name: nm, price: pr, photo: '' });
+      }
+    });
+    const qtyEl = card.querySelector('.card-qty');
+    if (qtyEl) {
+      const syncQty = () => {
+        const it = (pid && window.LepCart) ? LepCart.find(pid) : null;
+        const q = it ? (it.qty || 0) : 0;
+        qtyEl.querySelector('.qty-val').textContent = q;
+        qtyEl.classList.toggle('has-qty', q > 0);
+      };
+      qtyEl.querySelector('.qty-plus').addEventListener('click', e => {
+        e.stopPropagation(); e.preventDefault();
+        if (!pid || !window.LepStore || !window.LepCart) return;
+        const ex = LepCart.find(pid);
+        if (ex) { LepCart.setQty(pid, (ex.qty || 1) + 1); return; }
+        const p3 = LepStore.getProducts().find(x => x.id === pid);
+        if (p3) { LepCart.add({ id:p3.id, name:p3.name, cat:p3.cat, price:p3.price, oldPrice:p3.oldPrice,
+          photo:(p3.photos && p3.photos[0]) || '', size:p3.size, composition:p3.composition }, 1); LepCart.toast('Добавлено в корзину'); }
+      });
+      qtyEl.querySelector('.qty-minus').addEventListener('click', e => {
+        e.stopPropagation(); e.preventDefault();
+        if (!pid || !window.LepCart) return;
+        const ex = LepCart.find(pid); if (!ex) return;
+        if ((ex.qty || 1) <= 1) LepCart.remove(pid); else LepCart.setQty(pid, ex.qty - 1);
+      });
+      syncQty();
+      window.addEventListener('lep-cart-change', syncQty);
+    }
   });
 })();
 
@@ -2028,5 +2104,58 @@ renderPromoStrip();
 window.addEventListener('lep-chrome-ready', renderPromoStrip);
 </script>
 
+<div class="qp-overlay" id="qpOverlay" onclick="if(event.target===this) qpClose()"></div>
+<div class="qp-modal" id="qpModal" role="dialog" aria-modal="true">
+  <button class="qp-close" onclick="qpClose()" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="qp-product">
+    <div class="qp-img" id="qpImg"></div>
+    <div><div class="qp-name" id="qpName"></div><div class="qp-price" id="qpPrice"></div></div>
+  </div>
+  <div id="qpForm">
+    <div class="qp-title">Купить в один клик</div>
+    <p class="qp-sub">Оставьте телефон — перезвоним и подтвердим заказ.</p>
+    <input type="tel" class="qp-input" id="qpPhone" placeholder="+7 (___) ___-__-__">
+    <input type="text" class="qp-input" id="qpNameInput" placeholder="Имя (необязательно)">
+    <button class="btn btn-pink" style="width:100%" onclick="qpSubmit()">Отправить</button>
+  </div>
+  <div class="qp-success" id="qpSuccess">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+    Заявка принята! Мы скоро позвоним.
+  </div>
+</div>
+<script>
+let qpItem = null;
+function qpOpen(item){
+  qpItem = item || {};
+  document.getElementById('qpImg').style.background = qpItem.photo || 'linear-gradient(135deg,#ffe5ec,#ff95a8)';
+  document.getElementById('qpName').textContent = qpItem.name || '';
+  document.getElementById('qpPrice').textContent = qpItem.price ? qpItem.price.toLocaleString('ru-RU') + ' ₽' : '';
+  document.getElementById('qpForm').style.display = '';
+  document.getElementById('qpSuccess').classList.remove('show');
+  document.getElementById('qpPhone').value = '';
+  document.getElementById('qpNameInput').value = '';
+  document.getElementById('qpOverlay').classList.add('open');
+  document.getElementById('qpModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function qpClose(){
+  document.getElementById('qpOverlay').classList.remove('open');
+  document.getElementById('qpModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function qpSubmit(){
+  const phone = document.getElementById('qpPhone').value.trim();
+  if(!phone){ document.getElementById('qpPhone').style.borderColor = 'var(--pink)'; return; }
+  const nm = document.getElementById('qpNameInput').value.trim();
+  if (window.LepStore && LepStore.submitApplication) {
+    LepStore.submitApplication({ type:'Заказ в 1 клик', name: nm || 'Без имени', contact: phone, phone,
+      message: [qpItem && qpItem.name, qpItem && qpItem.price ? (qpItem.price.toLocaleString('ru-RU')+' ₽') : ''].filter(Boolean).join(' · ') });
+  }
+  document.getElementById('qpForm').style.display = 'none';
+  document.getElementById('qpSuccess').classList.add('show');
+  setTimeout(qpClose, 2200);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') qpClose(); });
+</script>
 </body>
 </html>

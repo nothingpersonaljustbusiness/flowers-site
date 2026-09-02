@@ -1057,6 +1057,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 </style>
 <!-- Общие модули -->
 <script src="store.js" defer></script>
+<script src="api.js" defer></script>
 <script src="site-chrome.js" defer></script>
 <script src="cart.js" defer></script>
 <link rel="stylesheet" href="mobile.css">
@@ -1446,7 +1447,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
           Оформить заказ
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
-        <div class="terms">Нажимая на кнопку, вы соглашаетесь с <a href="#">условиями оферты</a> и <a href="#">политикой конфиденциальности</a></div>
+        <div class="terms">Нажимая на кнопку, вы соглашаетесь с <a href="legal.html">условиями оферты</a> и <a href="legal.html">политикой конфиденциальности</a></div>
       </div>
 
       <div class="trust">
@@ -1815,8 +1816,10 @@ document.querySelectorAll('.slot').forEach(s => {
 
     // оформление — создаёт ЗАКАЗ в общем хранилище (виден в админке → «Заказы»)
     const val = id => { const el = $(id); return el ? String(el.value || '').trim() : ''; };
-    function checkout() {
+    async function checkout() {
       if (LepCart.count() === 0) return;
+      const btn = $('checkoutBtn');
+      if (btn && btn.dataset.busy === '1') return;
       const phone = val('ckPhone');
       const isPickup = !!document.querySelector('.delivery-type.active[data-type="pickup"]');
       if (!phone || phone.replace(/\D/g, '').length < 11) {
@@ -1855,33 +1858,45 @@ document.querySelectorAll('.slot').forEach(s => {
       ].filter(Boolean);
 
       let created = null;
+      const payName = payEl ? payEl.textContent.trim() : 'Карта онлайн';
+      const goodsSum = items.reduce((s, it) => s + (it.price || 0) * (it.qty || 1), 0);
+      if (btn) { btn.dataset.busy = '1'; btn.dataset.label = btn.textContent; btn.textContent = 'Отправляем заказ…'; btn.style.opacity = '.7'; }
       try {
-        if (window.LepStore && LepStore.addOrder) {
-          created = LepStore.addOrder({
-            customer: val('ckName') || 'Покупатель',
-            phone,
-            channel: 'Сайт',
-            pay: payEl ? payEl.textContent.trim() : 'Карта онлайн',
-            address: addressParts.filter(Boolean).join(', '),
-            comment: commentParts.join('. '),
-            total: totalNow,
-            goods: items.reduce((s, it) => s + (it.price || 0) * (it.qty || 1), 0),
-            discount: promo ? Math.round(items.reduce((s, it) => s + (it.price || 0) * (it.qty || 1), 0) * promo.pct) : 0,
-            delivery: (function(){
-              const sub = items.reduce((s, it) => s + (it.price || 0) * (it.qty || 1), 0);
-              const after = Math.max(0, sub - (promo ? Math.round(sub * promo.pct) : 0));
-              const freeFrom = +SET.freeDeliveryFrom || 0;
-              return (isPickup || !after || (freeFrom && after >= freeFrom)) ? 0 : (+SET.deliveryPrice || 0);
-            })(),
-            promo: promo ? promo.code : '',
-            items: items.map(it => ({
-              name: it.name || 'Товар', qty: it.qty || 1, price: it.price || 0,
-              letter: (it.name || '·')[0], grad: 'pink',
-              productId: it.productId || String(it.id).split('-')[0],
-            })),
-          });
-        }
-      } catch (e) {}
+        const payload = {
+          customer: val('ckName') || 'Покупатель',
+          phone,
+          channel: 'Сайт',
+          pay: payName,
+          pickup: isPickup,
+          address: addressParts.filter(Boolean).join(', '),
+          comment: commentParts.join('. '),
+          total: totalNow,
+          goods: goodsSum,
+          discount: promo ? Math.round(goodsSum * promo.pct) : 0,
+          delivery: (function () {
+            const after = Math.max(0, goodsSum - (promo ? Math.round(goodsSum * promo.pct) : 0));
+            const freeFrom = +SET.freeDeliveryFrom || 0;
+            return (isPickup || !after || (freeFrom && after >= freeFrom)) ? 0 : (+SET.deliveryPrice || 0);
+          })(),
+          promo: promo ? promo.code : '',
+          items: items.map(it => ({
+            name: it.name || 'Товар', qty: it.qty || 1, price: it.price || 0,
+            letter: (it.name || '·')[0], grad: 'pink',
+            photo: it.photo || '',
+            productId: it.productId || String(it.id).split('-')[0],
+          })),
+        };
+        // Есть сервер — суммы пересчитает он (цену нельзя подменить из браузера);
+        // нет сервера — заказ сохраняется локально, как раньше.
+        created = (window.LepStore && LepStore.submitOrder)
+          ? await LepStore.submitOrder(payload)
+          : (window.LepStore && LepStore.addOrder ? LepStore.addOrder(payload) : null);
+      } catch (e) {
+        if (btn) { btn.dataset.busy = ''; btn.textContent = btn.dataset.label || 'Оформить заказ'; btn.style.opacity = ''; }
+        LepCart.toast(e && e.message ? e.message : 'Не удалось отправить заказ, попробуйте ещё раз');
+        return;
+      }
+      if (btn) { btn.dataset.busy = ''; btn.textContent = btn.dataset.label || 'Оформить заказ'; btn.style.opacity = ''; }
 
       // Заказ привязывается к личному кабинету: его видно в «Моих заказах»
       try {
@@ -1908,10 +1923,23 @@ document.querySelectorAll('.slot').forEach(s => {
       } catch (e) {}
 
       LepCart.clear();
+
+      // Оплата картой/СБП — уводим на безопасную страницу ЮKassa.
+      // Наличные и счёт для юрлиц оплачиваются без онлайн-платежа.
+      const wantsOnline = /карт|СБП|онлайн/i.test(payName);
+      if (created && wantsOnline && window.LepStore && LepStore.startPayment) {
+        showOrderDone(created, 'Перенаправляем на оплату…');
+        const pay = await LepStore.startPayment(created.id);
+        if (pay && pay.ok && pay.url) { window.location.href = pay.url; return; }
+        showOrderDone(created, pay && pay.reason === 'offline'
+          ? 'Оплата при получении — менеджер перезвонит для подтверждения.'
+          : 'Онлайн-оплата сейчас недоступна — оплатите курьеру или по ссылке от менеджера.');
+        return;
+      }
       showOrderDone(created);
     }
 
-    function showOrderDone(order) {
+    function showOrderDone(order, note) {
       let el = $('cartDone');
       if (!el) {
         el = document.createElement('div');
@@ -1924,7 +1952,7 @@ document.querySelectorAll('.slot').forEach(s => {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:26px;height:26px"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
         <h3 style="font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px">Заказ принят${order ? ' — № ' + order.id : ''}</h3>
-        <p style="font-size:14.5px;line-height:1.6;color:var(--gray-600,#525252);margin-bottom:24px">Мы перезвоним для подтверждения. Заказ уже в работе — статус можно отследить в личном кабинете.</p>
+        <p style="font-size:14.5px;line-height:1.6;color:var(--gray-600,#525252);margin-bottom:24px">${note || 'Мы перезвоним для подтверждения. Заказ уже в работе — статус можно отследить в личном кабинете.'}</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
           <a class="btn btn-pink" href="account.html">Мои заказы</a>
           <a class="btn btn-ghost" href="catalog.html">В каталог</a>
@@ -1934,6 +1962,26 @@ document.querySelectorAll('.slot').forEach(s => {
     }
     if ($('checkoutBtn')) $('checkoutBtn').addEventListener('click', checkout);
     if ($('mobCheckout')) $('mobCheckout').addEventListener('click', checkout);
+
+    /* Возврат с оплаты: ЮKassa приводит покупателя на cart.html?paid=1 */
+    async function checkPaidReturn() {
+      const q = new URLSearchParams(location.search);
+      if (!q.get('paid')) return;
+      const acc = JSON.parse(localStorage.getItem('lep_account_v1') || 'null') || {};
+      const id = q.get('order') || (acc.myOrders || [])[0];
+      let note = 'Спасибо! Если оплата прошла, статус заказа обновится в течение минуты.';
+      if (id && window.LepApi && LepApi.online) {
+        try {
+          const r = await LepApi.payStatus(id);
+          note = r.payStatus === 'paid'
+            ? 'Оплата получена. Мы уже собираем заказ и позвоним перед доставкой.'
+            : 'Оплата пока не подтверждена. Если деньги списались — статус обновится в течение минуты.';
+        } catch (e) {}
+      }
+      showOrderDone(id ? { id } : null, note);
+      history.replaceState(null, '', location.pathname);
+    }
+    window.addEventListener('lep-api-ready', checkPaidReturn, { once: true });
 
     window.addEventListener('lep-cart-change', render);
     window.addEventListener('storage', e => { if (e.key === LepCart.KEY) render(); });

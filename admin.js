@@ -539,9 +539,24 @@ function setupDropzone(){
   visState = 'active';
   const cur = document.querySelector('#visSeg button.active'); if(cur) visState = cur.dataset.vis;
 }
+/* Фото: есть сервер — файл уезжает в img/upload и в базе лежит только ссылка
+   (база не раздувается и каталог грузится быстро);
+   нет сервера — сжимаем в base64, чтобы работал локальный предпросмотр. */
 function handleFiles(files){
   [...files].forEach(file=>{
     if(!file.type.startsWith('image/')) return;
+    const online = window.LepApi && LepApi.online && window.LepStore && LepStore.uploadPhoto;
+    if(online){
+      const ph = '__loading__' + Math.random().toString(36).slice(2);
+      uploadPhotos.push(ph); renderDzPreview();
+      LepStore.uploadPhoto(file)
+        .then(url=>{ const i = uploadPhotos.indexOf(ph); if(i>=0) uploadPhotos[i] = url; renderDzPreview(); })
+        .catch(err=>{
+          const i = uploadPhotos.indexOf(ph); if(i>=0) uploadPhotos.splice(i,1);
+          renderDzPreview(); toast('Фото не загрузилось: ' + (err.message||'ошибка сервера'));
+        });
+      return;
+    }
     compressImage_(file, 1400, 0.82)
       .then(dataUrl=>{ uploadPhotos.push(`url('${dataUrl}')`); renderDzPreview(); })
       .catch(()=>{ const reader = new FileReader(); reader.onload = e=>{ uploadPhotos.push(`url('${e.target.result}')`); renderDzPreview(); }; reader.readAsDataURL(file); });
@@ -571,10 +586,14 @@ function compressImage_(file, maxSide, quality){
 }
 function renderDzPreview(){
   const wrap = document.getElementById('dzPreview'); if(!wrap) return;
-  wrap.innerHTML = uploadPhotos.map((src,i)=>`
+  wrap.innerHTML = uploadPhotos.map((src,i)=>{
+    if(String(src).startsWith('__loading__'))
+      return `<div class="dz-thumb" style="background:var(--gray-100,#f5f5f5);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gray-500,#737373)">Загрузка…</div>`;
+    return `
     <div class="dz-thumb ${i===0?'cover':''}" style="background:${src}">
       <button type="button" class="dz-thumb-x" onclick="removePhoto(${i})">${svg(I.x,2.2)}</button>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 function removePhoto(i){ uploadPhotos.splice(i,1); renderDzPreview(); }
 function saveProduct(e){
@@ -598,7 +617,7 @@ function saveProduct(e){
     badge: document.getElementById('f-badge').value.trim(),
     desc: document.getElementById('f-desc').value.trim(),
     status: visState,
-    photos: [...uploadPhotos],
+    photos: uploadPhotos.filter(ph => !String(ph).startsWith('__loading__')),
   };
   data.isNew = /новинк/i.test(data.badge);
   if(data.badge && /−|%|\bскид/i.test(data.badge)) data.badgeClass = 'pink';

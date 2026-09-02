@@ -563,6 +563,10 @@
   /* ─── Контакты в статичных блоках страниц: элементы с data-lep-contact ─── */
   function applyContacts() {
     const s = CFG;
+    document.querySelectorAll('[data-lep-social]').forEach(el => {
+      const url = (s.socials || {})[el.getAttribute('data-lep-social')];
+      if (url) el.setAttribute('href', url);
+    });
     document.querySelectorAll('[data-lep-contact]').forEach(el => {
       const kind = el.getAttribute('data-lep-contact');
       if (kind === 'phone') { el.textContent = s.phone; el.setAttribute('href', 'tel:' + String(s.phone).replace(/[^\d+]/g, '')); }
@@ -573,6 +577,7 @@
       }
       else if (kind === 'email') { el.textContent = s.email; el.setAttribute('href', 'mailto:' + s.email); }
       else if (kind === 'hours') { el.textContent = s.hours; }
+      else if (kind === 'brand') { el.textContent = s.brand; }
       else if (kind === 'address') { el.textContent = s.address; }
     });
   }

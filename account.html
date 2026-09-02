@@ -339,7 +339,7 @@ footer { background: var(--black); color: var(--white); padding: 32px 0; font-si
           </div>
           <div class="auth-row">
             <label><input type="checkbox" checked> Запомнить меня</label>
-            <a href="#" class="login-only" onclick="return false;">Забыли пароль?</a>
+            <a href="#" class="login-only" onclick="event.preventDefault();alert('Восстановление пароля появится вместе с подключением сервера. Напишите нам — восстановим доступ вручную.');">Забыли пароль?</a>
           </div>
           <button type="submit" class="btn btn-pink login-only">Войти →</button>
           <button type="submit" class="btn btn-pink reg-only">Зарегистрироваться →</button>
@@ -563,6 +563,7 @@ footer { background: var(--black); color: var(--white); padding: 32px 0; font-si
 </div>
 
 <script src="store.js"></script>
+<script src="api.js"></script>
 <script>
 const LS = 'lep_account_v1';
 const fmt = n => n.toLocaleString('ru-RU');

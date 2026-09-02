@@ -21,7 +21,7 @@
   /* Хлебные крошки — ведут в конкретный раздел каталога */
   const bcLinks = document.querySelectorAll('.breadcrumbs a');
   if (bcLinks[2]) {
-    const F = (window.LepStore && LepStore.FILTERS) || null;
+    const F = (window.LepStore && LepStore.getFilters) ? LepStore.getFilters() : null;
     const c = F && F.categories.find(x => x.value === d.cat);
     bcLinks[2].textContent = c ? c.pill : d.cat;
     bcLinks[2].href = 'catalog.html?cat=' + encodeURIComponent(d.cat);

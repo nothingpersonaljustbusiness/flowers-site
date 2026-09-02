@@ -53,14 +53,28 @@
   }
   injectPreloader();
 
-  /* ─── Контакты / ссылки (правятся в одном месте) ─── */
-  const CFG = {
+  /* ─── Контакты / соцсети — из единого хранилища (админка → «Настройки сайта») ─── */
+  const CFG_FALLBACK = {
     phone: '+7 495 123-45-67',
-    phoneHref: 'tel:+74951234567',
     email: 'hello@rakurs.ru',
     hours: 'Ежедневно 09:00 — 22:00',
     address: 'Москва, ул. Цветочная, 1',
+    brand: 'Ракурс',
+    tagline: 'Цветы, мастер-классы и подписка в Москве. Авторские букеты от профессиональных флористов.',
+    topbarNote: 'Москва · 3 магазина',
+    topbarDelivery: 'Доставка от 60 мин',
+    socials: { tg:'#', wa:'#', ig:'#', vk:'#' },
   };
+  let CFG = Object.assign({}, CFG_FALLBACK);
+  function syncCFG() {
+    let s = null;
+    try { s = window.LepStore && LepStore.getSettings ? LepStore.getSettings() : null; } catch (e) {}
+    CFG = Object.assign({}, CFG_FALLBACK, s || {});
+    CFG.socials = Object.assign({}, CFG_FALLBACK.socials, (s && s.socials) || {});
+    CFG.phoneHref = 'tel:' + String(CFG.phone || '').replace(/[^\d+]/g, '');
+    return CFG;
+  }
+  syncCFG();
 
   const NAV = [
     { href: 'index.html', label: 'Главная', page: 'index' },
@@ -115,14 +129,14 @@
       <div class="container">
         <div class="topbar-inner">
           <div class="topbar-left">
-            <div class="topbar-item">Ежедневно <span>09:00 — 22:00</span></div>
-            <div class="topbar-item">Москва · 3 магазина</div>
-            <div class="topbar-item">Доставка от 60 мин</div>
+            <div class="topbar-item">${CFG.hours.replace(/^(\S+)\s/, '$1 <span>') + '</span>'}</div>
+            <div class="topbar-item">${CFG.topbarNote}</div>
+            <div class="topbar-item">${CFG.topbarDelivery}</div>
           </div>
           <div class="topbar-socials">
-            <a href="#" aria-label="Telegram">${ICON.tg}</a>
-            <a href="#" aria-label="WhatsApp">${ICON.wa}</a>
-            <a href="#" aria-label="Instagram">${ICON.ig}</a>
+            <a href="${CFG.socials.tg}" aria-label="Telegram">${ICON.tg}</a>
+            <a href="${CFG.socials.wa}" aria-label="WhatsApp">${ICON.wa}</a>
+            <a href="${CFG.socials.ig}" aria-label="Instagram">${ICON.ig}</a>
           </div>
         </div>
       </div>
@@ -130,7 +144,7 @@
     <header>
       <div class="container">
         <div class="header-inner">
-          <a href="index.html" class="logo">${LOGO_SVG('#1e0000')}Ракурс</a>
+          <a href="index.html" class="logo">${LOGO_SVG('#1e0000')}${CFG.brand}</a>
           <nav class="nav">${navHTML}</nav>
           <div class="header-actions">
             <button class="lep-burger" type="button" aria-label="Меню" onclick="window.LepMenu&&LepMenu.open()" style="display:flex">${ICON.menu}</button>
@@ -151,13 +165,13 @@
       <div class="container">
         <div class="footer-top">
           <div class="footer-brand">
-            <a href="index.html" class="logo">${LOGO_SVG('#ffffff')}Ракурс</a>
-            <p>Цветы, мастер-классы и подписка в Москве. Авторские букеты от профессиональных флористов.</p>
+            <a href="index.html" class="logo">${LOGO_SVG('#ffffff')}${CFG.brand}</a>
+            <p>${CFG.tagline}</p>
             <div class="footer-socials">
-              <a href="#" class="footer-social" aria-label="Telegram">${ICON.tg}</a>
-              <a href="#" class="footer-social" aria-label="WhatsApp">${ICON.wa}</a>
-              <a href="#" class="footer-social" aria-label="Instagram">${ICON.ig}</a>
-              <a href="#" class="footer-social" aria-label="VK">${ICON.vk}</a>
+              <a href="${CFG.socials.tg}" class="footer-social" aria-label="Telegram">${ICON.tg}</a>
+              <a href="${CFG.socials.wa}" class="footer-social" aria-label="WhatsApp">${ICON.wa}</a>
+              <a href="${CFG.socials.ig}" class="footer-social" aria-label="Instagram">${ICON.ig}</a>
+              <a href="${CFG.socials.vk}" class="footer-social" aria-label="VK">${ICON.vk}</a>
             </div>
           </div>
           <div class="footer-col">
@@ -194,8 +208,8 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <div>© 2026 Ракурс. Все права защищены.</div>
-          <a href="#">Политика конфиденциальности</a>
+          <div>© 2026 ${CFG.brand}. Все права защищены.</div>
+          <a href="legal.html">Политика конфиденциальности</a>
           <div class="footer-pay"><span>VISA</span><span>MIR</span><span>MC</span><span>СБП</span></div>
         </div>
       </div>
@@ -226,7 +240,7 @@
     <div class="lep-menu-scrim" id="lepMenuScrim"></div>
     <aside class="lep-menu" id="lepMenu" aria-label="Меню сайта">
       <div class="lep-menu-head">
-        <a href="index.html" class="logo">${LOGO_SVG('#ffffff')}Ракурс</a>
+        <a href="index.html" class="logo">${LOGO_SVG('#ffffff')}${CFG.brand}</a>
         <button class="lep-menu-close" id="lepMenuClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="lep-menu-body">
@@ -247,10 +261,10 @@
         <a class="lep-menu-contact" href="${CFG.phoneHref}">${ICON.phone}${CFG.phone}</a>
         <div class="lep-menu-contact">${ICON.clock}${CFG.hours}</div>
         <div class="lep-menu-socials">
-          <a href="#" aria-label="Telegram">${ICON.tg}</a>
-          <a href="#" aria-label="WhatsApp">${ICON.wa}</a>
-          <a href="#" aria-label="Instagram">${ICON.ig}</a>
-          <a href="#" aria-label="VK">${ICON.vk}</a>
+          <a href="${CFG.socials.tg}" aria-label="Telegram">${ICON.tg}</a>
+          <a href="${CFG.socials.wa}" aria-label="WhatsApp">${ICON.wa}</a>
+          <a href="${CFG.socials.ig}" aria-label="Instagram">${ICON.ig}</a>
+          <a href="${CFG.socials.vk}" aria-label="VK">${ICON.vk}</a>
         </div>
       </div>
     </aside>`;
@@ -515,6 +529,9 @@
 
   function mount() {
     injectCSS();
+    syncCFG();
+    applySEO();
+    applyContacts();
     const h = document.getElementById('lep-header');
     if (h) h.innerHTML = headerHTML();
     const f = document.getElementById('lep-footer');
@@ -528,6 +545,38 @@
 
   /* ─── Монтаж и управление бургер-меню ─── */
   let menuOpen = false;
+  /* ─── SEO из настроек: description / keywords на всех страницах ─── */
+  function applySEO() {
+    let seo = null;
+    try { seo = (window.LepStore && LepStore.getSettings) ? LepStore.getSettings().seo : null; } catch (e) {}
+    if (!seo) return;
+    const set = (name, content) => {
+      if (!content) return;
+      let m = document.querySelector('meta[name="' + name + '"]');
+      if (!m) { m = document.createElement('meta'); m.setAttribute('name', name); document.head.appendChild(m); }
+      m.setAttribute('content', content);
+    };
+    set('description', seo.description);
+    set('keywords', seo.keywords);
+  }
+
+  /* ─── Контакты в статичных блоках страниц: элементы с data-lep-contact ─── */
+  function applyContacts() {
+    const s = CFG;
+    document.querySelectorAll('[data-lep-contact]').forEach(el => {
+      const kind = el.getAttribute('data-lep-contact');
+      if (kind === 'phone') { el.textContent = s.phone; el.setAttribute('href', 'tel:' + String(s.phone).replace(/[^\d+]/g, '')); }
+      else if (kind === 'email-text') { el.textContent = s.email; }
+      else if (kind === 'email-href') {
+        const subj = el.getAttribute('data-lep-subject');
+        el.setAttribute('href', 'mailto:' + s.email + (subj ? '?subject=' + encodeURIComponent(subj) : ''));
+      }
+      else if (kind === 'email') { el.textContent = s.email; el.setAttribute('href', 'mailto:' + s.email); }
+      else if (kind === 'hours') { el.textContent = s.hours; }
+      else if (kind === 'address') { el.textContent = s.address; }
+    });
+  }
+
   function mountMenu() {
     if (document.getElementById('lepMenu')) return;
     const wrap = document.createElement('div');

@@ -36,7 +36,8 @@
   /* ─── Почты администраторов: вход с такой почтой ведёт в админ-панель ─── */
   const ADMIN_EMAILS = ['usachev-artem@bk.ru'];
 
-  /* ─── ТАКСОНОМИЯ ФИЛЬТРОВ (общая для админки и каталога) ─── */
+  /* ─── ТАКСОНОМИЯ ФИЛЬТРОВ (общая для админки и каталога) ───
+     categories редактируются в админке («Категории») и сохраняются в хранилище. */
   const FILTERS = {
     // value — то, что хранится в товаре (cat); pill — подпись во множественном числе в каталоге
     categories: [
@@ -162,30 +163,73 @@
 
   /* ─── СИД МАСТЕР-КЛАССОВ ─── */
   const SEED_MASTERCLASSES = [
-    { id:'m1', date:'2026-06-12', title:'Свадебный <em>букет</em> от А до Я', tag:'Свадебная', tagClass:'pink', time:'11:00', duration:'6 часов', master:'Елена Смирнова', masterInit:'ЕС', location:'Москва', price:8900, spots:3, featured:true, level:'Средний', status:'active', desc:'Букет невесты, бутоньерки, техника каскада. Забираете готовую работу домой.' },
-    { id:'m2', date:'2026-06-14', title:'Интерьерная флористика', tag:'Сезонная', tagClass:'', time:'15:00', duration:'3 часа', master:'Анна Белова', masterInit:'АБ', location:'Москва', price:5500, spots:5, featured:false, level:'Старт', status:'active', desc:'Композиция для дома в вазе. Сезонные цветы, баланс формы и цвета.' },
-    { id:'m3', date:'2026-06-18', title:'Сухоцветы <em>и стиль</em>', tag:'Тренды', tagClass:'pink', time:'12:00', duration:'4 часа', master:'Ольга Иванова', masterInit:'ОИ', location:'Москва', price:4200, spots:2, featured:false, level:'Старт', status:'active', desc:'Долговечная композиция из сухоцветов и пампасной травы.' },
-    { id:'m4', date:'2026-06-18', title:'Бизнес флориста: основы', tag:'Онлайн', tagClass:'dark', time:'19:00', duration:'2 часа', master:'А. Петров', masterInit:'АП', location:'Zoom', price:3500, spots:12, featured:false, level:'Про', status:'active', desc:'Юнит-экономика, закупки, ценообразование. Вебинар с разбором кейсов.' },
-    { id:'m5', date:'2026-06-21', title:'Цветочная композиция', tag:'Старт', tagClass:'', time:'12:00', duration:'3 часа', master:'Мария Соколова', masterInit:'МС', location:'Москва', price:4800, spots:7, featured:false, level:'Старт', status:'active', desc:'Первый букет с нуля: спираль, упаковка, уход.' },
-    { id:'m6', date:'2026-06-25', title:'Свадебный букет: интенсив', tag:'Свадебная', tagClass:'pink', time:'10:00', duration:'8 часов', master:'Елена Смирнова', masterInit:'ЕС', location:'Москва', price:12000, spots:5, featured:true, level:'Средний', status:'active', desc:'Полный день погружения: 3 разных букета и оформление президиума.' },
-    { id:'m7', date:'2026-06-28', title:'Сухоцветы и эвкалипт', tag:'Тренды', tagClass:'', time:'15:00', duration:'3 часа', master:'Ольга Иванова', masterInit:'ОИ', location:'Москва', price:5200, spots:4, featured:false, level:'Старт', status:'active', desc:'Модная зелёно-бежевая палитра. Венок или настольная композиция на выбор.' },
-    { id:'m8', date:'2026-07-03', title:'Флористика <em>с нуля</em>', tag:'Старт', tagClass:'', time:'11:00', duration:'4 часа', master:'Анна Белова', masterInit:'АБ', location:'Москва', price:6500, spots:6, featured:false, level:'Старт', status:'active', desc:'Базовый мастер-класс для новичков. Инструменты, техники, первый букет.' },
-    { id:'m9', date:'2026-07-05', title:'Бизнес флориста: <em>модуль 2</em>', tag:'Онлайн', tagClass:'dark', time:'19:00', duration:'2 часа', master:'А. Петров', masterInit:'АП', location:'Zoom', price:3500, spots:18, featured:false, level:'Про', status:'active', desc:'Маркетинг и продвижение цветочного магазина. Соцсети, реклама, удержание.' },
+    { id:'m1', date:'2026-09-11', title:'Свадебный <em>букет</em> от А до Я', tag:'Свадебная', tagClass:'pink', time:'11:00', duration:'6 часов', master:'Елена Смирнова', masterInit:'ЕС', location:'Москва', price:8900, spots:3, featured:true, level:'Средний', status:'active', desc:'Букет невесты, бутоньерки, техника каскада. Забираете готовую работу домой.' },
+    { id:'m2', date:'2026-09-13', title:'Интерьерная флористика', tag:'Сезонная', tagClass:'', time:'15:00', duration:'3 часа', master:'Анна Белова', masterInit:'АБ', location:'Москва', price:5500, spots:5, featured:false, level:'Старт', status:'active', desc:'Композиция для дома в вазе. Сезонные цветы, баланс формы и цвета.' },
+    { id:'m3', date:'2026-09-17', title:'Сухоцветы <em>и стиль</em>', tag:'Тренды', tagClass:'pink', time:'12:00', duration:'4 часа', master:'Ольга Иванова', masterInit:'ОИ', location:'Москва', price:4200, spots:2, featured:false, level:'Старт', status:'active', desc:'Долговечная композиция из сухоцветов и пампасной травы.' },
+    { id:'m4', date:'2026-09-17', title:'Бизнес флориста: основы', tag:'Онлайн', tagClass:'dark', time:'19:00', duration:'2 часа', master:'А. Петров', masterInit:'АП', location:'Zoom', price:3500, spots:12, featured:false, level:'Про', status:'active', desc:'Юнит-экономика, закупки, ценообразование. Вебинар с разбором кейсов.' },
+    { id:'m5', date:'2026-09-20', title:'Цветочная композиция', tag:'Старт', tagClass:'', time:'12:00', duration:'3 часа', master:'Мария Соколова', masterInit:'МС', location:'Москва', price:4800, spots:7, featured:false, level:'Старт', status:'active', desc:'Первый букет с нуля: спираль, упаковка, уход.' },
+    { id:'m6', date:'2026-09-24', title:'Свадебный букет: интенсив', tag:'Свадебная', tagClass:'pink', time:'10:00', duration:'8 часов', master:'Елена Смирнова', masterInit:'ЕС', location:'Москва', price:12000, spots:5, featured:true, level:'Средний', status:'active', desc:'Полный день погружения: 3 разных букета и оформление президиума.' },
+    { id:'m7', date:'2026-09-27', title:'Сухоцветы и эвкалипт', tag:'Тренды', tagClass:'', time:'15:00', duration:'3 часа', master:'Ольга Иванова', masterInit:'ОИ', location:'Москва', price:5200, spots:4, featured:false, level:'Старт', status:'active', desc:'Модная зелёно-бежевая палитра. Венок или настольная композиция на выбор.' },
+    { id:'m8', date:'2026-10-02', title:'Флористика <em>с нуля</em>', tag:'Старт', tagClass:'', time:'11:00', duration:'4 часа', master:'Анна Белова', masterInit:'АБ', location:'Москва', price:6500, spots:6, featured:false, level:'Старт', status:'active', desc:'Базовый мастер-класс для новичков. Инструменты, техники, первый букет.' },
+    { id:'m9', date:'2026-10-04', title:'Бизнес флориста: <em>модуль 2</em>', tag:'Онлайн', tagClass:'dark', time:'19:00', duration:'2 часа', master:'А. Петров', masterInit:'АП', location:'Zoom', price:3500, spots:18, featured:false, level:'Про', status:'active', desc:'Маркетинг и продвижение цветочного магазина. Соцсети, реклама, удержание.' },
   ];
 
   /* ─── СИД АКЦИЙ И СКИДОК ───
      theme: pink / dark / soft / outline — оформление карточки.
-     badge — крупная плашка скидки; href — куда ведёт «Подробнее/Активировать». */
+     badge — крупная плашка скидки; href — куда ведёт «Подробнее/Активировать».
+     discount — процент скидки промокода: работает в корзине (единый источник). */
   const SEED_PROMOS = [
-    { id:'pr1', badge:'−25%', kicker:'Новым клиентам', title:'Скидка на первый заказ', desc:'Дарим 25% на первый букет из каталога. Промокод применяется автоматически при оформлении.', code:'FIRST25', until:'до 31 июля 2026', theme:'pink', href:'catalog.html', status:'active' },
-    { id:'pr2', badge:'−20%', kicker:'Каждые выходные', title:'Букеты выходного дня', desc:'Пятница, суббота и воскресенье — минус 20% на любой готовый букет от 3 500 ₽.', code:'WEEKEND', until:'постоянно', theme:'dark', href:'catalog.html', status:'active' },
-    { id:'pr3', badge:'0 ₽', kicker:'Доставка', title:'Бесплатная доставка от 6 000 ₽', desc:'Привезём заказ по Москве в пределах МКАД бесплатно, если сумма корзины больше 6 000 ₽.', code:'', until:'постоянно', theme:'soft', href:'delivery.html', status:'active' },
-    { id:'pr4', badge:'−10%', kicker:'Подписка', title:'Цветы по подписке выгоднее', desc:'Оформите регулярную доставку букетов и платите на 10% меньше обычной цены — каждую неделю.', code:'', until:'постоянно', theme:'soft', href:'subscription.html', status:'active' },
-    { id:'pr5', badge:'2-й −50%', kicker:'Праздники', title:'Второй букет за полцены', desc:'Заказываете два букета — на второй скидка 50%. Идеально, чтобы поздравить сразу двоих.', code:'PLUSONE', until:'до 8 марта 2027', theme:'pink', href:'catalog.html', status:'active' },
+    { id:'pr1', badge:'−25%', kicker:'Новым клиентам', title:'Скидка на первый заказ', desc:'Дарим 25% на первый букет из каталога. Промокод применяется автоматически при оформлении.', code:'FIRST25', discount:25, until:'до 31 июля 2026', theme:'pink', href:'catalog.html', status:'active', banner:false },
+    { id:'pr2', badge:'−20%', kicker:'Каждые выходные', title:'Букеты выходного дня', desc:'Пятница, суббота и воскресенье — минус 20% на любой готовый букет от 3 500 ₽.', code:'WEEKEND', discount:20, until:'постоянно', theme:'dark', href:'catalog.html', status:'active', banner:true },
+    { id:'pr3', badge:'0 ₽', kicker:'Доставка', title:'Бесплатная доставка от 6 000 ₽', desc:'Привезём заказ по Москве в пределах МКАД бесплатно, если сумма корзины больше 6 000 ₽.', code:'', discount:0, until:'постоянно', theme:'soft', href:'delivery.html', status:'active', banner:false },
+    { id:'pr4', badge:'−10%', kicker:'Подписка', title:'Цветы по подписке выгоднее', desc:'Оформите регулярную доставку букетов и платите на 10% меньше обычной цены — каждую неделю.', code:'', discount:0, until:'постоянно', theme:'soft', href:'subscription.html', status:'active', banner:false },
+    { id:'pr5', badge:'2-й −50%', kicker:'Праздники', title:'Второй букет за полцены', desc:'Заказываете два букета — на второй скидка 50%. Идеально, чтобы поздравить сразу двоих.', code:'PLUSONE', discount:15, until:'до 8 марта 2027', theme:'pink', href:'catalog.html', status:'active', banner:false },
+  ];
+
+  /* ─── СИД НАСТРОЕК САЙТА ───
+     Контакты, соцсети, магазины, условия доставки и оплаты, SEO.
+     Читают: site-chrome.js (шапка/подвал/меню), contacts.html, delivery.html, корзина. */
+  const SEED_SETTINGS = {
+    brand: 'Ракурс',
+    tagline: 'Цветы, мастер-классы и подписка в Москве. Авторские букеты от профессиональных флористов.',
+    phone: '+7 495 123-45-67',
+    email: 'hello@rakurs.ru',
+    optEmail: 'opt@rakurs.ru',
+    hours: 'Ежедневно 09:00 — 22:00',
+    address: 'Москва, ул. Цветочная, 1',
+    topbarNote: 'Москва · 3 магазина',
+    topbarDelivery: 'Доставка от 60 мин',
+    socials: { tg:'#', wa:'#', ig:'#', vk:'#' },
+    freeDeliveryFrom: 6000,
+    deliveryPrice: 490,
+    deliveryNote: 'Доставка по Москве в пределах МКАД от 60 минут. Бесплатно при заказе от 6 000 ₽.',
+    payMethods: ['Карта онлайн','Наличные курьеру','СБП','Счёт для юрлиц'],
+    stores: [
+      { id:'st1', name:'Ракурс · <em>Центр</em>', tag:'Флагман · школа', address:'ул. Большая Дмитровка, 7/5', metro:'м. Охотный Ряд', hours:'Ежедневно<br/>09:00 — 22:00', phone:'+7 495 123-45-67', pin:'Центр · Охотный Ряд', mapQuery:'Москва, Большая Дмитровка 7', mapEmbed:'https://www.openstreetmap.org/export/embed.html?bbox=37.6068%2C55.7555%2C37.6188%2C55.7615&layer=mapnik&marker=55.7585%2C37.6128' },
+      { id:'st2', name:'Ракурс · <em>Пресня</em>', tag:'Москва-Сити', address:'Пресненская наб., 10, БЦ «Башня»', metro:'м. Выставочная', hours:'Ежедневно<br/>09:00 — 22:00', phone:'+7 495 123-45-68', pin:'Пресня · Выставочная', mapQuery:'Москва, Пресненская набережная 10', mapEmbed:'https://www.openstreetmap.org/export/embed.html?bbox=37.5335%2C55.7467%2C37.5455%2C55.7527&layer=mapnik&marker=55.7497%2C37.5395' },
+      { id:'st3', name:'Ракурс · <em>Юг</em>', tag:'Дольше всех открыт', address:'Профсоюзная ул., 61', metro:'м. Новые Черёмушки', hours:'Ежедневно<br/>08:00 — 23:00', phone:'+7 495 123-45-69', pin:'Юг · Новые Черёмушки', mapQuery:'Москва, Профсоюзная 61', mapEmbed:'https://www.openstreetmap.org/export/embed.html?bbox=37.5570%2C55.6650%2C37.5690%2C55.6710&layer=mapnik&marker=55.6680%2C37.5630' },
+    ],
+    seo: {
+      titleSuffix: ' — Ракурс',
+      description: 'Цветочное ателье «Ракурс»: авторские букеты, доставка по Москве от 60 минут, мастер-классы и цветочная подписка.',
+      keywords: 'цветы, букеты, доставка цветов Москва, мастер-классы флористики, цветы оптом',
+    },
+  };
+
+  /* ─── СИД ЗАКАЗОВ ───
+     Заказы — общая сущность: корзина создаёт (LepStore.addOrder), админка читает и меняет статус. */
+  const SEED_ORDERS = [
+    { id:'100248', customer:'Мария Орлова', phone:'+7 903 118-42-09', date:new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}), ts:Date.now(), status:'new', channel:'Сайт', address:'Москва, ул. Малая Бронная, 7, кв. 12', pay:'Карта онлайн', items:[{name:'Розовый рассвет',grad:'pink',letter:'A',qty:1,price:7565,productId:'p1'},{name:'Аромасвеча «Сад»',grad:'candle',letter:'C',qty:1,price:1800,productId:'p7'}], comment:'Доставить до 14:00, открытка «С днём рождения!»' },
+    { id:'100245', customer:'Анна Климова', phone:'+7 916 240-18-05', date:'9 июня 2026', ts:Date.now()-3600e3, status:'delivery', channel:'Сайт', address:'Москва, ул. Остоженка, 12, кв. 48', pay:'Карта онлайн', items:[{name:'Утренний шёлк',grad:'peony',letter:'U',qty:1,price:8900,productId:'p8'}], comment:'' },
+    { id:'100240', customer:'Игорь Левин', phone:'+7 925 770-05-31', date:'6 июня 2026', ts:Date.now()-3*864e5, status:'assembling', channel:'Телефон', address:'Москва, Пресненская наб., 10', pay:'Наличные курьеру', items:[{name:'Эустома и розы',grad:'eust',letter:'E',qty:2,price:4200,productId:'p11'}], comment:'Перезвонить за час до доставки' },
+    { id:'100238', customer:'Кофейня «Боб»', phone:'+7 495 902-11-44', date:'5 июня 2026', ts:Date.now()-4*864e5, status:'processing', channel:'Опт', address:'Москва, ул. Пятницкая, 25', pay:'Счёт (безнал)', items:[{name:'Розовое облако',grad:'blush',letter:'R',qty:12,price:3800,productId:'p4'}], comment:'Еженедельная поставка, договор №14' },
+    { id:'100231', customer:'Дмитрий Соколов', phone:'+7 909 443-87-12', date:'28 мая 2026', ts:Date.now()-12*864e5, status:'done', channel:'Сайт', address:'Москва, Ленинский пр-т, 39', pay:'Карта онлайн', items:[{name:'Полуночные розы',grad:'dark',letter:'M',qty:1,price:12400,productId:'p3'}], comment:'' },
+    { id:'100212', customer:'Елена Васнецова', phone:'+7 916 002-19-77', date:'14 мая 2026', ts:Date.now()-26*864e5, status:'done', channel:'Сайт', address:'Москва, ул. Тверская, 18', pay:'Карта онлайн', items:[{name:'Тюльпаны · 51 шт',grad:'silk',letter:'T',qty:1,price:4400,productId:'p9'}], comment:'' },
+    { id:'100205', customer:'Ольга Зайцева', phone:'+7 962 330-71-08', date:'8 мая 2026', ts:Date.now()-32*864e5, status:'cancelled', channel:'Сайт', address:'Москва, ул. Арбат, 4', pay:'Карта онлайн', items:[{name:'Pink Box S',grad:'box',letter:'B',qty:1,price:5900,productId:'p10'}], comment:'Отмена по просьбе клиента' },
   ];
 
   function clone(x){ return JSON.parse(JSON.stringify(x)); }
-  function defaults(){ return { products: clone(SEED_PRODUCTS), masterclasses: clone(SEED_MASTERCLASSES), promos: clone(SEED_PROMOS) }; }
+  function defaults(){ return { products: clone(SEED_PRODUCTS), masterclasses: clone(SEED_MASTERCLASSES), promos: clone(SEED_PROMOS), settings: clone(SEED_SETTINGS), orders: clone(SEED_ORDERS), categories: clone(FILTERS.categories) }; }
 
   function load(){
     try {
@@ -203,11 +247,32 @@
         if (seed && Array.isArray(seed.composition)) return Object.assign({}, p, { composition: seed.composition });
         return p;
       });
+      // Миграция расписания: если все сохранённые занятия уже прошли, берём актуальный сид —
+      // иначе календарь на сайте оказывается пустым.
+      let mcs = Array.isArray(saved.masterclasses) ? saved.masterclasses : base.masterclasses;
+      const todayISO = new Date().toISOString().slice(0, 10);
+      if (mcs.length && !mcs.some(m => (m.date || '') >= todayISO)) mcs = base.masterclasses;
+      // Миграция акций: в ранних версиях не было полей discount/banner — берём их из сида по id,
+      // иначе промокоды из старого localStorage не работали бы в корзине.
+      let promos = Array.isArray(saved.promos) ? saved.promos : base.promos;
+      promos = promos.map(p => {
+        if (p && p.discount !== undefined) return p;
+        const seed = base.promos.find(s => s.id === p.id);
+        return Object.assign({ discount: seed ? seed.discount : 0, banner: seed ? seed.banner : false }, p, seed ? { discount: p.discount !== undefined ? p.discount : seed.discount } : {});
+      });
       // Берём сохранённые массивы, если они есть; иначе — сид.
+      const settings = Object.assign({}, base.settings, saved.settings || {});
+      settings.socials = Object.assign({}, base.settings.socials, (saved.settings && saved.settings.socials) || {});
+      settings.seo = Object.assign({}, base.settings.seo, (saved.settings && saved.settings.seo) || {});
+      if(!Array.isArray(settings.stores) || !settings.stores.length) settings.stores = base.settings.stores;
+      if(!Array.isArray(settings.payMethods) || !settings.payMethods.length) settings.payMethods = base.settings.payMethods;
       return {
         products,
-        masterclasses: Array.isArray(saved.masterclasses) ? saved.masterclasses : base.masterclasses,
-        promos: Array.isArray(saved.promos) ? saved.promos : base.promos,
+        masterclasses: mcs,
+        promos,
+        orders: Array.isArray(saved.orders) ? saved.orders : base.orders,
+        categories: (Array.isArray(saved.categories) && saved.categories.length) ? saved.categories : base.categories,
+        settings,
       };
     } catch(e){ return defaults(); }
   }
@@ -218,10 +283,43 @@
 
   const LepStore = {
     KEY, FILTERS, ADMIN_EMAILS,
-    SEED_PRODUCTS, SEED_MASTERCLASSES,
+    SEED_PRODUCTS, SEED_MASTERCLASSES, SEED_SETTINGS,
 
     getAll(){ return load(); },
     save(data){ return persist(data); },
+
+    /* ─── КАТЕГОРИИ (единая таксономия, редактируется в админке) ─── */
+    getCategories(){ return load().categories; },
+    setCategories(arr){ const d = load(); d.categories = arr; return persist(d); },
+    /* Фильтры с актуальными категориями — используйте вместо FILTERS */
+    getFilters(){ return Object.assign({}, FILTERS, { categories: load().categories }); },
+
+    /* ─── НАСТРОЙКИ САЙТА (контакты, магазины, доставка, SEO) ─── */
+    getSettings(){ return load().settings; },
+    setSettings(obj){ const d = load(); d.settings = Object.assign({}, d.settings, obj); return persist(d); },
+
+    /* ─── ЗАКАЗЫ (корзина пишет → админка ведёт) ─── */
+    getOrders(){ return load().orders; },
+    setOrders(arr){ const d = load(); d.orders = arr; return persist(d); },
+    addOrder(order){
+      const d = load();
+      const now = new Date();
+      const maxNum = d.orders.reduce((m, o) => Math.max(m, parseInt(o.id, 10) || 0), 100248);
+      const num = String(maxNum + 1);
+      const full = Object.assign({
+        id: num, customer:'Покупатель', phone:'', status:'new', channel:'Сайт',
+        address:'', pay:'Карта онлайн', items:[], comment:'',
+        date: now.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' }), ts: now.getTime(),
+      }, order);
+      d.orders.unshift(full);
+      persist(d);
+      return full;
+    },
+    updateOrderStatus(id, status){
+      const d = load(); const o = d.orders.find(x=>x.id===id);
+      if(o){ o.status = status; persist(d); }
+      return !!o;
+    },
 
     getProducts(){ return load().products; },
     setProducts(arr){ const d = load(); d.products = arr; return persist(d); },
@@ -232,6 +330,16 @@
     getPromos(){ return load().promos; },
     getActivePromos(){ return load().promos.filter(p => p.status !== 'hidden'); },
     setPromos(arr){ const d = load(); d.promos = arr; return persist(d); },
+    /* Промокод для корзины — тот же список акций, что на странице «Акции» */
+    findPromoByCode(code){
+      const c = String(code || '').trim().toUpperCase();
+      if(!c) return null;
+      return load().promos.find(p => p.status !== 'hidden' && String(p.code||'').trim().toUpperCase() === c && +p.discount > 0) || null;
+    },
+    getBannerPromo(){
+      const list = load().promos.filter(p => p.status !== 'hidden');
+      return list.find(p => p.banner) || list[0] || null;
+    },
 
     reset(){ try { localStorage.removeItem(KEY); } catch(e){} return defaults(); },
 

@@ -163,6 +163,8 @@ body.authed #authView { display: none; }
 .status.assembling { background: var(--amber-soft); color: var(--amber); }
 .status.delivery { background: var(--pink-soft); color: var(--pink); }
 .status.done { background: var(--green-soft); color: var(--green); }
+.status.new { background: var(--blue-soft); color: var(--blue); }
+.status.cancelled { background: var(--gray-100); color: var(--gray-500); }
 
 /* Subscription */
 .sub-card { background: var(--black); color: var(--white); padding: 36px; position: relative; overflow: hidden; }
@@ -417,16 +419,7 @@ footer { background: var(--black); color: var(--white); padding: 32px 0; font-si
             <div class="dash-two">
               <div class="card">
                 <div class="mini-head"><h3>Последний заказ</h3><span class="mini-link" onclick="goPanel('orders')">Все заказы →</span></div>
-                <div class="order-item" style="border:none;padding:0;margin:0;">
-                  <div class="order-thumb" style="background-image:url('img/pion.jpg')"></div>
-                  <div>
-                    <div class="order-id">№ 100245</div>
-                    <div class="order-name">Пионовое облако</div>
-                    <div class="order-date">9 июня 2026 · доставка сегодня</div>
-                  </div>
-                  <div></div>
-                  <span class="status delivery">В пути</span>
-                </div>
+                <div id="lastOrderBox"></div>
               </div>
               <div class="card">
                 <div class="mini-head"><h3>Ближайшая доставка</h3></div>
@@ -606,14 +599,26 @@ function load() { try { return Object.assign(JSON.parse(JSON.stringify(defaults)
 function save() { localStorage.setItem(LS, JSON.stringify(state)); }
 
 // ─── DATA ───
-const ORDERS = [
-  { id:'100245', name:'Пионовое облако', date:'9 июня 2026', price:7565, status:'delivery', img:'pion', cat:'active' },
-  { id:'100240', name:'Букет подписки Classic', date:'6 июня 2026', price:3400, status:'assembling', img:'eustoma', cat:'active' },
-  { id:'100231', name:'Розы Эквадор · 25 шт', date:'28 мая 2026', price:5200, status:'done', img:'rose', cat:'done' },
-  { id:'100212', name:'Белые тюльпаны', date:'14 мая 2026', price:3800, status:'done', img:'tulip', cat:'done' },
-  { id:'100198', name:'Герберы микс', date:'2 мая 2026', price:4100, status:'done', img:'gerbera', cat:'done' }
-];
-const STATUS_LABEL = { processing:'В обработке', assembling:'Собирается', delivery:'В пути', done:'Доставлен' };
+/* Заказы — из общего хранилища (корзина создаёт, админка ведёт статусы).
+   Свои заказы определяем по списку myOrders (пишется при оформлении) или по телефону профиля. */
+const STATUS_CAT = { new:'active', processing:'active', assembling:'active', delivery:'active', done:'done', cancelled:'done' };
+function digits(s){ return String(s||'').replace(/\D/g,''); }
+function myOrders(){
+  const all = (window.LepStore && LepStore.getOrders) ? LepStore.getOrders() : [];
+  const mine = Array.isArray(state.myOrders) ? state.myOrders : [];
+  const myPhone = digits(state.user && state.user.phone);
+  const list = all.filter(o => mine.includes(o.id) || (myPhone && digits(o.phone) === myPhone));
+  return list.map(o => {
+    const first = (o.items && o.items[0]) || {};
+    const total = (o.total != null) ? o.total : (o.items||[]).reduce((s,i)=>s+(+i.price||0)*(+i.qty||1),0);
+    return {
+      id: o.id, name: (first.name || 'Заказ') + ((o.items||[]).length>1 ? ' +' + ((o.items.length)-1) : ''),
+      date: o.date, price: total, status: o.status, photo: first.photo || '',
+      cat: STATUS_CAT[o.status] || 'active',
+    };
+  });
+}
+const STATUS_LABEL = { new:'Новый', processing:'В обработке', assembling:'Собирается', delivery:'В пути', done:'Доставлен', cancelled:'Отменён' };
 // Избранное теперь общее с каталогом — LepStore.getFavorites() (localStorage lep_favorites_v1).
 
 // ─── AUTH ───
@@ -639,7 +644,22 @@ document.querySelectorAll('.cab-menu-item[data-panel]').forEach(b=> b.addEventLi
 
 // ─── RENDER ───
 function initials(name){ return name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
-function renderAll(){ renderProfileBits(); renderOrders('all'); renderFavs(); renderAddresses(); renderSub(); renderBonus(); }
+function renderAll(){ renderProfileBits(); renderLastOrder(); renderOrders('all'); renderFavs(); renderAddresses(); renderSub(); renderBonus(); }
+function renderLastOrder(){
+  const box = document.getElementById('lastOrderBox'); if(!box) return;
+  const o = myOrders()[0];
+  if(!o){ box.innerHTML = '<p style="font-size:14px;color:var(--gray-500)">Заказов пока нет — <a href="catalog.html" style="color:var(--pink)">выберите букет</a>.</p>'; return; }
+  box.innerHTML = `<div class="order-item" style="border:none;padding:0;margin:0;">
+    <div class="order-thumb" style="background:${o.photo || 'linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)'};background-size:cover;background-position:center"></div>
+    <div>
+      <div class="order-id">№ ${o.id}</div>
+      <div class="order-name">${o.name}</div>
+      <div class="order-date">${o.date}</div>
+    </div>
+    <div class="order-price">${fmt(o.price)} ₽</div>
+    <span class="status ${o.status}">${STATUS_LABEL[o.status] || o.status}</span>
+  </div>`;
+}
 function renderProfileBits(){
   const u=state.user;
   document.getElementById('helloName').textContent = u.name.split(' ')[0];
@@ -649,23 +669,24 @@ function renderProfileBits(){
   document.getElementById('p-name').value = u.name;
   document.getElementById('p-phone').value = u.phone;
   document.getElementById('p-email').value = u.email;
-  animateCount(document.getElementById('hsOrders'), ORDERS.length);
-  animateCount(document.getElementById('dashActive'), ORDERS.filter(o=>o.cat==='active').length);
+  const list = myOrders();
+  animateCount(document.getElementById('hsOrders'), list.length);
+  animateCount(document.getElementById('dashActive'), list.filter(o=>o.cat==='active').length);
 }
 function renderOrders(filter){
   const list = document.getElementById('ordersList');
-  const items = ORDERS.filter(o=> filter==='all' ? true : o.cat===filter);
+  const items = myOrders().filter(o=> filter==='all' ? true : o.cat===filter);
   list.innerHTML = items.map(o=>`
     <div class="order-item">
-      <div class="order-thumb" style="background-image:url('img/${o.img}.jpg')"></div>
+      <div class="order-thumb" style="background:${o.photo || 'linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)'};background-size:cover;background-position:center"></div>
       <div>
         <div class="order-id">№ ${o.id}</div>
         <div class="order-name">${o.name}</div>
         <div class="order-date">${o.date}</div>
       </div>
       <div class="order-price">${fmt(o.price)} ₽</div>
-      <span class="status ${o.status}">${STATUS_LABEL[o.status]}</span>
-    </div>`).join('') || '<div class="empty"><p>Заказов в этой категории нет.</p></div>';
+      <span class="status ${o.status}">${STATUS_LABEL[o.status] || o.status}</span>
+    </div>`).join('') || '<div class="empty"><p>Заказов в этой категории нет. <a href="catalog.html" style="color:var(--pink)">В каталог →</a></p></div>';
 }
 document.querySelectorAll('#orderFilters .filter').forEach(f=> f.addEventListener('click', ()=>{ document.querySelectorAll('#orderFilters .filter').forEach(x=>x.classList.remove('active')); f.classList.add('active'); renderOrders(f.dataset.f); }));
 

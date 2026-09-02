@@ -5,7 +5,7 @@
 ═══════════════════════════════════════════════════════════════════ */
 
 /* ─── Данные ─── */
-const F = LepStore.FILTERS;
+const F = LepStore.getFilters();
 const ALL = LepStore.getPublishedProducts();
 const PRICE_CAP = Math.max(10000, Math.ceil(Math.max(0, ...ALL.map(p => p.price)) / 1000) * 1000);
 
@@ -312,19 +312,26 @@ function apply() {
 }
 
 /* ─── Карточки товаров ─── */
-const BANNER = {
-  after: 6,
-  type: 'gradient',
-  tag: 'Только в эти выходные',
-  title: 'Букеты выходного дня <em>−25%</em>',
-  desc: 'Каждые пятницу, субботу и воскресенье — скидка на любой готовый букет от 3 500 ₽. Промокод применяется автоматически.',
-  cta: 'Активировать →',
-  art: 'W',
-};
+/* Баннер в сетке — из акций админки (тот, у кого включён «Показывать баннером») */
+function currentBanner() {
+  const pr = (window.LepStore && LepStore.getBannerPromo) ? LepStore.getBannerPromo() : null;
+  if (!pr) return null;
+  return {
+    after: 6,
+    type: pr.theme === 'dark' ? 'dark' : 'gradient',
+    tag: pr.kicker || 'Акция',
+    title: (pr.title || '') + (pr.badge ? ' <em>' + pr.badge + '</em>' : ''),
+    desc: [pr.desc, pr.code ? 'Промокод ' + pr.code + ' — введите в корзине.' : ''].filter(Boolean).join(' '),
+    cta: pr.code ? 'Код ' + pr.code + ' →' : 'Подробнее →',
+    href: 'akcii.html',
+    art: (pr.badge || '%').replace(/[^0-9%]/g, '').slice(0, 3) || '%',
+  };
+}
 
 function renderProducts() {
   const grid = document.getElementById('productGrid');
-  const showBanner = activeCount() === 0 && VIEW.length > BANNER.after + 1;
+  const BANNER = currentBanner();
+  const showBanner = !!BANNER && activeCount() === 0 && VIEW.length > BANNER.after + 1;
   let html = '';
   VIEW.forEach((p, i) => {
     html += cardHTML(p, i);
@@ -415,7 +422,7 @@ function bannerHTML(b) {
         <h3 class="banner-title">${b.title}</h3>
         <p class="banner-desc">${b.desc}</p>
       </div>
-      <a href="#" class="banner-cta">${b.cta}
+      <a href="${b.href || 'akcii.html'}" class="banner-cta">${b.cta}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>`;

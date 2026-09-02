@@ -49,15 +49,15 @@
       <tbody>
         <tr><td>Самовывоз из магазина</td><td>от 30 минут</td><td>Бесплатно</td></tr>
         <tr><td>В пределах ТТК</td><td>от 60 минут</td><td>290 ₽</td></tr>
-        <tr><td>Между ТТК и МКАД</td><td>от 2 часов</td><td>490 ₽</td></tr>
+        <tr><td>Между ТТК и МКАД</td><td>от 2 часов</td><td id="dlvBase">490 ₽</td></tr>
         <tr><td>За МКАД (до 10 км)</td><td>в течение дня</td><td>от 690 ₽</td></tr>
-        <tr><td>Заказ от 6 000 ₽ в пределах МКАД</td><td>—</td><td>Бесплатно</td></tr>
+        <tr><td id="dlvFreeFrom">Заказ от 6 000 ₽ в пределах МКАД</td><td>—</td><td>Бесплатно</td></tr>
       </tbody>
     </table>
-    <p>Точную стоимость доставки за МКАД менеджер уточняет при подтверждении заказа. На срочную доставку «к точному времени» возможна доплата.</p>
+    <p id="dlvNote">Точную стоимость доставки за МКАД менеджер уточняет при подтверждении заказа. На срочную доставку «к точному времени» возможна доплата.</p>
 
     <h2>Способы <em>оплаты</em></h2>
-    <div class="pay-grid">
+    <div class="pay-grid" id="payGrid">
       <div class="pay-chip"><div class="pc-name">Картой онлайн</div><div class="pc-sub">Visa, Mastercard, МИР</div></div>
       <div class="pay-chip"><div class="pc-name">СБП</div><div class="pc-sub">По QR-коду со счёта</div></div>
       <div class="pay-chip"><div class="pc-name">Наличными курьеру</div><div class="pc-sub">При самовывозе и доставке</div></div>
@@ -99,13 +99,40 @@
       </div>
       <div class="page-cta-actions">
         <a href="catalog.html" class="btn btn-pink">Выбрать букет →</a>
-        <a href="tel:+74951234567" class="btn btn-ghost">+7 495 123-45-67</a>
+        <a href="#" class="btn btn-ghost" id="dlvPhone">—</a>
       </div>
     </div>
   </div>
 </section>
 
 <div id="lep-footer"></div>
+
+<script>
+/* Условия доставки, оплаты и телефон — из настроек в админ-панели */
+(function () {
+  function render() {
+    if (!window.LepStore || !LepStore.getSettings) return;
+    const s = LepStore.getSettings();
+    const fmt = n => Math.round(n).toLocaleString('ru-RU');
+    const base = document.getElementById('dlvBase');
+    if (base && +s.deliveryPrice) base.textContent = fmt(s.deliveryPrice) + ' ₽';
+    const free = document.getElementById('dlvFreeFrom');
+    if (free && +s.freeDeliveryFrom) free.textContent = 'Заказ от ' + fmt(s.freeDeliveryFrom) + ' ₽ в пределах МКАД';
+    const note = document.getElementById('dlvNote');
+    if (note && s.deliveryNote) note.textContent = s.deliveryNote;
+    const grid = document.getElementById('payGrid');
+    const subs = { 'Карта онлайн':'Visa, Mastercard, МИР', 'СБП':'По QR-коду со счёта', 'Наличные курьеру':'При самовывозе и доставке', 'Счёт для юрлиц':'Безнал с НДС по договору' };
+    if (grid && Array.isArray(s.payMethods) && s.payMethods.length) {
+      grid.innerHTML = s.payMethods.map(m => '<div class="pay-chip"><div class="pc-name">' + m + '</div><div class="pc-sub">' + (subs[m] || 'Доступно при оформлении') + '</div></div>').join('');
+    }
+    const ph = document.getElementById('dlvPhone');
+    if (ph && s.phone) { ph.textContent = s.phone; ph.setAttribute('href', 'tel:' + s.phone.replace(/[^\d+]/g, '')); }
+  }
+  if (document.readyState !== 'loading') render();
+  else document.addEventListener('DOMContentLoaded', render);
+  window.addEventListener('lep-chrome-ready', render);
+})();
+</script>
 
 <script>
 function toggleFaq(btn) {

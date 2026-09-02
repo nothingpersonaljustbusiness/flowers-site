@@ -58,15 +58,6 @@ const GRAD = {
    чтобы витрина (каталог, мастер-классы) видела те же данные.
    Здесь — только то, что нужно лишь админке: заказы, заявки, клиенты. */
 const DEFAULTS = {
-  orders: [
-    { id:'100248', customer:'Мария Орлова', phone:'+7 903 118-42-09', date:'9 июня 2026', ts:Date.now(), status:'new', channel:'Сайт', address:'Москва, ул. Малая Бронная, 7, кв. 12', pay:'Карта онлайн', items:[{name:'Розовый рассвет',grad:'pink',letter:'A',qty:1,price:7565},{name:'Аромасвеча «Сад»',grad:'candle',letter:'C',qty:1,price:1800}], comment:'Доставить до 14:00, открытка «С днём рождения!»' },
-    { id:'100245', customer:'Анна Климова', phone:'+7 916 240-18-05', date:'9 июня 2026', ts:Date.now()-3600e3, status:'delivery', channel:'Сайт', address:'Москва, ул. Остоженка, 12, кв. 48', pay:'Карта онлайн', items:[{name:'Пионовое облако',grad:'peony',letter:'P',qty:1,price:7565}], comment:'' },
-    { id:'100240', customer:'Игорь Левин', phone:'+7 925 770-05-31', date:'6 июня 2026', ts:Date.now()-3*864e5, status:'assembling', channel:'Телефон', address:'Москва, Пресненская наб., 10', pay:'Наличные курьеру', items:[{name:'Эустома и розы',grad:'eust',letter:'E',qty:2,price:4200}], comment:'Перезвонить за час до доставки' },
-    { id:'100238', customer:'Кофейня «Боб»', phone:'+7 495 902-11-44', date:'5 июня 2026', ts:Date.now()-4*864e5, status:'processing', channel:'Опт', address:'Москва, ул. Пятницкая, 25', pay:'Счёт (безнал)', items:[{name:'Розовое облако',grad:'blush',letter:'R',qty:12,price:3800}], comment:'Еженедельная поставка, договор №14' },
-    { id:'100231', customer:'Дмитрий Соколов', phone:'+7 909 443-87-12', date:'28 мая 2026', ts:Date.now()-12*864e5, status:'done', channel:'Сайт', address:'Москва, Ленинский пр-т, 39', pay:'Карта онлайн', items:[{name:'Полуночные розы',grad:'dark',letter:'M',qty:1,price:12400}], comment:'' },
-    { id:'100212', customer:'Елена Васнецова', phone:'+7 916 002-19-77', date:'14 мая 2026', ts:Date.now()-26*864e5, status:'done', channel:'Сайт', address:'Москва, ул. Тверская, 18', pay:'Карта онлайн', items:[{name:'Тюльпаны · 51 шт',grad:'silk',letter:'T',qty:1,price:4400}], comment:'' },
-    { id:'100205', customer:'Ольга Зайцева', phone:'+7 962 330-71-08', date:'8 мая 2026', ts:Date.now()-32*864e5, status:'cancelled', channel:'Сайт', address:'Москва, ул. Арбат, 4', pay:'Карта онлайн', items:[{name:'Pink Box S',grad:'box',letter:'B',qty:1,price:5900}], comment:'Отмена по просьбе клиента' },
-  ],
   applications: [
     { id:'z1', type:'Опт', name:'Ресторан «Веранда»', contact:'Светлана Гур', phone:'+7 495 661-20-90', email:'zakaz@veranda.ru', date:'9 июня 2026', status:'new', message:'Нужны еженедельные поставки композиций на 8 столов. Бюджет 40–50 тыс. ₽ / мес. Просьба прислать КП.' },
     { id:'z2', type:'Мастер-класс', name:'Полина Ким', contact:'Полина Ким', phone:'+7 903 556-12-30', email:'polina.kim@mail.ru', date:'9 июня 2026', status:'new', message:'Хочу записаться на курс по созданию авторских букетов. Когда ближайшая группа?' },
@@ -88,6 +79,8 @@ const DEFAULTS = {
 };
 
 let state = load();
+/* Заказы живут в общем хранилище (корзина их создаёт) — state.orders читает его напрямую */
+Object.defineProperty(state, 'orders', { get: () => LepStore.getOrders(), set: (v) => LepStore.setOrders(v), configurable: true });
 /* Забираем новые заявки с форм сайта (подписка/опт/1-клик) в раздел «Заявки» */
 function drainInbox(){
   try {
@@ -111,9 +104,15 @@ function load(){
 }
 function save(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e){ toast('Не удалось сохранить (хранилище переполнено)'); } }
 
-/* ─── Товары и мастер-классы — из общего хранилища (store.js) ─── */
+/* ─── Товары, мастер-классы, акции, заказы, категории и настройки — из общего хранилища (store.js) ─── */
 function getProducts(){ return LepStore.getProducts(); }
 function setProducts(arr){ LepStore.setProducts(arr); }
+function getOrders(){ return LepStore.getOrders(); }
+function setOrders(arr){ LepStore.setOrders(arr); }
+function getPromos(){ return LepStore.getPromos(); }
+function setPromos(arr){ LepStore.setPromos(arr); }
+function getCats(){ return LepStore.getCategories(); }
+function setCats(arr){ LepStore.setCategories(arr); }
 
 /* ════════ ЭКСПОРТ / ИМПОРТ ТОВАРОВ (Excel .xlsx — открывается в Excel и Google Таблицах) ════════
    Фото файлом через таблицу не передаются (ячейка не тянет base64-картинку):
@@ -212,9 +211,13 @@ function prodVisual(p, cls){
   return `<div class="${cls}" ${cover}>${letter}</div>`;
 }
 function itemVisual(it, cls){
-  return `<div class="${cls}" style="background:${GRAD[it.grad]||GRAD.pink}">${it.letter||'·'}</div>`;
+  const bg = it.photo ? it.photo : (GRAD[it.grad]||GRAD.pink);
+  return `<div class="${cls}" style="background:${bg};background-size:cover;background-position:center">${it.photo?'':(it.letter||'·')}</div>`;
 }
-function orderTotal(o){ return o.items.reduce((s,i)=>s+i.price*i.qty,0); }
+/* Итого заказа: если заказ пришёл с сайта, берём сохранённую сумму (со скидкой и доставкой) —
+   иначе админка и кабинет показывали бы разные итоги. */
+function itemsTotal(o){ return (o.items||[]).reduce((s,i)=>s+(+i.price||0)*(+i.qty||1),0); }
+function orderTotal(o){ return (o.total != null) ? +o.total : itemsTotal(o); }
 function stockTag(s){
   if(s<=0) return '<span class="tag stock-out">Нет в наличии</span>';
   if(s<=8) return `<span class="tag stock-low">Мало · ${s} шт</span>`;
@@ -225,8 +228,11 @@ function stockTag(s){
 function goPanel(p){
   document.querySelectorAll('.side-item[data-panel]').forEach(b=>b.classList.toggle('active', b.dataset.panel===p));
   document.querySelectorAll('.panel').forEach(s=>s.classList.toggle('active', s.id==='panel-'+p));
-  const titles = { dashboard:'Дашборд', orders:'Заказы', products:'Товары и цветы', masterclasses:'Мастер-классы', applications:'Заявки', reviews:'Отзывы', clients:'Клиенты' };
-  document.getElementById('crumb').textContent = titles[p];
+  const titles = { dashboard:'Дашборд', orders:'Заказы', products:'Товары и цветы', masterclasses:'Мастер-классы', applications:'Заявки', promos:'Акции и скидки', reviews:'Отзывы', clients:'Клиенты', categories:'Категории', settings:'Настройки сайта' };
+  document.getElementById('crumb').textContent = titles[p] || '';
+  if(p==='settings') renderSettings();
+  if(p==='categories') renderCats();
+  if(p==='promos') renderPromos();
   document.querySelector('.content').scrollTo?.(0,0);
   window.scrollTo(0,0);
   closeSidebar();
@@ -234,6 +240,7 @@ function goPanel(p){
 
 /* ════════ ДАШБОРД ════════ */
 function renderDashboard(){
+  const dd = document.getElementById('dashDate'); if(dd) dd.textContent = todayLabel();
   const revenue = state.orders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+orderTotal(o),0);
   const activeOrders = state.orders.filter(o=>['new','processing','assembling','delivery'].includes(o.status)).length;
   const newApps = state.applications.filter(a=>a.status==='new').length;
@@ -321,8 +328,8 @@ function statusSelect(id, cur){
   const opts = Object.entries(ORDER_STATUS).map(([k,v])=>`<option value="${k}" ${k===cur?'selected':''}>${v}</option>`).join('');
   return `<span class="status ${cur}" style="padding-right:4px"><select class="status-select" onchange="setOrderStatus('${id}',this.value)" style="color:inherit;font-weight:600;font-size:12.5px">${opts}</select></span>`;
 }
-function setOrderStatus(id, st){ const o=state.orders.find(x=>x.id===id); if(o){ o.status=st; save(); renderOrders(); refreshBadges(); toast('Статус заказа № '+id+' обновлён', true); } }
-function delOrder(id){ if(confirm('Удалить заказ № '+id+'?')){ state.orders=state.orders.filter(o=>o.id!==id); save(); renderOrders(); refreshBadges(); toast('Заказ удалён'); } }
+function setOrderStatus(id, st){ if(LepStore.updateOrderStatus(id, st)){ renderOrders(); renderDashboard(); refreshBadges(); toast('Статус заказа № '+id+' обновлён', true); } }
+function delOrder(id){ if(confirm('Удалить заказ № '+id+'?')){ setOrders(getOrders().filter(o=>o.id!==id)); renderOrders(); renderDashboard(); refreshBadges(); toast('Заказ удалён'); } }
 
 function openOrder(id){
   const o = state.orders.find(x=>x.id===id); if(!o) return;
@@ -333,6 +340,10 @@ function openOrder(id){
       <div><div class="dli-name">${it.name}</div><div class="dli-qty">${it.qty} шт × ${fmt(it.price)} ₽</div></div>
       <div class="dli-price">${fmt(it.price*it.qty)} ₽</div>
     </div>`).join('');
+  const goods = (o.goods != null) ? +o.goods : itemsTotal(o);
+  const total = orderTotal(o);
+  const promoCut = (o.discount != null) ? +o.discount : Math.max(0, goods - total);
+  const delivery = (o.delivery != null) ? +o.delivery : Math.max(0, total - goods);
   document.getElementById('drawerBody').innerHTML = `
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
       <div class="t-cust-av" style="width:46px;height:46px;font-size:15px">${initials(o.customer)}</div>
@@ -343,7 +354,10 @@ function openOrder(id){
     <div class="drawer-section-label">Состав заказа</div>
     ${lines}
     <div class="detail-rows" style="margin-top:20px">
-      <div class="detail-row"><span class="k">Итого</span><span class="v" style="font-size:17px;font-weight:800">${fmt(orderTotal(o))} ₽</span></div>
+      <div class="detail-row"><span class="k">Сумма товаров</span><span class="v">${fmt(goods)} ₽</span></div>
+      ${promoCut ? `<div class="detail-row"><span class="k">Скидка${o.promo ? ' · ' + o.promo : ''}</span><span class="v" style="color:var(--pink)">−${fmt(promoCut)} ₽</span></div>` : ''}
+      ${delivery ? `<div class="detail-row"><span class="k">Доставка</span><span class="v">${fmt(delivery)} ₽</span></div>` : ''}
+      <div class="detail-row"><span class="k">Итого</span><span class="v" style="font-size:17px;font-weight:800">${fmt(total)} ₽</span></div>
       <div class="detail-row"><span class="k">Оплата</span><span class="v">${o.pay}</span></div>
       <div class="detail-row"><span class="k">Адрес доставки</span><span class="v">${o.address}</span></div>
       <div class="detail-row"><span class="k">Канал</span><span class="v">${o.channel}</span></div>
@@ -361,7 +375,7 @@ function openOrder(id){
 
 /* ════════ ТОВАРЫ ════════ */
 let prodFilter = 'all', prodView = 'grid', prodSearch = '';
-const CATS = LepStore.FILTERS.categories.map(c=>c.value);
+function CATS_LIST(){ return getCats().map(c=>c.value); }
 function renderProducts(){
   let items = [...getProducts()];
   if(prodFilter==='active') items=items.filter(p=>p.status==='active');
@@ -429,8 +443,8 @@ function openProduct(id){
   document.getElementById('drawerSub').textContent = p ? p.sku : 'Заполните карточку и загрузите фото';
   uploadPhotos = p && p.photos ? [...p.photos] : [];
   compRows = p && p.composition ? (Array.isArray(p.composition) ? p.composition.map(r=>({...r})) : String(p.composition).split(',').map(s=>s.trim()).filter(Boolean).map(name=>({name,variety:'',qty:'',unit:'шт'}))) : [];
-  const F = LepStore.FILTERS;
-  const catOpts = CATS.map(c=>`<option value="${c}" ${p&&p.cat===c?'selected':''}>${c}</option>`).join('');
+  const F = LepStore.getFilters();
+  const catOpts = CATS_LIST().map(c=>`<option value="${c}" ${p&&p.cat===c?'selected':''}>${c}</option>`).join('');
   const colorOpts = `<option value="">— не указан —</option>`+F.colors.map(c=>`<option value="${c.value}" ${p&&p.color===c.value?'selected':''}>${c.value}</option>`).join('');
   const sizeOpts = `<option value="">—</option>`+F.sizes.map(s=>`<option value="${s.value}" ${p&&p.sizeCode===s.value?'selected':''}>${s.label}</option>`).join('');
   const styleOpts = `<option value="">— не указан —</option>`+F.styles.map(s=>`<option value="${s}" ${p&&p.style===s?'selected':''}>${s}</option>`).join('');
@@ -705,6 +719,259 @@ function approveReview(id){ LepStore.setReviewStatus(id,'approved'); renderRevie
 function rejectReview(id){ LepStore.setReviewStatus(id,'rejected'); renderReviews(); refreshBadges(); toast('Отзыв отклонён', true); }
 function delReview(id){ if(confirm('Удалить отзыв безвозвратно?')){ LepStore.deleteReview(id); renderReviews(); refreshBadges(); toast('Отзыв удалён'); } }
 
+/* ════════ АКЦИИ И СКИДКИ ════════ */
+let promoFilter = 'all';
+const PROMO_THEMES = [ {v:'pink',l:'Розовая'}, {v:'dark',l:'Тёмная'}, {v:'soft',l:'Мягкая'} ];
+const PROMO_LINKS = [
+  {v:'catalog.html', l:'Каталог'}, {v:'delivery.html', l:'Доставка и оплата'},
+  {v:'subscription.html', l:'Подписка'}, {v:'courses.html', l:'Мастер-классы'},
+  {v:'opt.html', l:'Опт'}, {v:'corporate.html', l:'Корпоративным клиентам'},
+];
+function renderPromos(){
+  const all = getPromos();
+  document.querySelectorAll('#promoFilters .filter').forEach(f=>{
+    const k=f.dataset.f; let n;
+    if(k==='all') n=all.length;
+    else if(k==='active') n=all.filter(p=>p.status!=='hidden').length;
+    else if(k==='hidden') n=all.filter(p=>p.status==='hidden').length;
+    else n=all.filter(p=>p.code && +p.discount>0).length;
+    const fc=f.querySelector('.fc'); if(fc) fc.textContent = n;
+  });
+  let rows = all;
+  if(promoFilter==='active') rows = all.filter(p=>p.status!=='hidden');
+  else if(promoFilter==='hidden') rows = all.filter(p=>p.status==='hidden');
+  else if(promoFilter==='code') rows = all.filter(p=>p.code && +p.discount>0);
+  const body = document.getElementById('promosBody'); if(!body) return;
+  if(!rows.length){ body.innerHTML = `<tr><td colspan="7"><div class="empty">${svg(I.ruble,1.4)}<p>Акций нет</p></div></td></tr>`; return; }
+  body.innerHTML = rows.map(p=>`
+    <tr>
+      <td><span class="prod-badge pink" style="font-weight:800">${p.badge||'—'}</span></td>
+      <td><div class="cell-strong">${p.title||''}</div><div class="cell-muted">${p.kicker||''}</div></td>
+      <td>${p.code ? `<span class="tag b2b">${p.code}</span> <span class="cell-muted">−${+p.discount||0}%</span>` : '<span class="cell-muted">без кода</span>'}</td>
+      <td class="cell-muted">${p.until||''}</td>
+      <td class="cell-muted">${(PROMO_LINKS.find(l=>l.v===p.href)||{}).l || p.href || '—'}</td>
+      <td>${p.status==='hidden' ? '<span class="status closed">Скрыта</span>' : '<span class="status done">На сайте</span>'}${p.banner?' <span class="tag">Баннер</span>':''}</td>
+      <td><div class="row-acts">
+        <button class="icon-btn" title="Изменить" onclick="openPromo('${p.id}')">${svg(I.edit)}</button>
+        <button class="icon-btn danger" title="Удалить" onclick="delPromo('${p.id}')">${svg(I.trash)}</button>
+      </div></td>
+    </tr>`).join('');
+}
+function delPromo(id){
+  const list = getPromos(); const p = list.find(x=>x.id===id);
+  if(p && confirm('Удалить акцию «'+(p.title||'')+'»?')){ setPromos(list.filter(x=>x.id!==id)); renderPromos(); refreshBadges(); toast('Акция удалена'); }
+}
+let editingPromoId = null, promoVis = 'active';
+function setPromoVis(v){ promoVis=v; document.querySelectorAll('#promoVisSeg button').forEach(b=>b.classList.toggle('active', b.dataset.vis===v)); }
+function openPromo(id){
+  editingPromoId = id || null;
+  const p = id ? getPromos().find(x=>x.id===id) : null;
+  promoVis = p && p.status==='hidden' ? 'hidden' : 'active';
+  document.getElementById('drawerTitle').textContent = p ? 'Редактировать акцию' : 'Новая акция';
+  document.getElementById('drawerSub').textContent = 'Покажется на странице «Акции»; промокод заработает в корзине';
+  const themeOpts = PROMO_THEMES.map(t=>`<option value="${t.v}" ${p&&p.theme===t.v?'selected':''}>${t.l}</option>`).join('');
+  const linkOpts = PROMO_LINKS.map(l=>`<option value="${l.v}" ${p&&p.href===l.v?'selected':''}>${l.l}</option>`).join('');
+  document.getElementById('drawerBody').innerHTML = `
+    <form id="promoForm" onsubmit="return savePromo(event)">
+      <div class="field-row">
+        <div class="field"><label>Плашка скидки</label><input type="text" id="pm-badge" value="${p?(p.badge||'').replace(/"/g,'&quot;'):''}" placeholder="−25%" required></div>
+        <div class="field"><label>Надзаголовок</label><input type="text" id="pm-kicker" value="${p?(p.kicker||'').replace(/"/g,'&quot;'):''}" placeholder="Новым клиентам"></div>
+      </div>
+      <div class="field"><label>Заголовок</label><input type="text" id="pm-title" value="${p?(p.title||'').replace(/"/g,'&quot;'):''}" placeholder="Скидка на первый заказ" required></div>
+      <div class="field"><label>Описание</label><textarea id="pm-desc" placeholder="Условия акции">${p?(p.desc||''):''}</textarea></div>
+      <div class="form-divider">Промокод <span class="hint">— если задан, покупатель вводит его в корзине</span></div>
+      <div class="field-row">
+        <div class="field"><label>Код</label><input type="text" id="pm-code" value="${p?(p.code||''):''}" placeholder="FIRST25" style="text-transform:uppercase"></div>
+        <div class="field"><label>Скидка, %</label><input type="number" id="pm-discount" value="${p&&p.discount?p.discount:''}" min="0" max="90" placeholder="0"></div>
+      </div>
+      <div class="field-row-3">
+        <div class="field"><label>Срок</label><input type="text" id="pm-until" value="${p?(p.until||'').replace(/"/g,'&quot;'):''}" placeholder="до 31 декабря"></div>
+        <div class="field"><label>Оформление</label><select id="pm-theme">${themeOpts}</select></div>
+        <div class="field"><label>Куда ведёт</label><select id="pm-href">${linkOpts}</select></div>
+      </div>
+      <label class="check-row" style="margin-bottom:16px"><input type="checkbox" id="pm-banner" ${p&&p.banner?'checked':''}> Показывать баннером в каталоге</label>
+      <div class="field">
+        <label>Видимость на сайте</label>
+        <div class="seg" id="promoVisSeg">
+          <button type="button" class="${promoVis==='active'?'active':''}" data-vis="active" onclick="setPromoVis('active')">Опубликована</button>
+          <button type="button" class="${promoVis==='hidden'?'active':''}" data-vis="hidden" onclick="setPromoVis('hidden')">Скрыта</button>
+        </div>
+      </div>
+    </form>`;
+  document.getElementById('drawerFoot').innerHTML = `
+    <button class="btn btn-ghost" onclick="closeDrawer()">Отмена</button>
+    <button class="btn btn-pink" onclick="document.getElementById('promoForm').requestSubmit()">${svg(I.check)} ${p?'Сохранить':'Добавить'}</button>`;
+  openDrawer();
+}
+function savePromo(e){
+  e.preventDefault();
+  const g = id => document.getElementById(id);
+  const data = {
+    badge: g('pm-badge').value.trim(), kicker: g('pm-kicker').value.trim(),
+    title: g('pm-title').value.trim(), desc: g('pm-desc').value.trim(),
+    code: g('pm-code').value.trim().toUpperCase(), discount: +g('pm-discount').value || 0,
+    until: g('pm-until').value.trim(), theme: g('pm-theme').value, href: g('pm-href').value,
+    banner: g('pm-banner').checked, status: promoVis,
+  };
+  const list = getPromos();
+  if(data.banner) list.forEach(p=>{ if(p.id!==editingPromoId) p.banner = false; });
+  if(editingPromoId) Object.assign(list.find(x=>x.id===editingPromoId), data);
+  else list.push(Object.assign({ id:'pr'+Date.now() }, data));
+  setPromos(list);
+  renderPromos(); refreshBadges(); closeDrawer();
+  toast('Акция сохранена — изменения уже на сайте', true);
+  return false;
+}
+
+/* ════════ КАТЕГОРИИ ════════ */
+function catUsage(value){ return getProducts().filter(p=>p.cat===value).length; }
+function renderCats(){
+  const body = document.getElementById('catsBody'); if(!body) return;
+  const cats = getCats();
+  body.innerHTML = cats.map((c,i)=>`
+    <tr>
+      <td><input type="text" value="${(c.value||'').replace(/"/g,'&quot;')}" onchange="renameCategory(${i}, this.value)" style="width:100%;padding:8px 10px;border:1px solid var(--gray-200);border-radius:8px;font:inherit"></td>
+      <td><input type="text" value="${(c.pill||'').replace(/"/g,'&quot;')}" onchange="updateCategoryPill(${i}, this.value)" style="width:100%;padding:8px 10px;border:1px solid var(--gray-200);border-radius:8px;font:inherit"></td>
+      <td class="num cell-muted">${catUsage(c.value)}</td>
+      <td><div class="row-acts"><button class="icon-btn danger" title="Удалить" onclick="delCategory(${i})">${svg(I.trash)}</button></div></td>
+    </tr>`).join('');
+  const nc = document.getElementById('navCatCount'); if(nc) nc.textContent = cats.length;
+}
+function addCategory(){
+  const name = (prompt('Название новой категории (как в карточке товара)') || '').trim();
+  if(!name) return;
+  const cats = getCats();
+  if(cats.some(c=>c.value===name)){ toast('Такая категория уже есть'); return; }
+  cats.push({ value:name, pill:name });
+  setCats(cats); renderCats(); renderProducts(); toast('Категория добавлена', true);
+}
+function renameCategory(i, val){
+  val = String(val||'').trim(); if(!val) { renderCats(); return; }
+  const cats = getCats(); const old = cats[i].value;
+  if(old === val) return;
+  cats[i].value = val; setCats(cats);
+  // Переносим товары на новое имя — каталог и карточка останутся связанными
+  const prods = getProducts(); let moved = 0;
+  prods.forEach(p=>{ if(p.cat===old){ p.cat = val; moved++; } });
+  if(moved) setProducts(prods);
+  renderCats(); renderProducts();
+  toast('Категория переименована' + (moved?' · товаров перенесено: '+moved : ''), true);
+}
+function updateCategoryPill(i, val){
+  const cats = getCats(); cats[i].pill = String(val||'').trim() || cats[i].value;
+  setCats(cats); renderCats(); toast('Подпись обновлена', true);
+}
+function delCategory(i){
+  const cats = getCats(); const c = cats[i];
+  const used = catUsage(c.value);
+  if(used){ toast('В категории есть товары ('+used+') — сначала перенесите их'); return; }
+  if(!confirm('Удалить категорию «'+c.value+'»?')) return;
+  cats.splice(i,1); setCats(cats); renderCats(); toast('Категория удалена');
+}
+
+/* ════════ НАСТРОЙКИ САЙТА ════════ */
+function renderSettings(){
+  const wrap = document.getElementById('settingsBody'); if(!wrap) return;
+  const s = LepStore.getSettings();
+  const esc = v => String(v==null?'':v).replace(/"/g,'&quot;');
+  wrap.innerHTML = `
+    <div class="card card-pad" style="margin-bottom:18px">
+      <div class="form-divider" style="margin-top:0">Бренд и контакты <span class="hint">— шапка, подвал, меню и страница контактов</span></div>
+      <div class="field-row">
+        <div class="field"><label>Название бренда</label><input type="text" id="s-brand" value="${esc(s.brand)}"></div>
+        <div class="field"><label>Телефон</label><input type="text" id="s-phone" value="${esc(s.phone)}"></div>
+      </div>
+      <div class="field-row-3">
+        <div class="field"><label>Email</label><input type="text" id="s-email" value="${esc(s.email)}"></div>
+        <div class="field"><label>Email для опта</label><input type="text" id="s-optEmail" value="${esc(s.optEmail)}"></div>
+        <div class="field"><label>Время работы</label><input type="text" id="s-hours" value="${esc(s.hours)}"></div>
+      </div>
+      <div class="field"><label>Адрес главного офиса</label><input type="text" id="s-address" value="${esc(s.address)}"></div>
+      <div class="field"><label>Описание в подвале</label><textarea id="s-tagline">${String(s.tagline||'')}</textarea></div>
+      <div class="field-row">
+        <div class="field"><label>Верхняя плашка — город/сеть</label><input type="text" id="s-topbarNote" value="${esc(s.topbarNote)}"></div>
+        <div class="field"><label>Верхняя плашка — доставка</label><input type="text" id="s-topbarDelivery" value="${esc(s.topbarDelivery)}"></div>
+      </div>
+      <div class="form-divider">Соцсети <span class="hint">— ссылки в шапке, подвале и меню</span></div>
+      <div class="field-row">
+        <div class="field"><label>Telegram</label><input type="text" id="s-tg" value="${esc(s.socials.tg)}"></div>
+        <div class="field"><label>WhatsApp</label><input type="text" id="s-wa" value="${esc(s.socials.wa)}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Instagram</label><input type="text" id="s-ig" value="${esc(s.socials.ig)}"></div>
+        <div class="field"><label>VK</label><input type="text" id="s-vk" value="${esc(s.socials.vk)}"></div>
+      </div>
+    </div>
+
+    <div class="card card-pad" style="margin-bottom:18px">
+      <div class="form-divider" style="margin-top:0">Доставка и оплата <span class="hint">— используется в корзине и на странице доставки</span></div>
+      <div class="field-row">
+        <div class="field"><label>Стоимость доставки, ₽</label><input type="number" id="s-deliveryPrice" value="${+s.deliveryPrice||0}" min="0"></div>
+        <div class="field"><label>Бесплатно от суммы, ₽</label><input type="number" id="s-freeFrom" value="${+s.freeDeliveryFrom||0}" min="0"></div>
+      </div>
+      <div class="field"><label>Условия доставки — текст</label><textarea id="s-deliveryNote">${String(s.deliveryNote||'')}</textarea></div>
+      <div class="field"><label>Способы оплаты <span class="hint">— через запятую</span></label><input type="text" id="s-payMethods" value="${esc((s.payMethods||[]).join(', '))}"></div>
+    </div>
+
+    <div class="card card-pad" style="margin-bottom:18px">
+      <div class="form-divider" style="margin-top:0">Магазины <span class="hint">— блоки на странице «Контакты» и точки самовывоза</span></div>
+      <div id="storeRows"></div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="addStoreRow()">+ Добавить магазин</button>
+    </div>
+
+    <div class="card card-pad">
+      <div class="form-divider" style="margin-top:0">SEO <span class="hint">— description и keywords на всех страницах</span></div>
+      <div class="field"><label>Description</label><textarea id="s-seoDesc">${String((s.seo||{}).description||'')}</textarea></div>
+      <div class="field"><label>Keywords</label><input type="text" id="s-seoKeys" value="${esc((s.seo||{}).keywords)}"></div>
+    </div>`;
+  storeRows = (s.stores||[]).map(x=>Object.assign({}, x));
+  renderStoreRows();
+}
+let storeRows = [];
+function renderStoreRows(){
+  const wrap = document.getElementById('storeRows'); if(!wrap) return;
+  const esc = v => String(v==null?'':v).replace(/"/g,'&quot;');
+  wrap.innerHTML = storeRows.map((st,i)=>`
+    <div class="card card-pad" style="background:var(--gray-50,#fafafa);margin-bottom:12px">
+      <div class="field-row">
+        <div class="field"><label>Название <span class="hint">— можно &lt;em&gt;курсив&lt;/em&gt;</span></label><input type="text" value="${esc(st.name)}" oninput="updStore(${i},'name',this.value)"></div>
+        <div class="field"><label>Метка</label><input type="text" value="${esc(st.tag)}" oninput="updStore(${i},'tag',this.value)"></div>
+      </div>
+      <div class="field-row-3">
+        <div class="field"><label>Адрес</label><input type="text" value="${esc(st.address)}" oninput="updStore(${i},'address',this.value)"></div>
+        <div class="field"><label>Метро</label><input type="text" value="${esc(st.metro)}" oninput="updStore(${i},'metro',this.value)"></div>
+        <div class="field"><label>Телефон</label><input type="text" value="${esc(st.phone)}" oninput="updStore(${i},'phone',this.value)"></div>
+      </div>
+      <div class="field-row-3">
+        <div class="field"><label>Часы</label><input type="text" value="${esc(st.hours)}" oninput="updStore(${i},'hours',this.value)"></div>
+        <div class="field"><label>Подпись на карте</label><input type="text" value="${esc(st.pin)}" oninput="updStore(${i},'pin',this.value)"></div>
+        <div class="field"><label>Запрос для маршрута</label><input type="text" value="${esc(st.mapQuery)}" oninput="updStore(${i},'mapQuery',this.value)"></div>
+      </div>
+      <div class="field"><label>Ссылка на карту (embed)</label><input type="text" value="${esc(st.mapEmbed)}" oninput="updStore(${i},'mapEmbed',this.value)"></div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="delStoreRow(${i})">Удалить магазин</button>
+    </div>`).join('') || '<div class="hint" style="padding:4px 0 12px">Магазины не добавлены.</div>';
+}
+function updStore(i,k,v){ if(storeRows[i]) storeRows[i][k]=v; }
+function addStoreRow(){ storeRows.push({ id:'st'+Date.now(), name:'Новый магазин', tag:'', address:'', metro:'', hours:'Ежедневно<br/>09:00 — 22:00', phone:'', pin:'', mapQuery:'', mapEmbed:'' }); renderStoreRows(); }
+function delStoreRow(i){ storeRows.splice(i,1); renderStoreRows(); }
+function saveSettingsForm(){
+  const g = id => (document.getElementById(id)||{}).value || '';
+  LepStore.setSettings({
+    brand: g('s-brand').trim() || 'Ракурс',
+    phone: g('s-phone').trim(), email: g('s-email').trim(), optEmail: g('s-optEmail').trim(),
+    hours: g('s-hours').trim(), address: g('s-address').trim(), tagline: g('s-tagline').trim(),
+    topbarNote: g('s-topbarNote').trim(), topbarDelivery: g('s-topbarDelivery').trim(),
+    socials: { tg:g('s-tg').trim()||'#', wa:g('s-wa').trim()||'#', ig:g('s-ig').trim()||'#', vk:g('s-vk').trim()||'#' },
+    deliveryPrice: +g('s-deliveryPrice') || 0,
+    freeDeliveryFrom: +g('s-freeFrom') || 0,
+    deliveryNote: g('s-deliveryNote').trim(),
+    payMethods: g('s-payMethods').split(',').map(x=>x.trim()).filter(Boolean),
+    stores: storeRows,
+    seo: { description: g('s-seoDesc').trim(), keywords: g('s-seoKeys').trim() },
+  });
+  toast('Настройки сохранены — обновились на всех страницах', true);
+}
+
 /* ════════ КЛИЕНТЫ ════════ */
 let clientSearch = '', clientSeg = 'all';
 function renderClients(){
@@ -906,6 +1173,10 @@ function refreshBadges(){
   document.getElementById('navClientsCount').textContent = state.clients.length;
   const appEl = document.getElementById('navAppsCount');
   appEl.textContent = newApps; appEl.style.display = newApps?'':'none';
+  const pc = document.getElementById('navPromoCount');
+  if(pc) pc.textContent = getPromos().filter(p=>p.status!=='hidden').length;
+  const cc = document.getElementById('navCatCount');
+  if(cc) cc.textContent = getCats().length;
   const pendingRv = LepStore.getPendingReviews().length;
   const rvEl = document.getElementById('navReviewsCount');
   if(rvEl){ rvEl.textContent = pendingRv; rvEl.style.display = pendingRv?'':'none'; }
@@ -955,7 +1226,7 @@ function toggleSidebar(){ document.querySelector('.side').classList.toggle('open
 function closeSidebar(){ document.querySelector('.side').classList.remove('open'); document.getElementById('scrim').classList.remove('show'); }
 
 /* ════════ INIT ════════ */
-function renderAll(){ renderDashboard(); renderOrders(); renderProducts(); renderMCs(); renderApps(); renderReviews(); renderClients(); refreshBadges(); }
+function renderAll(){ renderDashboard(); renderOrders(); renderProducts(); renderMCs(); renderApps(); renderPromos(); renderReviews(); renderClients(); renderCats(); renderSettings(); refreshBadges(); }
 function init(){
   // nav
   document.querySelectorAll('.side-item[data-panel]').forEach(b=> b.addEventListener('click', ()=>goPanel(b.dataset.panel)));
@@ -968,6 +1239,8 @@ function init(){
   document.getElementById('prodSearchInput').addEventListener('input', e=>{ prodSearch=e.target.value; renderProducts(); });
   // app filters
   document.querySelectorAll('#appFilters .filter').forEach(f=> f.addEventListener('click', ()=>{ document.querySelectorAll('#appFilters .filter').forEach(x=>x.classList.remove('active')); f.classList.add('active'); appFilter=f.dataset.f; renderApps(); }));
+  // promo filters
+  document.querySelectorAll('#promoFilters .filter').forEach(f=> f.addEventListener('click', ()=>{ document.querySelectorAll('#promoFilters .filter').forEach(x=>x.classList.remove('active')); f.classList.add('active'); promoFilter=f.dataset.f; renderPromos(); }));
   // review filters
   document.querySelectorAll('#reviewFilters .filter').forEach(f=> f.addEventListener('click', ()=>{ document.querySelectorAll('#reviewFilters .filter').forEach(x=>x.classList.remove('active')); f.classList.add('active'); reviewFilter=f.dataset.f; renderReviews(); }));
   // masterclass filters

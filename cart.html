@@ -1179,11 +1179,11 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="form-grid" style="margin-bottom: 8px;">
           <div class="field">
             <label class="field-label">Ваше имя</label>
-            <input type="text" class="field-input" placeholder="Иван Петров">
+            <input type="text" class="field-input" id="ckName" placeholder="Иван Петров">
           </div>
           <div class="field">
             <label class="field-label">Ваш телефон</label>
-            <input type="tel" class="field-input" placeholder="+7 (___) ___-__-__">
+            <input type="tel" class="field-input" id="ckPhone" placeholder="+7 (___) ___-__-__">
           </div>
         </div>
 
@@ -1203,15 +1203,15 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
           <div class="form-grid">
             <div class="field">
               <label class="field-label">Имя получателя</label>
-              <input type="text" class="field-input" placeholder="Анна">
+              <input type="text" class="field-input" id="ckRecipient" placeholder="Анна">
             </div>
             <div class="field">
               <label class="field-label">Телефон получателя</label>
-              <input type="tel" class="field-input" placeholder="+7 (___) ___-__-__">
+              <input type="tel" class="field-input" id="ckRecipientPhone" placeholder="+7 (___) ___-__-__">
             </div>
             <div class="field full">
               <label class="field-label">Текст открытки <span class="opt">(необязательно)</span></label>
-              <textarea class="field-textarea" placeholder="Самые тёплые поздравления!"></textarea>
+              <textarea class="field-textarea" id="ckCard" placeholder="Самые тёплые поздравления!"></textarea>
               <div class="field-hint">Открытка идёт в подарок к букету.</div>
             </div>
           </div>
@@ -1245,7 +1245,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
               <div class="delivery-type-radio"></div>
             </div>
             <div class="delivery-type-name">Курьером по Москве</div>
-            <div class="delivery-type-meta">от 60 мин · от 290 ₽</div>
+            <div class="delivery-type-meta" id="dtDeliveryMeta">от 60 мин</div>
           </div>
           <div class="delivery-type" data-type="pickup" onclick="setDeliveryType(this)">
             <div class="delivery-type-head">
@@ -1263,27 +1263,27 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="form-grid" style="margin-bottom: 24px;">
           <div class="field full">
             <label class="field-label">Адрес доставки</label>
-            <input type="text" class="field-input" placeholder="Город, улица, дом" value="Москва, ул. Тверская, 15">
+            <input type="text" class="field-input" id="ckAddress" placeholder="Город, улица, дом">
           </div>
           <div class="field full">
             <label class="field-label">Квартира / офис</label>
-            <input type="text" class="field-input" placeholder="42">
+            <input type="text" class="field-input" id="ckApt" placeholder="42">
           </div>
           <div class="field full">
             <div class="field-split">
               <div>
                 <label class="field-label">Подъезд <span class="opt">(необязательно)</span></label>
-                <input type="text" class="field-input" placeholder="2">
+                <input type="text" class="field-input" id="ckEntrance" placeholder="2">
               </div>
               <div>
                 <label class="field-label">Этаж <span class="opt">(необязательно)</span></label>
-                <input type="text" class="field-input" placeholder="5">
+                <input type="text" class="field-input" id="ckFloor" placeholder="5">
               </div>
             </div>
           </div>
           <div class="field full">
             <label class="field-label">Комментарий курьеру <span class="opt">(необязательно)</span></label>
-            <textarea class="field-textarea" placeholder="Код домофона, ориентир, пожелания..."></textarea>
+            <textarea class="field-textarea" id="ckComment" placeholder="Код домофона, ориентир, пожелания..."></textarea>
           </div>
         </div>
         </div>
@@ -1502,6 +1502,7 @@ function setDeliveryType(el) {
   document.querySelectorAll('.delivery-type').forEach(x => x.classList.remove('active'));
   el.classList.add('active');
   deliveryMode = el.dataset.type || 'delivery';
+  try { window.dispatchEvent(new CustomEvent('lep-cart-change')); } catch (e) {}
   const pickup = deliveryMode === 'pickup';
   const df = document.getElementById('deliveryFields');
   const pf = document.getElementById('pickupFields');
@@ -1636,8 +1637,10 @@ document.querySelectorAll('.slot').forEach(s => {
     const fmt = n => Math.round(n).toLocaleString('ru-RU');
     const decl = (n, f) => { n = Math.abs(n) % 100; const n1 = n % 10; if (n > 10 && n < 20) return f[2]; if (n1 > 1 && n1 < 5) return f[1]; if (n1 === 1) return f[0]; return f[2]; };
     const FALLBACK = 'linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)';
-    const PROMOS = { 'RAKURS15': 0.15, 'ВЕСНА10': 0.10, 'WELCOME': 0.10 };
+    // Промокоды и условия доставки — из единого хранилища (админка: «Акции» / «Настройки»)
+    const SET = (window.LepStore && LepStore.getSettings) ? LepStore.getSettings() : { freeDeliveryFrom: 0, deliveryPrice: 0 };
     let promo = null;
+    let lastTotal = 0;
 
     function itemHTML(it) {
       const qty = it.qty || 1;
@@ -1690,16 +1693,23 @@ document.querySelectorAll('.slot').forEach(s => {
       if ($('ptText')) $('ptText').textContent = decl(count, ['товар', 'товара', 'товаров']) + (count ? ' на ' + fmt(sub) + ' ₽' : '');
 
       const promoDisc = promo ? Math.round(sub * promo.pct) : 0;
-      const total = Math.max(0, sub - promoDisc);
+      const afterPromo = Math.max(0, sub - promoDisc);
+      const freeFrom = +SET.freeDeliveryFrom || 0;
+      const isPickup = !!document.querySelector('.delivery-type.active[data-type="pickup"]');
+      const delivery = (isPickup || !afterPromo || (freeFrom && afterPromo >= freeFrom)) ? 0 : (+SET.deliveryPrice || 0);
+      const total = afterPromo + delivery;
       const rows = [];
       rows.push(`<div class="sum-row"><span class="label">Товары · ${count} шт</span><span class="value">${fmt(sub)} ₽</span></div>`);
       if (promo) rows.push(`<div class="sum-row discount"><span class="label">Скидка по промокоду</span><span class="value">−${fmt(promoDisc)} ₽</span></div>`);
       rows.push(`<div class="sum-divider"></div>`);
-      rows.push(`<div class="sum-row free"><span class="label">Доставка</span><span class="value">Бесплатно</span></div>`);
+      rows.push(delivery
+        ? `<div class="sum-row"><span class="label">Доставка</span><span class="value">${fmt(delivery)} ₽</span></div>`
+        : `<div class="sum-row free"><span class="label">Доставка</span><span class="value">Бесплатно</span></div>`);
       if ($('summaryRows')) $('summaryRows').innerHTML = rows.join('');
       if ($('sumTotalValue')) $('sumTotalValue').innerHTML = fmt(total) + '<small> ₽</small>';
       if ($('instVal')) $('instVal').textContent = '4 × ' + fmt(Math.ceil(total / 4)) + ' ₽';
       if ($('mobTotal')) $('mobTotal').textContent = fmt(total) + ' ₽';
+      lastTotal = total;
       const cb = $('checkoutBtn'); if (cb) { cb.style.opacity = isEmpty ? '0.4' : ''; cb.style.pointerEvents = isEmpty ? 'none' : ''; }
     }
 
@@ -1769,17 +1779,19 @@ document.querySelectorAll('.slot').forEach(s => {
     const clr = $('clearCart');
     if (clr) clr.addEventListener('click', e => { e.preventDefault(); LepCart.clear(); });
 
-    // промокод
+    // промокод — коды и проценты берём из акций (единый источник с akcii.html и админкой)
     function applyPromo() {
       const inp = $('promoInput'); const code = (inp.value || '').trim().toUpperCase();
-      if (PROMOS[code]) {
-        promo = { code, pct: PROMOS[code] };
-        $('promoCode').textContent = code;
+      const found = (window.LepStore && LepStore.findPromoByCode) ? LepStore.findPromoByCode(code) : null;
+      if (found) {
+        promo = { code: String(found.code).toUpperCase(), pct: (+found.discount || 0) / 100 };
+        $('promoCode').textContent = promo.code;
         $('promoPct').textContent = Math.round(promo.pct * 100);
         $('promoActive').style.display = '';
         document.querySelector('.promo').style.display = 'none';
+        inp.style.borderColor = '';
         render();
-      } else { inp.style.borderColor = 'var(--pink)'; LepCart.toast('Промокод не найден'); }
+      } else { inp.style.borderColor = 'var(--pink)'; LepCart.toast('Промокод не найдён или неактивен'); }
     }
     if ($('promoBtn')) $('promoBtn').addEventListener('click', applyPromo);
     if ($('promoInput')) $('promoInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyPromo(); } });
@@ -1801,36 +1813,124 @@ document.querySelectorAll('.slot').forEach(s => {
       });
     });
 
-    // оформление (демо — приём оплаты подключим с бэкендом)
+    // оформление — создаёт ЗАКАЗ в общем хранилище (виден в админке → «Заказы»)
+    const val = id => { const el = $(id); return el ? String(el.value || '').trim() : ''; };
     function checkout() {
       if (LepCart.count() === 0) return;
-      // Записываем купленные товары в аккаунт — это открывает возможность оставить отзыв
+      const phone = val('ckPhone');
+      const isPickup = !!document.querySelector('.delivery-type.active[data-type="pickup"]');
+      if (!phone || phone.replace(/\D/g, '').length < 11) {
+        const el = $('ckPhone');
+        if (el) { el.style.borderColor = 'var(--pink)'; el.focus(); }
+        LepCart.toast('Укажите телефон для связи');
+        return;
+      }
+      if (!isPickup && !val('ckAddress')) {
+        const el = $('ckAddress');
+        if (el) { el.style.borderColor = 'var(--pink)'; el.focus(); }
+        LepCart.toast('Укажите адрес доставки');
+        return;
+      }
+      const items = LepCart.getItems();
+      const totalNow = lastTotal;
       try {
         if (window.LepStore && LepStore.addPurchases) {
-          const ids = LepCart.getItems().map(it => it.productId || String(it.id).split('-')[0])
+          const ids = items.map(it => it.productId || String(it.id).split('-')[0])
             .filter(pid => LepStore.getProducts().some(p => p.id === pid));
           if (ids.length) LepStore.addPurchases(ids);
         }
       } catch (e) {}
 
-      // Заявка на заказ → Telegram + Google Таблица (через единый канал)
+      const payEl = document.querySelector('.pay-method.active .pay-name');
+      const slotEl = document.querySelector('.slot.active');
+      const addressParts = isPickup
+        ? ['Самовывоз из магазина']
+        : [val('ckAddress'), val('ckApt') && 'кв./офис ' + val('ckApt'), val('ckEntrance') && 'подъезд ' + val('ckEntrance'), val('ckFloor') && 'этаж ' + val('ckFloor')];
+      const commentParts = [
+        val('ckComment'),
+        val('ckRecipient') && 'Получатель: ' + val('ckRecipient') + (val('ckRecipientPhone') ? ', ' + val('ckRecipientPhone') : ''),
+        val('ckCard') && 'Открытка: ' + val('ckCard'),
+        slotEl && 'Интервал: ' + slotEl.textContent.replace(/\+?\d*\s*₽|занято|—/g, '').trim(),
+        promo && 'Промокод: ' + promo.code + ' (−' + Math.round(promo.pct * 100) + '%)',
+      ].filter(Boolean);
+
+      let created = null;
       try {
-        if (window.LepStore && LepStore.submitApplication) {
-          const items = LepCart.getItems();
-          const total = items.reduce((s, it) => s + (it.price || 0) * (it.qty || 1), 0);
-          const list = items.map(it => {
-            const q = it.qty || 1;
-            return (it.name || 'Товар') + (it.size ? ' (' + it.size + ')' : '') + ' ×' + q;
-          }).join('; ');
-          LepStore.submitApplication({
-            type: 'Заказ из корзины',
-            name: 'Покупатель',
-            message: 'Состав: ' + list + '. Сумма: ' + total.toLocaleString('ru-RU') + ' ₽',
+        if (window.LepStore && LepStore.addOrder) {
+          created = LepStore.addOrder({
+            customer: val('ckName') || 'Покупатель',
+            phone,
+            channel: 'Сайт',
+            pay: payEl ? payEl.textContent.trim() : 'Карта онлайн',
+            address: addressParts.filter(Boolean).join(', '),
+            comment: commentParts.join('. '),
+            total: totalNow,
+            goods: items.reduce((s, it) => s + (it.price || 0) * (it.qty || 1), 0),
+            discount: promo ? Math.round(items.reduce((s, it) => s + (it.price || 0) * (it.qty || 1), 0) * promo.pct) : 0,
+            delivery: (function(){
+              const sub = items.reduce((s, it) => s + (it.price || 0) * (it.qty || 1), 0);
+              const after = Math.max(0, sub - (promo ? Math.round(sub * promo.pct) : 0));
+              const freeFrom = +SET.freeDeliveryFrom || 0;
+              return (isPickup || !after || (freeFrom && after >= freeFrom)) ? 0 : (+SET.deliveryPrice || 0);
+            })(),
+            promo: promo ? promo.code : '',
+            items: items.map(it => ({
+              name: it.name || 'Товар', qty: it.qty || 1, price: it.price || 0,
+              letter: (it.name || '·')[0], grad: 'pink',
+              productId: it.productId || String(it.id).split('-')[0],
+            })),
           });
         }
       } catch (e) {}
 
-      LepCart.toast('Заявка на заказ принята — приём оплаты скоро');
+      // Заказ привязывается к личному кабинету: его видно в «Моих заказах»
+      try {
+        if (created) {
+          const acc = JSON.parse(localStorage.getItem('lep_account_v1')) || null;
+          if (acc) {
+            acc.myOrders = Array.from(new Set([created.id, ...(acc.myOrders || [])]));
+            if (acc.user && !acc.user.phone) acc.user.phone = phone;
+            localStorage.setItem('lep_account_v1', JSON.stringify(acc));
+          }
+        }
+      } catch (e) {}
+
+      try {
+        if (window.LepStore && LepStore.submitApplication) {
+          const list = items.map(it => (it.name || 'Товар') + (it.size ? ' (' + it.size + ')' : '') + ' ×' + (it.qty || 1)).join('; ');
+          LepStore.submitApplication({
+            type: 'Заказ с сайта' + (created ? ' № ' + created.id : ''),
+            name: val('ckName') || 'Покупатель',
+            contact: phone, phone,
+            message: 'Состав: ' + list + '. Итого: ' + totalNow.toLocaleString('ru-RU') + ' ₽. ' + addressParts.filter(Boolean).join(', '),
+          });
+        }
+      } catch (e) {}
+
+      LepCart.clear();
+      showOrderDone(created);
+    }
+
+    function showOrderDone(order) {
+      let el = $('cartDone');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'cartDone';
+        el.style.cssText = 'position:fixed;inset:0;z-index:300;background:rgba(30,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px;';
+        document.body.appendChild(el);
+      }
+      el.innerHTML = `<div style="background:#fff;border-radius:18px;max-width:460px;width:100%;padding:38px 34px;text-align:center">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--pink-soft,#fff0f4);color:var(--pink,#500805);display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:26px;height:26px"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3 style="font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px">Заказ принят${order ? ' — № ' + order.id : ''}</h3>
+        <p style="font-size:14.5px;line-height:1.6;color:var(--gray-600,#525252);margin-bottom:24px">Мы перезвоним для подтверждения. Заказ уже в работе — статус можно отследить в личном кабинете.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-pink" href="account.html">Мои заказы</a>
+          <a class="btn btn-ghost" href="catalog.html">В каталог</a>
+        </div>
+      </div>`;
+      el.onclick = e => { if (e.target === el) el.remove(); };
     }
     if ($('checkoutBtn')) $('checkoutBtn').addEventListener('click', checkout);
     if ($('mobCheckout')) $('mobCheckout').addEventListener('click', checkout);

@@ -10,11 +10,11 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --black: #1e0000; --black-soft: #500805; --white: #ffffff;
-  --gray-50: #fafafa; --gray-100: #f4f4f4; --gray-200: #e8e8e8; --gray-300: #d4d4d4;
-  --gray-400: #a3a3a3; --gray-500: #737373; --gray-700: #404040;
-  --pink: #500805; --pink-hover: #1e0000; --pink-soft: #bc6d4f; --pink-50: #e8ccc1; --accent-light: #e8ccc1;
-  --green: #1f8a5b; --green-soft: #e6f4ed; --amber: #b8860b; --amber-soft: #fbf3e0; --blue:#2a6fdb; --blue-soft:#e8f0fd;
+  --black: #26241d; --black-soft: #4a4034; --white: #fbfaf8; --cloud: #efeee9; --cloud-deep: #e6e4dc;
+  --gray-50: #f6f5f1; --gray-100: #efeee9; --gray-200: #e2dfd6; --gray-300: #cbc6b9;
+  --gray-400: #a09a8c; --gray-500: #726c60; --gray-700: #433f37;
+  --pink: #6f5b49; --pink-hover: #4e3f31; --pink-soft: #e0dbd0; --pink-50: #e7e3d9; --accent-light: #e7e3d9;
+  --green: #3f7a58; --green-soft: #e4ece5; --amber: #98762f; --amber-soft: #f2ece0; --blue:#4a6b8a; --blue-soft:#e6eaef;
   --container: 1640px; --gutter: 48px;
 }
 html { scroll-behavior: smooth; }
@@ -211,7 +211,7 @@ body.authed #authView { display: none; }
 .addr-add svg { width: 28px; height: 28px; }
 
 /* Bonuses */
-.bonus-hero { background: linear-gradient(135deg, #500805 0%, #9d331f 100%); color: var(--white); padding: 40px; position: relative; overflow: hidden; }
+.bonus-hero { background: linear-gradient(135deg, #6e5d4a 0%, #715b4b 100%); color: var(--white); padding: 40px; position: relative; overflow: hidden; }
 .bonus-hero-word { position: absolute; right: -10px; bottom: -50px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 220px; color: rgba(255,255,255,0.12); line-height: 0.8; }
 .bonus-hero > * { position: relative; z-index: 2; }
 .bonus-label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; font-weight: 600; }
@@ -282,9 +282,9 @@ footer { background: var(--black); color: var(--white); padding: 32px 0; font-si
 }
 </style>
 <!-- Общие модули -->
-<script src="site-chrome.js" defer></script>
-<script src="cart.js" defer></script>
-<link rel="stylesheet" href="mobile.css">
+<script src="js/site-chrome.js" defer></script>
+<script src="js/cart.js" defer></script>
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
@@ -299,9 +299,9 @@ footer { background: var(--black); color: var(--white); padding: 32px 0; font-si
       <div class="auth-visual-bg"></div>
       <a href="index.html" class="logo">
         <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
-          <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#500805" stroke-width="1.4"/>
-          <path d="M16 6V26M8 16H24M10 10L22 22M22 10L10 22" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-          <circle cx="16" cy="16" r="2" fill="#500805"/>
+          <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#6f5b49" stroke-width="1.4"/>
+          <path d="M16 6V26M8 16H24M10 10L22 22M22 10L10 22" stroke="#fbfaf8" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="#6f5b49"/>
         </svg>
         Ракурс
       </a>
@@ -343,6 +343,7 @@ footer { background: var(--black); color: var(--white); padding: 32px 0; font-si
           </div>
           <button type="submit" class="btn btn-pink login-only">Войти →</button>
           <button type="submit" class="btn btn-pink reg-only">Зарегистрироваться →</button>
+          <div class="reg-only" style="margin-top:14px;font-size:12.5px;line-height:1.55;color:var(--gray-500);text-align:center">Регистрируясь, вы соглашаетесь с <a href="privacy.html" target="_blank" style="color:var(--gray-500);text-decoration:underline">политикой конфиденциальности</a> и <a href="terms.html" target="_blank" style="color:var(--gray-500);text-decoration:underline">офертой</a></div>
         </form>
 
         <p class="auth-alt login-only">Нет аккаунта? <a onclick="setMode('register')">Создать</a></p>
@@ -562,8 +563,8 @@ footer { background: var(--black); color: var(--white); padding: 32px 0; font-si
   </div>
 </div>
 
-<script src="store.js"></script>
-<script src="api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/api.js"></script>
 <script>
 const LS = 'lep_account_v1';
 const fmt = n => n.toLocaleString('ru-RU');
@@ -651,7 +652,7 @@ function renderLastOrder(){
   const o = myOrders()[0];
   if(!o){ box.innerHTML = '<p style="font-size:14px;color:var(--gray-500)">Заказов пока нет — <a href="catalog.html" style="color:var(--pink)">выберите букет</a>.</p>'; return; }
   box.innerHTML = `<div class="order-item" style="border:none;padding:0;margin:0;">
-    <div class="order-thumb" style="background:${o.photo || 'linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)'};background-size:cover;background-position:center"></div>
+    <div class="order-thumb" style="background:${o.photo || 'linear-gradient(135deg,#f4f3f0 0%,#d5cebf 100%)'};background-size:cover;background-position:center"></div>
     <div>
       <div class="order-id">№ ${o.id}</div>
       <div class="order-name">${o.name}</div>
@@ -679,7 +680,7 @@ function renderOrders(filter){
   const items = myOrders().filter(o=> filter==='all' ? true : o.cat===filter);
   list.innerHTML = items.map(o=>`
     <div class="order-item">
-      <div class="order-thumb" style="background:${o.photo || 'linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)'};background-size:cover;background-position:center"></div>
+      <div class="order-thumb" style="background:${o.photo || 'linear-gradient(135deg,#f4f3f0 0%,#d5cebf 100%)'};background-size:cover;background-position:center"></div>
       <div>
         <div class="order-id">№ ${o.id}</div>
         <div class="order-name">${o.name}</div>

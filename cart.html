@@ -11,20 +11,20 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #1e0000;
-  --white: #ffffff;
-  --gray-50: #fafafa;
-  --gray-100: #f4f4f4;
-  --gray-200: #e8e8e8;
-  --gray-300: #d4d4d4;
-  --gray-400: #a3a3a3;
-  --gray-500: #737373;
-  --gray-700: #404040;
-  --pink: #500805;
-  --pink-hover: #1e0000;
-  --pink-soft: #bc6d4f;
-  --accent-light: #e8ccc1;
-  --green: #2e8a4e;
+  --black: #26241d;
+  --white: #fbfaf8; --cloud: #efeee9; --cloud-deep: #e6e4dc;
+  --gray-50: #f6f5f1;
+  --gray-100: #efeee9;
+  --gray-200: #e2dfd6;
+  --gray-300: #cbc6b9;
+  --gray-400: #a09a8c;
+  --gray-500: #726c60;
+  --gray-700: #433f37;
+  --pink: #6f5b49;
+  --pink-hover: #4e3f31;
+  --pink-soft: #e0dbd0;
+  --accent-light: #e7e3d9;
+  --green: #3f7a58;
 
   --container: 1640px;
   --gutter: 48px;
@@ -1056,11 +1056,11 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 }
 </style>
 <!-- Общие модули -->
-<script src="store.js" defer></script>
-<script src="api.js" defer></script>
-<script src="site-chrome.js" defer></script>
-<script src="cart.js" defer></script>
-<link rel="stylesheet" href="mobile.css">
+<script src="js/store.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/site-chrome.js" defer></script>
+<script src="js/cart.js" defer></script>
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
@@ -1136,7 +1136,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
           <div class="recommend-title">Часто берут вместе</div>
           <div class="recommend-grid">
             <div class="rec-item">
-              <div class="rec-img" style="background: linear-gradient(135deg, #fff0f4, #f4c8d4);"></div>
+              <div class="rec-img" style="background: linear-gradient(135deg, #f9f8f6, #e3e0d9);"></div>
               <div class="rec-info">
                 <div class="rec-name">Открытка с надписью</div>
                 <div class="rec-price">Бесплатно</div>
@@ -1144,7 +1144,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
               <button class="rec-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
             </div>
             <div class="rec-item">
-              <div class="rec-img" style="background: linear-gradient(135deg, #f5e8e0, #d4a895);"></div>
+              <div class="rec-img" style="background: linear-gradient(135deg, #edeae8, #c3b4a6);"></div>
               <div class="rec-info">
                 <div class="rec-name">Мишка Bear · 60 см</div>
                 <div class="rec-price">2 400 ₽</div>
@@ -1152,7 +1152,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
               <button class="rec-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
             </div>
             <div class="rec-item">
-              <div class="rec-img" style="background: linear-gradient(135deg, #ffd8e0, #ff8aa0);"></div>
+              <div class="rec-img" style="background: linear-gradient(135deg, #eeede9, #d0c9b9);"></div>
               <div class="rec-info">
                 <div class="rec-name">Шоколад «Roses»</div>
                 <div class="rec-price">890 ₽</div>
@@ -1160,7 +1160,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
               <button class="rec-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
             </div>
             <div class="rec-item">
-              <div class="rec-img" style="background: linear-gradient(135deg, #fde0d4, #f4a888);"></div>
+              <div class="rec-img" style="background: linear-gradient(135deg, #ece8e5, #cbbdb1);"></div>
               <div class="rec-info">
                 <div class="rec-name">Воздушные шары</div>
                 <div class="rec-price">1 200 ₽</div>
@@ -1447,7 +1447,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
           Оформить заказ
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
-        <div class="terms">Нажимая на кнопку, вы соглашаетесь с <a href="legal.html">условиями оферты</a> и <a href="legal.html">политикой конфиденциальности</a></div>
+        <div class="terms">Нажимая на кнопку, вы соглашаетесь с <a href="terms.html">условиями оферты</a> и <a href="privacy.html">политикой конфиденциальности</a></div>
       </div>
 
       <div class="trust">
@@ -1637,7 +1637,7 @@ document.querySelectorAll('.slot').forEach(s => {
     if (!window.LepCart) return;
     const fmt = n => Math.round(n).toLocaleString('ru-RU');
     const decl = (n, f) => { n = Math.abs(n) % 100; const n1 = n % 10; if (n > 10 && n < 20) return f[2]; if (n1 > 1 && n1 < 5) return f[1]; if (n1 === 1) return f[0]; return f[2]; };
-    const FALLBACK = 'linear-gradient(135deg,#ffe5ec 0%,#ff95a8 100%)';
+    const FALLBACK = 'linear-gradient(135deg,#f4f3f0 0%,#d5cebf 100%)';
     // Промокоды и условия доставки — из единого хранилища (админка: «Акции» / «Настройки»)
     const SET = (window.LepStore && LepStore.getSettings) ? LepStore.getSettings() : { freeDeliveryFrom: 0, deliveryPrice: 0 };
     let promo = null;
@@ -1947,12 +1947,12 @@ document.querySelectorAll('.slot').forEach(s => {
         el.style.cssText = 'position:fixed;inset:0;z-index:300;background:rgba(30,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px;';
         document.body.appendChild(el);
       }
-      el.innerHTML = `<div style="background:#fff;border-radius:18px;max-width:460px;width:100%;padding:38px 34px;text-align:center">
-        <div style="width:56px;height:56px;border-radius:50%;background:var(--pink-soft,#fff0f4);color:var(--pink,#500805);display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+      el.innerHTML = `<div style="background:#fbfaf8;border-radius:18px;max-width:460px;width:100%;padding:38px 34px;text-align:center">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--pink-soft,#e0dbd0);color:var(--pink,#6f5b49);display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:26px;height:26px"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
         <h3 style="font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px">Заказ принят${order ? ' — № ' + order.id : ''}</h3>
-        <p style="font-size:14.5px;line-height:1.6;color:var(--gray-600,#525252);margin-bottom:24px">${note || 'Мы перезвоним для подтверждения. Заказ уже в работе — статус можно отследить в личном кабинете.'}</p>
+        <p style="font-size:14.5px;line-height:1.6;color:var(--gray-600,#524d44);margin-bottom:24px">${note || 'Мы перезвоним для подтверждения. Заказ уже в работе — статус можно отследить в личном кабинете.'}</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
           <a class="btn btn-pink" href="account.html">Мои заказы</a>
           <a class="btn btn-ghost" href="catalog.html">В каталог</a>

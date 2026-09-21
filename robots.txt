@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Админка и бэкенд не для индексации
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /account.html
+Disallow: /cart.html
+Disallow: /favorites.html
+
+# Параметры фильтров создают дубли страниц
+Clean-param: id&cat&sort&page
+
+Sitemap: https://raqurs.ru/sitemap.xml

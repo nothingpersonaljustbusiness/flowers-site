@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Карта сайта «Ракурс». После наполнения каталога добавьте сюда адреса
+     карточек товаров вида https://raqurs.ru/product.html?id=p1 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://raqurs.ru/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://raqurs.ru/catalog.html</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://raqurs.ru/akcii.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raqurs.ru/subscription.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raqurs.ru/courses.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raqurs.ru/opt.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://raqurs.ru/corporate.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://raqurs.ru/delivery.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://raqurs.ru/contacts.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://raqurs.ru/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://raqurs.ru/freshness.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://raqurs.ru/returns.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://raqurs.ru/legal.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://raqurs.ru/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://raqurs.ru/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

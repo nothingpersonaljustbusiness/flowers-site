@@ -12,21 +12,21 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #1e0000;
-  --black-soft: #500805;
-  --white: #ffffff;
-  --gray-50: #fafafa;
-  --gray-100: #f4f4f4;
-  --gray-200: #e8e8e8;
-  --gray-300: #d4d4d4;
-  --gray-400: #a3a3a3;
-  --gray-500: #737373;
-  --gray-700: #404040;
-  --pink: #500805;
-  --pink-hover: #1e0000;
-  --pink-soft: #bc6d4f;
-  --accent-light: #e8ccc1;
-  --pink-50: #e8ccc1;
+  --black: #26241d;
+  --black-soft: #4a4034;
+  --white: #fbfaf8; --cloud: #efeee9; --cloud-deep: #e6e4dc;
+  --gray-50: #f6f5f1;
+  --gray-100: #efeee9;
+  --gray-200: #e2dfd6;
+  --gray-300: #cbc6b9;
+  --gray-400: #a09a8c;
+  --gray-500: #726c60;
+  --gray-700: #433f37;
+  --pink: #6f5b49;
+  --pink-hover: #4e3f31;
+  --pink-soft: #e0dbd0;
+  --accent-light: #e7e3d9;
+  --pink-50: #e7e3d9;
   --container: 1640px;
   --gutter: 48px;
 }
@@ -163,10 +163,10 @@ section { padding: 120px 0; }
 .cstr-style.selected .cstr-style-sw::after { content: '✓'; position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; background: var(--pink); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
 .cstr-style-name { font-size: 13px; font-weight: 600; margin-top: 10px; }
 .cstr-style-sub { font-size: 12px; color: var(--gray-500); }
-.sw-pastel { background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 50%, #ffb8cd 100%); }
-.sw-bright { background: linear-gradient(135deg, #ff9aa2 0%, #ff2d6b 50%, #c44569 100%); }
-.sw-mono { background: linear-gradient(135deg, #f4f4f4 0%, #d4d4d4 50%, #a3a3a3 100%); }
-.sw-field { background: linear-gradient(135deg, #e8e0d4 0%, #c9bdb0 50%, #d4b8a8 100%); }
+.sw-pastel { background: linear-gradient(135deg, #f6f3ec 0%, #e6dcc8 50%, #d8cbb2 100%); }
+.sw-bright { background: linear-gradient(135deg, #c9a27a 0%, #a8714a 50%, #7d4f30 100%); }
+.sw-mono { background: linear-gradient(135deg, #efeee9 0%, #cbc6b9 50%, #a09a8c 100%); }
+.sw-field { background: linear-gradient(135deg, #e9e6d5 0%, #cfc7a6 50%, #ab9f77 100%); }
 
 /* Summary card */
 .cstr-summary { background: var(--black); color: var(--white); padding: 40px; position: sticky; top: 104px; }
@@ -340,12 +340,12 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 }
 </style>
 <!-- Общие модули -->
-<script src="store.js" defer></script>
-<script src="api.js" defer></script>
-<script src="site-chrome.js" defer></script>
-<script src="cart.js" defer></script>
-<script src="enroll.js" defer></script>
-<link rel="stylesheet" href="mobile.css">
+<script src="js/store.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/site-chrome.js" defer></script>
+<script src="js/cart.js" defer></script>
+<script src="js/enroll.js" defer></script>
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
@@ -736,7 +736,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
             <textarea id="f-comment" name="comment" rows="2" placeholder="Пожелания по стилю, любимые цветы, аллергии…"></textarea>
           </div>
           <button type="submit" class="btn btn-dark">Отправить заявку →</button>
-          <p class="form-consent">Нажимая кнопку, вы соглашаетесь с <a href="legal.html">политикой конфиденциальности</a> и обработкой персональных данных.</p>
+          <p class="form-consent">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a> и обработкой персональных данных.</p>
         </form>
 
         <div class="form-success" id="subSuccess">

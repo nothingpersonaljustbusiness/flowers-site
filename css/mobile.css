@@ -1,0 +1,115 @@
+/* ════════════════════════════════════════════════════════════════
+   РАКУРС · Единые мобильные правила (mobile.css)
+   Подключается ПОСЛЕДНИМ на каждой странице (перед </head>).
+   Один источник правды для мобильной типографики, размеров
+   иконок/блоков и поведения модальных окон.
+   Меняешь здесь — меняется на всех страницах сразу.
+═══════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+  /* ─────────── ЕДИНАЯ ТИПОГРАФИКА ─────────── */
+  /* Главный заголовок страницы — ОДИН размер на всех страницах */
+  .hero-title,
+  .page-hero h1,
+  .page-title,
+  .page-title h1,
+  .info-title,
+  .cab-hello,
+  .auth-visual-quote {
+    font-size: 34px !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Заголовки секций — ОДИН размер на всех страницах */
+  .section-title,
+  .page-cta h2,
+  .cat-faq-side h2,
+  .stores-head h2,
+  .prose h2 {
+    font-size: 26px !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Подзаголовки и вводные абзацы под заголовком — ОДИН размер */
+  .hero-desc,
+  .page-hero p,
+  .prose-lead {
+    font-size: 15px !important;
+    line-height: 1.62 !important;
+  }
+
+  /* Крупные «статистические» цифры в героях — компактнее */
+  .hero-stat-num { font-size: 30px !important; }
+
+  /* ─────────── ИКОНКИ И КРУЖКИ — мельче ─────────── */
+  .witrine-arrow { width: 38px !important; height: 38px !important; }
+  .witrine-arrow svg { width: 15px !important; height: 15px !important; }
+  .feature-ic { width: 42px !important; height: 42px !important; margin-bottom: 16px !important; }
+  .feature-ic svg { width: 19px !important; height: 19px !important; }
+  .step-line { grid-template-columns: 44px 1fr !important; gap: 16px !important; padding: 20px !important; }
+  .step-line .n { width: 44px !important; height: 44px !important; font-size: 20px !important; }
+
+  /* ─────────── КНОПКИ — компактнее ─────────── */
+  .btn { padding: 13px 22px !important; font-size: 13px !important; }
+
+  /* ─────────── МОДАЛКИ / ПОП-АПЫ помещаются в экран ─────────── */
+  .modal,
+  .popup,
+  .le-modal,
+  .rv-modal {
+    max-height: 90svh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Картинка в быстром просмотре ниже — карточка влезает почти без прокрутки */
+  .modal-gallery { aspect-ratio: 1.5 / 1 !important; }
+  .modal-info { padding: 20px !important; }
+  .modal-title { font-size: 22px !important; }
+
+  /* ─────────── ФОРМЫ — компактные поля везде ─────────── */
+  .field, .le-field { margin-bottom: 12px !important; }
+  .field label, .field-label, .le-field label { font-size: 12px !important; margin-bottom: 5px !important; }
+  .field input, .field select, .field textarea, .field-input,
+  .le-field input, .le-field textarea, .le-field select {
+    padding: 11px 13px !important; font-size: 14px !important;
+  }
+  .field-row, .le-row { gap: 10px !important; }
+  .apply-form, .sub-config, .auth-form { padding: 20px !important; }
+  .apply-form h3, .auth h1 { font-size: 20px !important; margin-bottom: 4px !important; }
+  .apply-form .sub { font-size: 12.5px !important; margin-bottom: 18px !important; }
+  .le-top { padding: 22px 22px 18px !important; }
+  .le-body { padding: 20px 22px !important; }
+  .le-title { font-size: 20px !important; }
+
+  /* ─────────── КАРТОЧКИ ТОВАРА — действия всегда видны, без hover ─────────── */
+  .card-actions, .card-dots, .product-actions, .fcard-actions, .sim-actions {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .card-fav, .card-badge, .product-fav, .product-badge, .fcard-fav, .fcard-badge, .sim-fav, .sim-badge {
+    transform: translateY(8px) !important;
+  }
+  .card-actions { gap: 6px; }
+  .card-eye-btn, .product-eye-btn, .fcard-eye-btn, .sim-eye-btn { width: 34px !important; height: 34px !important; }
+  .card-eye-btn svg, .product-eye-btn svg, .fcard-eye-btn svg, .sim-eye-btn svg { width: 14px !important; height: 14px !important; }
+  .card-1click-btn, .product-1click-btn, .fcard-1click-btn, .sim-1click-btn { padding: 9px 8px !important; font-size: 10.5px !important; }
+  .card-qty, .product-qty, .fcard-qty, .sim-qty { height: 32px !important; }
+  .card-qty button, .product-qty button, .fcard-qty button, .sim-qty button { width: 32px !important; height: 32px !important; font-size: 15px !important; }
+
+  /* ─────────── ТОСТ «Добавлено в корзину» — компактнее и легче ─────────── */
+  #lepCartToast, #flashFeedback {
+    bottom: 20px !important;
+    max-width: calc(100vw - 32px) !important;
+    background: rgba(30,0,0,0.82) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.16) !important;
+    padding: 10px 18px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    border-radius: 999px !important;
+  }
+}
+

@@ -9,30 +9,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Общие модули: товары, единая шапка/подвал, корзина -->
-<script src="store.js" defer></script>
-<script src="api.js" defer></script>
-<script src="site-chrome.js" defer></script>
-<script src="cart.js" defer></script>
-<script src="enroll.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/site-chrome.js" defer></script>
+<script src="js/cart.js" defer></script>
+<script src="js/enroll.js" defer></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #1e0000;
-  --black-soft: #500805;
-  --white: #ffffff;
-  --gray-50: #fafafa;
-  --gray-100: #f4f4f4;
-  --gray-200: #e8e8e8;
-  --gray-300: #d4d4d4;
-  --gray-400: #a3a3a3;
-  --gray-500: #737373;
-  --gray-700: #404040;
-  --pink: #500805;
-  --pink-hover: #1e0000;
-  --pink-soft: #bc6d4f;
-  --pink-50: #e8ccc1;
-  --accent-light: #e8ccc1;
+  --black: #26241d;
+  --black-soft: #4a4034;
+  --white: #fbfaf8; --cloud: #efeee9; --cloud-deep: #e6e4dc;
+  --gray-50: #f6f5f1;
+  --gray-100: #efeee9;
+  --gray-200: #e2dfd6;
+  --gray-300: #cbc6b9;
+  --gray-400: #a09a8c;
+  --gray-500: #726c60;
+  --gray-700: #433f37;
+  --pink: #6f5b49;
+  --pink-hover: #4e3f31;
+  --pink-soft: #e0dbd0;
+  --pink-50: #e7e3d9;
+  --accent-light: #e7e3d9;
 
   --container: 1640px;
   --gutter: 48px;
@@ -571,12 +571,12 @@ section { padding: 120px 0; }
               radial-gradient(circle at 70% 70%, rgba(80,8,5,0.15) 0%, transparent 50%);
   filter: blur(20px);
 }
-.ph-1 { background: linear-gradient(135deg, #f4e5e0 0%, #e8d4cc 100%); }
-.ph-2 { background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%); }
+.ph-1 { background: linear-gradient(135deg, #edeae7 0%, #dfdad5 100%); }
+.ph-2 { background: linear-gradient(135deg, #f4f3f0 0%, #e8e6e1 100%); }
 .ph-3 { background: linear-gradient(135deg, #1a1a1a 0%, #3a2a2e 100%); }
-.ph-4 { background: linear-gradient(135deg, #e8e0d4 0%, #d4c4b4 100%); }
-.ph-5 { background: linear-gradient(135deg, #f0e8d8 0%, #ddd0b8 100%); }
-.ph-6 { background: linear-gradient(135deg, #ffdbe8 0%, #ff95b5 100%); }
+.ph-4 { background: linear-gradient(135deg, #e3dfd9 0%, #d0c5b8 100%); }
+.ph-5 { background: linear-gradient(135deg, #e8e5e0 0%, #d5ccc0 100%); }
+.ph-6 { background: linear-gradient(135deg, #f0eeea 0%, #d5cebf 100%); }
 .ph-blossom {
   position: absolute;
   pointer-events: none;
@@ -737,7 +737,7 @@ section { padding: 120px 0; }
 .qp-input:focus{outline:none;border-color:var(--black)}
 .qp-success{display:none;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px 0;font-weight:600;color:var(--black)}
 .qp-success.show{display:flex}
-.qp-success svg{width:40px;height:40px;color:var(--green,#2e8a4e)}
+.qp-success svg{width:40px;height:40px;color:var(--green,#3f7a58)}
 @media (max-width:600px){.qp-modal{padding:24px}}
 
 /* ─── ABOUT / FEATURES ─── */
@@ -782,7 +782,7 @@ section { padding: 120px 0; }
   font-style: italic;
   font-weight: 500;
   font-size: 38px;
-  color: #e8ccc1;
+  color: #e7e3d9;
   line-height: 1;
   margin-bottom: 8px;
 }
@@ -908,10 +908,10 @@ section { padding: 120px 0; }
 }
 .duo-card > * { position: relative; z-index: 2; }
 .duo-card-1 .duo-card-bg {
-  background: linear-gradient(135deg, #e8ccc1 0%, #bc6d4f 50%, #500805 100%);
+  background: linear-gradient(135deg, #e4e1dc 0%, #ddd9d3 50%, #6e5d4a 100%);
 }
 .duo-card-2 .duo-card-bg {
-  background: linear-gradient(135deg, #1e0000 0%, #500805 50%, #9d331f 100%);
+  background: linear-gradient(135deg, #26241d 0%, #6e5d4a 50%, #715b4b 100%);
 }
 .duo-card .ph-blossom {
   opacity: 0.4;
@@ -1144,7 +1144,7 @@ footer {
   .topbar { display: none; }
 }
 </style>
-<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
@@ -1379,18 +1379,18 @@ footer {
     .ps-track::-webkit-scrollbar { display: none; }
     .ps-card { border-radius: 14px; scroll-snap-align: start; flex: 0 0 calc((100% - 40px) / 3); min-width: 300px; position: relative; border: 1px solid var(--gray-200); text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; }
     .ps-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
-    .ps-card.theme-pink { background: var(--pink); color: #fff; border-color: var(--pink); }
-    .ps-card.theme-dark { background: var(--black); color: #fff; border-color: var(--black); }
+    .ps-card.theme-pink { background: var(--pink); color: #fbfaf8; border-color: var(--pink); }
+    .ps-card.theme-dark { background: var(--black); color: #fbfaf8; border-color: var(--black); }
     .ps-card.theme-soft { background: var(--pink-soft); }
     /* отдельный слой-обёртка: overflow:hidden тут, а не на .ps-card — иначе она же режет свою тень при наведении */
     .ps-card-clip { position: relative; overflow: hidden; border-radius: 13px; padding: 32px; min-height: 260px; height: 100%; display: flex; flex-direction: column; }
     .ps-word { position: absolute; right: -20px; bottom: -50px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 180px; line-height: 0.7; color: rgba(0,0,0,0.04); pointer-events: none; }
     .ps-card.theme-pink .ps-word, .ps-card.theme-dark .ps-word { color: rgba(255,255,255,0.09); }
     .ps-card-clip > * { position: relative; z-index: 2; }
-    .ps-badge { align-self: flex-start; font-weight: 800; font-size: 30px; letter-spacing: -0.03em; line-height: 1; padding: 8px 15px; border-radius: 999px; margin-bottom: 18px; background: var(--black); color: #fff; }
-    .ps-card.theme-pink .ps-badge { background: #fff; color: var(--pink); }
-    .ps-card.theme-dark .ps-badge { background: var(--pink); color: #fff; }
-    .ps-card.theme-soft .ps-badge { background: var(--pink); color: #fff; }
+    .ps-badge { align-self: flex-start; font-weight: 800; font-size: 30px; letter-spacing: -0.03em; line-height: 1; padding: 8px 15px; border-radius: 999px; margin-bottom: 18px; background: var(--black); color: #fbfaf8; }
+    .ps-card.theme-pink .ps-badge { background: #fbfaf8; color: var(--pink); }
+    .ps-card.theme-dark .ps-badge { background: var(--pink); color: #fbfaf8; }
+    .ps-card.theme-soft .ps-badge { background: var(--pink); color: #fbfaf8; }
     .ps-kicker { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; opacity: 0.7; margin-bottom: 10px; }
     .ps-title { font-weight: 700; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 10px; }
     .ps-desc { font-size: 14px; line-height: 1.6; opacity: 0.82; margin-bottom: 20px; }
@@ -1398,7 +1398,7 @@ footer {
     .ps-go svg { width: 15px; height: 15px; }
     .ps-arrows { display: flex; gap: 10px; }
     .ps-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--gray-300); display: flex; align-items: center; justify-content: center; color: var(--black); transition: all 0.2s; }
-    .ps-arrow:hover { background: var(--black); color: #fff; border-color: var(--black); }
+    .ps-arrow:hover { background: var(--black); color: #fbfaf8; border-color: var(--black); }
     .ps-arrow svg { width: 18px; height: 18px; }
     @media (max-width: 900px) { .promo-strip { padding: 64px 0; } .ps-card { flex: 0 0 82%; } }
   </style>
@@ -1473,9 +1473,9 @@ footer {
     /* отдельный слой-обёртка: без него overflow:hidden на .mc-card обрезал бы box-shadow при наведении */
     .mc-card-clip { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; height: 100%; }
     .mc-card-top { position: relative; height: 132px; padding: 18px 22px; display: flex; align-items: flex-start; justify-content: space-between; overflow: hidden; color: var(--white); }
-    .mc-lvl-Старт { background: linear-gradient(135deg, #e8ccc1 0%, #bc6d4f 100%); }
-    .mc-lvl-Средний { background: linear-gradient(135deg, #bc6d4f 0%, #9d331f 100%); }
-    .mc-lvl-Про { background: linear-gradient(135deg, #1e0000 0%, #500805 100%); }
+    .mc-lvl-Старт { background: linear-gradient(135deg, #e4e1dc 0%, #ddd9d3 100%); }
+    .mc-lvl-Средний { background: linear-gradient(135deg, #ddd9d3 0%, #715b4b 100%); }
+    .mc-lvl-Про { background: linear-gradient(135deg, #26241d 0%, #6e5d4a 100%); }
     .mc-card-letter { position: absolute; right: -6px; bottom: -54px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 150px; line-height: 0.7; color: rgba(255,255,255,0.22); pointer-events: none; }
     .mc-date { position: relative; z-index: 2; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; font-weight: 500; }
     .mc-date b { font-family: 'Manrope', sans-serif; font-style: normal; font-weight: 800; font-size: 30px; letter-spacing: -0.03em; margin-right: 4px; }
@@ -1770,7 +1770,7 @@ function prodSlide(dir) {
   // ─── Рельс товаров: карточки строятся из общего хранилища (админка → «Товары») ───
   const fmtRub = n => Math.round(n || 0).toLocaleString('ru-RU');
   function railCardHTML(p) {
-    const cover = (p.photos && p.photos[0]) || 'linear-gradient(135deg,#ffe5ec 0%,#ffcad4 100%)';
+    const cover = (p.photos && p.photos[0]) || 'linear-gradient(135deg,#f4f3f0 0%,#e8e6e1 100%)';
     const badge = p.badge ? '<div class="product-badge' + (p.badgeClass ? ' ' + p.badgeClass : '') + '">' + p.badge + '</div>' : '';
     const old = p.oldPrice && p.oldPrice > p.price ? '<span class="old">' + fmtRub(p.oldPrice) + ' ₽</span>' : '';
     return '<article class="product-card" data-pid="' + p.id + '">' +
@@ -2009,7 +2009,7 @@ window.addEventListener('lep-chrome-ready', renderPromoStrip);
 let qpItem = null;
 function qpOpen(item){
   qpItem = item || {};
-  document.getElementById('qpImg').style.background = qpItem.photo || 'linear-gradient(135deg,#ffe5ec,#ff95a8)';
+  document.getElementById('qpImg').style.background = qpItem.photo || 'linear-gradient(135deg,#f4f3f0,#d5cebf)';
   document.getElementById('qpName').textContent = qpItem.name || '';
   document.getElementById('qpPrice').textContent = qpItem.price ? qpItem.price.toLocaleString('ru-RU') + ' ₽' : '';
   document.getElementById('qpForm').style.display = '';

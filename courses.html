@@ -12,20 +12,20 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #1e0000;
-  --black-soft: #500805;
-  --white: #ffffff;
-  --gray-50: #fafafa;
-  --gray-100: #f4f4f4;
-  --gray-200: #e8e8e8;
-  --gray-300: #d4d4d4;
-  --gray-400: #a3a3a3;
-  --gray-500: #737373;
-  --gray-700: #404040;
-  --pink: #500805;
-  --pink-hover: #1e0000;
-  --pink-soft: #bc6d4f;
-  --accent-light: #e8ccc1;
+  --black: #26241d;
+  --black-soft: #4a4034;
+  --white: #fbfaf8; --cloud: #efeee9; --cloud-deep: #e6e4dc;
+  --gray-50: #f6f5f1;
+  --gray-100: #efeee9;
+  --gray-200: #e2dfd6;
+  --gray-300: #cbc6b9;
+  --gray-400: #a09a8c;
+  --gray-500: #726c60;
+  --gray-700: #433f37;
+  --pink: #6f5b49;
+  --pink-hover: #4e3f31;
+  --pink-soft: #e0dbd0;
+  --accent-light: #e7e3d9;
 
   --container: 1640px;
   --gutter: 48px;
@@ -1172,7 +1172,7 @@ section { padding: 120px 0; }
   justify-content: space-between;
 }
 .gift-card-1 {
-  background: linear-gradient(135deg, #e8ccc1 0%, #bc6d4f 100%);
+  background: linear-gradient(135deg, #e4e1dc 0%, #ddd9d3 100%);
   color: var(--black);
   top: 0; left: 20px;
   transform: rotate(-6deg);
@@ -1186,7 +1186,7 @@ section { padding: 120px 0; }
   z-index: 3;
 }
 .gift-card-3 {
-  background: linear-gradient(135deg, #1e0000 0%, #500805 100%);
+  background: linear-gradient(135deg, #26241d 0%, #6e5d4a 100%);
   color: var(--white);
   border: 1px solid rgba(255,255,255,0.1);
   top: 160px; left: 180px;
@@ -1421,10 +1421,10 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 }
 </style>
 <!-- Общие модули -->
-<script src="site-chrome.js" defer></script>
-<script src="cart.js" defer></script>
-<script src="enroll.js" defer></script>
-<link rel="stylesheet" href="mobile.css">
+<script src="js/site-chrome.js" defer></script>
+<script src="js/cart.js" defer></script>
+<script src="js/enroll.js" defer></script>
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
@@ -1802,8 +1802,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="cert-card cert-card-1">
           <div class="cert-logo">
             <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#500805" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#500805"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#6f5b49" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#6f5b49"/>
             </svg>
             Ракурс
           </div>
@@ -1811,8 +1811,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="cert-card cert-card-2">
           <div class="cert-logo">
             <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#500805" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#500805"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#6f5b49" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#6f5b49"/>
             </svg>
             Ракурс
           </div>
@@ -1879,8 +1879,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="gift-card gift-card-1">
           <div class="gift-card-logo">
             <svg class="gift-card-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#1e0000" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#1e0000"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#26241d" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#26241d"/>
             </svg>
             Ракурс
           </div>
@@ -1892,8 +1892,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="gift-card gift-card-2">
           <div class="gift-card-logo">
             <svg class="gift-card-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#ffffff" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#ffffff"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#fbfaf8" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#fbfaf8"/>
             </svg>
             Ракурс
           </div>
@@ -1905,13 +1905,13 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
         <div class="gift-card gift-card-3">
           <div class="gift-card-logo">
             <svg class="gift-card-mark" viewBox="0 0 32 32" fill="none">
-              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#500805" stroke-width="1.4"/>
-              <circle cx="16" cy="16" r="2" fill="#500805"/>
+              <path d="M16 6C11 8 8 12 8 16C8 20 11 24 16 26C21 24 24 20 24 16C24 12 21 8 16 6Z" stroke="#6f5b49" stroke-width="1.4"/>
+              <circle cx="16" cy="16" r="2" fill="#6f5b49"/>
             </svg>
-            <span style="color:#500805">Ракурс</span>
+            <span style="color:#6f5b49">Ракурс</span>
           </div>
           <div>
-            <div class="gift-card-amount" style="color: #500805">30 000 ₽</div>
+            <div class="gift-card-amount" style="color: #6f5b49">30 000 ₽</div>
             <div class="gift-card-label">Подарочный сертификат</div>
           </div>
         </div>
@@ -2100,8 +2100,8 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
   </div>
 </div>
 
-<script src="store.js"></script>
-<script src="api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/api.js"></script>
 <script>
 // ─── CALENDAR ───
 const MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -2264,13 +2264,13 @@ renderEvents();
 
 // ─── POPUP «Подробнее» для программ курсов ───
 const PROGRAMS = [
-  { letter:'A', grad:'linear-gradient(135deg,#ffe5ec 0%,#ffa8c0 100%)', dark:false, level:'Старт',
+  { letter:'A', grad:'linear-gradient(135deg,#f4f3f0 0%,#dad6cd 100%)', dark:false, level:'Старт',
     master:'Анна Белова', init:'АБ', exp:'флорист 8 лет', title:'Флористика <em>с нуля</em>', price:'12 000 ₽', unit:'/ курс',
     features:['4 занятия','Офлайн','Москва','Материалы включены'],
     lead:'Базовый курс для тех, кто впервые берёт в руки секатор. За 4 встречи вы освоите инструменты, технику спиральной сборки и уход за срезанными цветами — и соберёте свой первый полноценный букет.',
     program:['Знакомство с инструментом, видами цветов и зеленью','Спиральная сборка: круглый букет','Цвет и композиция: сочетания и акценты','Упаковка, уход и оформление готовой работы'],
     gives:['Готовый букет с каждого занятия','Конспект с техниками и поставщиками','Скидка 10% на цветы в Ракурсе'] },
-  { letter:'W', grad:'linear-gradient(135deg,#f4d4dc 0%,#d48ea0 100%)', dark:false, level:'Средний',
+  { letter:'W', grad:'linear-gradient(135deg,#e8e6e0 0%,#c1b7a1 100%)', dark:false, level:'Средний',
     master:'Елена Смирнова', init:'ЕС', exp:'свадебный флорист 12 лет', title:'Свадебная <em>флористика</em>', price:'28 000 ₽', unit:'/ курс',
     features:['8 занятий','Офлайн','Сертификат','Реальный проект'],
     lead:'Полноценная программа для тех, кто хочет работать со свадьбами. Букет невесты, бутоньерки, оформление арки и президиума — каждую тему отрабатываем на живых цветах и завершаем реальным свадебным проектом.',
@@ -2282,13 +2282,13 @@ const PROGRAMS = [
     lead:'Продвинутый курс для работы с мероприятиями: корпоративы, светские вечера, конференции. Учимся мыслить пространствами, считать большие объёмы и управлять командой на монтаже.',
     program:['Концепция и мудборд мероприятия','Каркасы и крупные конструкции','Флористика в высоту и объём','Свет, текстиль и нефлоральный декор','Смета и закупка на большой объём','Монтаж, команда и тайминг'],
     gives:['Диплом о профессиональной программе','Доступ к записям онлайн-модулей','Менторская поддержка первого заказа'] },
-  { letter:'M', grad:'linear-gradient(135deg,#ffdce4 0%,#ff95a8 100%)', dark:false, level:'Старт',
+  { letter:'M', grad:'linear-gradient(135deg,#f0eeeb 0%,#d5cebf 100%)', dark:false, level:'Старт',
     master:'Мария Соколова', init:'МС', exp:'флорист-дизайнер 7 лет', title:'Мастер-класс <em>на день</em>', price:'6 500 ₽', unit:'/ чел.',
     features:['1 день','Офлайн','До 10 человек','Букет в подарок'],
     lead:'Однодневный интенсив для знакомства с флористикой — идеальный подарок или первый шаг в профессию. За один вечер вы соберёте сезонный букет под руководством флориста и заберёте его с собой.',
     program:['Разбор сезонных цветов и сочетаний','Сборка авторского букета','Упаковка и финальное оформление','Фотосессия готовой работы'],
     gives:['Готовый сезонный букет','Все материалы и инструменты на занятии','Чай, кофе и приятная атмосфера'] },
-  { letter:'D', grad:'linear-gradient(135deg,#e8d0c0 0%,#b8896a 100%)', dark:false, level:'Средний',
+  { letter:'D', grad:'linear-gradient(135deg,#dad4ce 0%,#a7917b 100%)', dark:false, level:'Средний',
     master:'Ольга Иванова', init:'ОИ', exp:'флорист-бутонье 6 лет', title:'Сухоцветы <em>и тренды</em>', price:'9 800 ₽', unit:'/ курс',
     features:['5 занятий','Онлайн','Запись навсегда','Бохо-стиль'],
     lead:'Онлайн-курс о долговечной флористике: сухоцветы, пампас, стабилизированные растения и современный бохо-стиль. Удобный формат с доступом к записям навсегда.',

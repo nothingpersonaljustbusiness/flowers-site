@@ -12,22 +12,22 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #1e0000;
-  --black-soft: #500805;
-  --white: #ffffff;
-  --gray-50: #fafafa;
-  --gray-100: #f4f4f4;
-  --gray-150: #ededed;
-  --gray-200: #e8e8e8;
-  --gray-300: #d4d4d4;
-  --gray-400: #a3a3a3;
-  --gray-500: #737373;
-  --gray-700: #404040;
-  --pink: #500805;
-  --pink-hover: #1e0000;
-  --pink-soft: #bc6d4f;
-  --accent-light: #e8ccc1;
-  --pink-50: #e8ccc1;
+  --black: #26241d;
+  --black-soft: #4a4034;
+  --white: #fbfaf8; --cloud: #efeee9; --cloud-deep: #e6e4dc;
+  --gray-50: #f6f5f1;
+  --gray-100: #efeee9;
+  --gray-150: #e9e7e0;
+  --gray-200: #e2dfd6;
+  --gray-300: #cbc6b9;
+  --gray-400: #a09a8c;
+  --gray-500: #726c60;
+  --gray-700: #433f37;
+  --pink: #6f5b49;
+  --pink-hover: #4e3f31;
+  --pink-soft: #e0dbd0;
+  --accent-light: #e7e3d9;
+  --pink-50: #e7e3d9;
 
   --container: 1640px;
   --gutter: 48px;
@@ -854,7 +854,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9
   margin: 12px 0;
   min-height: 280px;
 }
-.banner-card.pink { background: linear-gradient(135deg, #ff7095 0%, var(--pink) 100%); }
+.banner-card.pink { background: linear-gradient(135deg, #c6bda9 0%, var(--pink) 100%); }
 .banner-card.gradient { background: linear-gradient(135deg, #2a1a20 0%, #6b2a40 100%); }
 .banner-bg-art {
   position: absolute;
@@ -1780,9 +1780,9 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 }
 </style>
 <!-- Общие модули -->
-<script src="site-chrome.js" defer></script>
-<script src="cart.js" defer></script>
-<link rel="stylesheet" href="mobile.css">
+<script src="js/site-chrome.js" defer></script>
+<script src="js/cart.js" defer></script>
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
@@ -1901,24 +1901,24 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 
 <!-- ─── FAQ (как на странице «Подписка») ─── -->
 <style>
-.cat-faq { padding: 96px 0 104px; border-top: 1px solid var(--gray-200, #e8e8e8); }
+.cat-faq { padding: 96px 0 104px; border-top: 1px solid var(--gray-200, #e2dfd6); }
 .cat-faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
-.cat-faq-side .faq-label { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pink, #500805); }
-.cat-faq-side .faq-label::before { content: ''; width: 28px; height: 1px; background: var(--pink, #500805); }
+.cat-faq-side .faq-label { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pink, #6f5b49); }
+.cat-faq-side .faq-label::before { content: ''; width: 28px; height: 1px; background: var(--pink, #6f5b49); }
 .cat-faq-side h2 { font-size: clamp(30px, 3.2vw, 46px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; margin-top: 18px; }
-.cat-faq-side h2 em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink, #500805); }
-.cat-faq-side p { margin-top: 24px; color: var(--gray-500, #737373); font-size: 15px; max-width: 300px; line-height: 1.7; }
-.cat-faq-list { border-top: 1px solid var(--gray-200, #e8e8e8); }
-.cat-faq-item { border-bottom: 1px solid var(--gray-200, #e8e8e8); }
-.cat-faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; text-align: left; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--black, #1e0000); transition: color 0.2s; background: none; border: none; cursor: pointer; font-family: inherit; }
-.cat-faq-q:hover { color: var(--pink, #500805); }
+.cat-faq-side h2 em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--pink, #6f5b49); }
+.cat-faq-side p { margin-top: 24px; color: var(--gray-500, #726c60); font-size: 15px; max-width: 300px; line-height: 1.7; }
+.cat-faq-list { border-top: 1px solid var(--gray-200, #e2dfd6); }
+.cat-faq-item { border-bottom: 1px solid var(--gray-200, #e2dfd6); }
+.cat-faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; text-align: left; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--black, #26241d); transition: color 0.2s; background: none; border: none; cursor: pointer; font-family: inherit; }
+.cat-faq-q:hover { color: var(--pink, #6f5b49); }
 .cat-faq-icon { width: 26px; height: 26px; flex-shrink: 0; position: relative; }
-.cat-faq-icon::before, .cat-faq-icon::after { content: ''; position: absolute; background: var(--pink, #500805); transition: transform 0.3s; }
+.cat-faq-icon::before, .cat-faq-icon::after { content: ''; position: absolute; background: var(--pink, #6f5b49); transition: transform 0.3s; }
 .cat-faq-icon::before { top: 50%; left: 4px; right: 4px; height: 2px; transform: translateY(-50%); }
 .cat-faq-icon::after { left: 50%; top: 4px; bottom: 4px; width: 2px; transform: translateX(-50%); }
 .cat-faq-item.open .cat-faq-icon::after { transform: translateX(-50%) scaleY(0); }
 .cat-faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
-.cat-faq-a-inner { padding-bottom: 26px; font-size: 15.5px; color: var(--gray-500, #737373); line-height: 1.7; max-width: 620px; }
+.cat-faq-a-inner { padding-bottom: 26px; font-size: 15.5px; color: var(--gray-500, #726c60); line-height: 1.7; max-width: 620px; }
 @media (max-width: 900px) { .cat-faq-wrap { grid-template-columns: 1fr; gap: 32px; } }
 </style>
 <section class="cat-faq">
@@ -2037,7 +2037,7 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
     <input type="tel" class="popup-field" placeholder="+7 (___) ___-__-__" id="popupPhone">
     <input type="text" class="popup-field" placeholder="Имя (необязательно)" id="popupName">
     <button class="popup-cta" onclick="submitPopup()">Заказать звонок →</button>
-    <div class="popup-foot">Нажимая кнопку, вы соглашаетесь<br/>с <a href="legal.html" style="color: var(--gray-500); text-decoration: underline;">политикой конфиденциальности</a></div>
+    <div class="popup-foot">Нажимая кнопку, вы соглашаетесь<br/>с <a href="privacy.html" style="color: var(--gray-500); text-decoration: underline;">политикой конфиденциальности</a></div>
   </div>
   <div id="popupSuccess" class="popup-success">
     <div class="popup-success-icon">✓</div>
@@ -2064,9 +2064,9 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 <!-- ─── ПОДВАЛ (site-chrome.js) ─── -->
 <div id="lep-footer"></div>
 
-<script src="store.js"></script>
-<script src="api.js"></script>
-<script src="catalog.js"></script>
+<script src="js/store.js"></script>
+<script src="js/api.js"></script>
+<script src="js/catalog.js"></script>
 
 </body>
 </html>

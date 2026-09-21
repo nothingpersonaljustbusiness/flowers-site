@@ -1179,6 +1179,9 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 <script src="js/cart.js" defer></script>
 <script src="js/enroll.js" defer></script>
 <link rel="stylesheet" href="css/mobile.css">
+<style>
+.cta-cart[disabled],.cta-1click[disabled]{opacity:.42;cursor:not-allowed;pointer-events:none;filter:grayscale(1)}
+</style>
 </head>
 <body>
 
@@ -1828,6 +1831,7 @@ function qty(d) {
 // ─── Купить в 1 клик ───
 function buyOneClick() {
   if (!P || !window.LepEnroll) return;
+  if (!(P.stock > 0)) { alert('Товар закончился — выберите, пожалуйста, другой букет.'); return; }
   const q = Math.max(1, parseInt((document.getElementById('qtyInput') || {}).value, 10) || 1);
   const sel = window.__lepSel || {};
   const unit = sel.price || P.price || 0;
@@ -1845,6 +1849,7 @@ window.buyOneClick = buyOneClick;
 // ─── В корзину ───
 function addProductToCart() {
   if (!P) return;
+  if (!(P.stock > 0)) { alert('Товар закончился — выберите, пожалуйста, другой букет.'); return; }
   const q = Math.max(1, parseInt((document.getElementById('qtyInput') || {}).value, 10) || 1);
   const sel = window.__lepSel || {};
   const price = sel.price || P.price;

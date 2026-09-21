@@ -1783,6 +1783,12 @@ footer { background: var(--black); color: var(--white); padding: 96px 0 32px; }
 <script src="js/site-chrome.js" defer></script>
 <script src="js/cart.js" defer></script>
 <link rel="stylesheet" href="css/mobile.css">
+<style>
+/* Товар кончился: карточка видна, покупка выключена */
+.card-soldout{position:absolute;left:16px;top:16px;z-index:3;background:rgba(38,36,29,.86);color:#fbfaf8;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.card-soldout + .card-badge,.card-badge + .card-soldout{top:52px}
+.list-add-btn[disabled],.list-1click-btn[disabled],.cta-cart[disabled],.cta-1click[disabled]{opacity:.42;cursor:not-allowed;pointer-events:none;filter:grayscale(1)}
+</style>
 </head>
 <body>
 

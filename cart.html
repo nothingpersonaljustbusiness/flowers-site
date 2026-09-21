@@ -1888,6 +1888,14 @@ document.querySelectorAll('.slot').forEach(s => {
         };
         // Есть сервер — суммы пересчитает он (цену нельзя подменить из браузера);
         // нет сервера — заказ сохраняется локально, как раньше.
+        if (window.LepStore && LepStore.checkStock) {
+          const chk = await LepStore.checkStock(payload.items);
+          if (chk && chk.all === false) {
+            const bad = (chk.items || []).filter(x => !x.ok);
+            throw new Error(bad.map(x => (x.name || 'Товар') + ' — ' + (x.reason || 'нет в наличии')).join('; ')
+              + '. Обновите корзину.');
+          }
+        }
         created = (window.LepStore && LepStore.submitOrder)
           ? await LepStore.submitOrder(payload)
           : (window.LepStore && LepStore.addOrder ? LepStore.addOrder(payload) : null);

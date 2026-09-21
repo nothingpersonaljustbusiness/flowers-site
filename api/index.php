@@ -20,48 +20,7 @@ error_reporting(E_ALL);
 session_name('rakurs_admin');
 session_start();
 
-/* ─── Конфиг ─────────────────────────────────────────────────────── */
-$cfgPath = __DIR__ . '/config.php';
-if (!is_file($cfgPath)) {
-  header('Content-Type: application/json; charset=utf-8', true, 500);
-  echo json_encode([
-    'ok' => false,
-    'error' => 'Не найден config.php. Скопируйте config.sample.php в config.php и впишите доступы к базе.',
-  ], JSON_UNESCAPED_UNICODE);
-  exit;
-}
-$CFG = require $cfgPath;
-
-/* ─── Ответы ─────────────────────────────────────────────────────── */
-function jsonOut($data, int $code = 200): void {
-  header('Content-Type: application/json; charset=utf-8', true, $code);
-  header('Cache-Control: no-store');
-  echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-  exit;
-}
-function ok($data = []): void { jsonOut(is_array($data) ? ['ok' => true] + $data : ['ok' => true, 'data' => $data]); }
-function fail(string $msg, int $code = 400): void { jsonOut(['ok' => false, 'error' => $msg], $code); }
-
-/* ─── База ───────────────────────────────────────────────────────── */
-function db(): PDO {
-  static $pdo = null;
-  if ($pdo) return $pdo;
-  global $CFG;
-  $d = $CFG['db'];
-  try {
-    $pdo = new PDO(
-      "mysql:host={$d['host']};dbname={$d['name']};charset=utf8mb4",
-      $d['user'], $d['pass'],
-      [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]
-    );
-  } catch (Throwable $e) {
-    fail('Нет связи с базой данных. Проверьте доступы в config.php.', 500);
-  }
-  return $pdo;
-}
-function q(string $sql, array $p = []): PDOStatement { $s = db()->prepare($sql); $s->execute($p); return $s; }
-function rows(string $sql, array $p = []): array { return q($sql, $p)->fetchAll(); }
-function row(string $sql, array $p = []) { $r = q($sql, $p)->fetch(); return $r === false ? null : $r; }
+require __DIR__ . '/index-lib.php';
 
 /* ─── Вход ───────────────────────────────────────────────────────── */
 function isAdmin(): bool { return !empty($_SESSION['rakurs_admin']); }
@@ -92,7 +51,8 @@ function digitsOnly($v): string { return preg_replace('/\D+/', '', (string)$v) ?
    Всё остальное лежит в extra и подмешивается сюда, чтобы карточка товара
    на сайте получила ровно тот же объект, что и сохраняла. */
 const PRODUCT_OWN = ['id','name','cat','price','oldPrice','badge','badgeClass','size','height',
-  'stems','life','desc','care','inStock','published','photos','composition','specs','tags'];
+  'stems','life','desc','care','inStock','published','photos','composition','specs','tags',
+  'qty','trackQty','sku','available','stock'];
 
 function outProduct(array $r): array {
   $p = jdec($r['extra'] ?? '');
@@ -102,12 +62,26 @@ function outProduct(array $r): array {
     'size' => $r['size'], 'height' => $r['height'], 'stems' => $r['stems'], 'life' => $r['life'],
     'desc' => (string)$r['descr'], 'care' => (string)$r['care'],
     'inStock' => (bool)$r['in_stock'], 'published' => (bool)$r['published'],
+    'qty' => (int)($r['qty'] ?? 0), 'trackQty' => (bool)($r['track_qty'] ?? 0),
+    'sku' => (string)($r['sku'] ?? ''),
     'photos' => jdec($r['photos']), 'composition' => jdec($r['composition']),
     'specs' => jdec($r['specs']), 'tags' => jdec($r['tags']),
   ];
   $p['id'] = $r['id']; $p['name'] = $r['name']; $p['cat'] = $r['cat'];
   $p['price'] = (int)$r['price'];
   $p['inStock'] = (bool)$r['in_stock']; $p['published'] = (bool)$r['published'];
+  $p['qty'] = (int)($r['qty'] ?? 0); $p['trackQty'] = (bool)($r['track_qty'] ?? 0);
+  $p['sku'] = (string)($r['sku'] ?? '');
+  /* Свободный остаток с учётом резервов — именно он ограничивает количество в корзине.
+     Сайт и админка исторически читают поле stock — отдаём в нём же доступное
+     количество, чтобы у каталога, карточки и склада была одна цифра. */
+  if ($p['trackQty']) {
+    $p['available'] = freeQty($r);
+    $p['stock'] = $p['available'];
+    $p['inStock'] = $p['available'] > 0;
+  } else {
+    $p['stock'] = isset($p['stock']) ? (int)$p['stock'] : ((bool)$r['in_stock'] ? 1 : 0);
+  }
   $p['photos'] = jdec($r['photos']);
   if ($r['old_price'] !== null && $r['old_price'] !== '') $p['oldPrice'] = (int)$r['old_price'];
   return $p;
@@ -223,6 +197,8 @@ function notifyOrder(array $o): void {
    МАРШРУТИЗАЦИЯ
    ═══════════════════════════════════════════════════════════════════ */
 $a = s($_GET['a'] ?? inp('a', ''));
+
+if ($a !== 'install' && $a !== 'hash') { ensureSchema(); releaseExpired(); }
 
 switch ($a) {
 
@@ -347,17 +323,26 @@ case 'product.save': {
   $p = inp('product');
   if (!is_array($p) || s($p['name'] ?? '') === '') fail('Не передано название товара.');
   $id = s($p['id'] ?? '');
+  /* Остаток и артикул приходят из МойСклада, а форма админки их может не прислать —
+     тогда оставляем то, что уже в базе (иначе любая правка текста обнулила бы склад). */
+  $old = $id !== '' ? row('SELECT qty, track_qty, sku FROM products WHERE id = ?', [$id]) : null;
+  /* Админка и импорт из Excel присылают остаток в поле stock — это тот же qty. */
+  if (!array_key_exists('qty', $p) && array_key_exists('stock', $p)) {
+    $p['qty'] = $p['stock'];
+    if (!array_key_exists('trackQty', $p)) $p['trackQty'] = true;
+  }
   if ($id === '') $id = 'p' . substr((string)time(), -6) . random_int(10, 99);
   q('INSERT INTO products
       (id, name, cat, price, old_price, badge, badge_class, size, height, stems, life,
-       descr, care, in_stock, published, photos, composition, specs, tags, extra)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+       descr, care, in_stock, published, photos, composition, specs, tags, extra, qty, track_qty, sku)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON DUPLICATE KEY UPDATE
        name=VALUES(name), cat=VALUES(cat), price=VALUES(price), old_price=VALUES(old_price),
        badge=VALUES(badge), badge_class=VALUES(badge_class), size=VALUES(size), height=VALUES(height),
        stems=VALUES(stems), life=VALUES(life), descr=VALUES(descr), care=VALUES(care),
        in_stock=VALUES(in_stock), published=VALUES(published), photos=VALUES(photos),
-       composition=VALUES(composition), specs=VALUES(specs), tags=VALUES(tags), extra=VALUES(extra)', [
+       composition=VALUES(composition), specs=VALUES(specs), tags=VALUES(tags), extra=VALUES(extra),
+       qty=VALUES(qty), track_qty=VALUES(track_qty), sku=VALUES(sku)', [
     $id, s($p['name']), s($p['cat'] ?? ''), i($p['price'] ?? 0),
     (isset($p['oldPrice']) && $p['oldPrice'] !== '' && $p['oldPrice'] !== null) ? i($p['oldPrice']) : null,
     s($p['badge'] ?? ''), s($p['badgeClass'] ?? ''), s($p['size'] ?? ''), s($p['height'] ?? ''),
@@ -365,8 +350,44 @@ case 'product.save': {
     !empty($p['inStock']) ? 1 : 0, ($p['published'] ?? true) ? 1 : 0,
     jenc($p['photos'] ?? []), jenc($p['composition'] ?? []), jenc($p['specs'] ?? []), jenc($p['tags'] ?? []),
     jenc(productExtra($p)),
+    max(0, i($p['qty'] ?? ($old['qty'] ?? 0))),
+    array_key_exists('trackQty', $p) ? (!empty($p['trackQty']) ? 1 : 0) : (int)($old['track_qty'] ?? 0),
+    array_key_exists('sku', $p) ? s($p['sku']) : (string)($old['sku'] ?? ''),
   ]);
+  refreshStockFlag($id);
   ok(['id' => $id, 'product' => outProduct(row('SELECT * FROM products WHERE id = ?', [$id]))]);
+}
+/* Точечное изменение остатка — из админки или из внешней системы. */
+case 'stock.set': {
+  needAdmin();
+  $id = s(inp('id'));
+  if (!row('SELECT id FROM products WHERE id = ?', [$id])) fail('Товар не найден.', 404);
+  $sets = []; $args = [];
+  if (inp('qty') !== null)   { $sets[] = 'qty = ?';       $args[] = max(0, i(inp('qty'))); }
+  if (inp('track') !== null) { $sets[] = 'track_qty = ?'; $args[] = inp('track') ? 1 : 0; }
+  if (inp('sku') !== null)   { $sets[] = 'sku = ?';       $args[] = s(inp('sku')); }
+  if ($sets) { $args[] = $id; q('UPDATE products SET ' . implode(', ', $sets) . ' WHERE id = ?', $args); }
+  refreshStockFlag($id);
+  ok(['product' => outProduct(row('SELECT * FROM products WHERE id = ?', [$id]))]);
+}
+/* Проверка доступности перед оформлением — корзина спрашивает её до оплаты. */
+case 'stock.check': {
+  $items = inp('items');
+  if (!is_array($items)) fail('Нет списка товаров.');
+  $out = []; $allOk = true;
+  foreach ($items as $it) {
+    $pid = s($it['id'] ?? $it['productId'] ?? '');
+    $need = max(1, i($it['qty'] ?? 1));
+    $p = $pid !== '' ? row('SELECT * FROM products WHERE id = ? AND published = 1', [$pid]) : null;
+    if (!$p) { $out[] = ['id' => $pid, 'ok' => false, 'available' => 0, 'reason' => 'Товар больше не продаётся']; $allOk = false; continue; }
+    $free = freeQty($p);
+    $fits = $free === null ? (bool)(int)$p['in_stock'] : $free >= $need;
+    if (!$fits) $allOk = false;
+    $out[] = ['id' => $pid, 'name' => $p['name'], 'ok' => $fits,
+              'available' => $free === null ? null : $free,
+              'reason' => $fits ? '' : ($free ? 'Осталось ' . $free . ' шт.' : 'Нет в наличии')];
+  }
+  ok(['all' => $allOk, 'items' => $out]);
 }
 case 'product.delete': {
   needAdmin();
@@ -467,13 +488,14 @@ case 'order.create': {
   if (!$isPickup && $address === '') fail('Укажите адрес доставки.');
 
   // 1. Собираем состав по реальным ценам из базы
-  $lines = []; $goods = 0;
+  $lines = []; $goods = 0; $need = [];
   foreach ($items as $it) {
     $pid = s($it['id'] ?? $it['productId'] ?? '');
     $qty = max(1, min(99, i($it['qty'] ?? 1)));
     $p = $pid !== '' ? row('SELECT * FROM products WHERE id = ? AND published = 1', [$pid]) : null;
     if (!$p) continue;
     if (!(int)$p['in_stock']) fail('Товара «' . $p['name'] . '» нет в наличии — уберите его из корзины.');
+    $need[$p['id']] = ($need[$p['id']] ?? 0) + $qty;
     $price = (int)$p['price'];
     $photos = jdec($p['photos']);
     $lines[] = ['productId' => $p['id'], 'name' => $p['name'], 'qty' => $qty, 'price' => $price,
@@ -502,14 +524,44 @@ case 'order.create': {
   $maxId = (int)(row("SELECT MAX(CAST(id AS UNSIGNED)) m FROM orders")['m'] ?? 0);
   $id = (string)max(100249, $maxId + 1);
 
-  q('INSERT INTO orders (id, customer, phone, phone_digits, email, address, comment, channel, pay,
-        promo, goods, discount, delivery, total, status, pay_status, items)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
-    $id, s(inp('customer')) ?: 'Покупатель', $phone, digitsOnly($phone), s(inp('email')),
-    $isPickup ? 'Самовывоз из магазина' : $address, s(inp('comment')),
-    s(inp('channel')) ?: 'Сайт', s(inp('pay')) ?: 'Карта онлайн',
-    $promoCode, $goods, $discount, $delivery, $total, 'new', 'unpaid', jenc($lines),
-  ]);
+  /* 5. Заказ и резерв создаются одной транзакцией со строчной блокировкой:
+        два одновременных покупателя последнего букета не смогут оба его получить. */
+  $online = (bool)preg_match('/карт|СБП|онлайн/ui', s(inp('pay')));
+  db()->beginTransaction();
+  try {
+    foreach ($need as $pid => $want) {
+      $p = row('SELECT id, name, qty, track_qty FROM products WHERE id = ? FOR UPDATE', [$pid]);
+      if (!$p || !(int)$p['track_qty']) continue;
+      $free = freeQty($p);
+      if ($free < $want) {
+        db()->rollBack();
+        fail($free > 0
+          ? '«' . $p['name'] . '» — осталось ' . $free . ' шт. Уменьшите количество в корзине.'
+          : '«' . $p['name'] . '» только что купили — товара нет в наличии.', 409);
+      }
+    }
+    q('INSERT INTO orders (id, customer, phone, phone_digits, email, address, comment, channel, pay,
+          promo, goods, discount, delivery, total, status, pay_status, items)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
+      $id, s(inp('customer')) ?: 'Покупатель', $phone, digitsOnly($phone), s(inp('email')),
+      $isPickup ? 'Самовывоз из магазина' : $address, s(inp('comment')),
+      s(inp('channel')) ?: 'Сайт', s(inp('pay')) ?: 'Карта онлайн',
+      $promoCode, $goods, $discount, $delivery, $total, 'new', 'unpaid', jenc($lines),
+    ]);
+    /* Онлайн-оплата: резерв живёт 20 минут (не оплатил — товар вернулся в продажу).
+       Оплата при получении: резерв без срока, снимается менеджером при отмене. */
+    foreach ($need as $pid => $want) {
+      q("INSERT INTO reservations (order_id, product_id, qty, status, expires_at)
+         VALUES (?, ?, ?, 'active', " . ($online ? 'DATE_ADD(NOW(), INTERVAL ' . RESERVE_TTL_MIN . ' MINUTE)' : 'NULL') . ')',
+        [$id, $pid, $want]);
+    }
+    db()->commit();
+  } catch (Throwable $e) {
+    if (db()->inTransaction()) db()->rollBack();
+    logErr('order.create: ' . $e->getMessage());
+    fail('Не удалось сохранить заказ. Попробуйте ещё раз.', 500);
+  }
+  foreach (array_keys($need) as $pid) refreshStockFlag((string)$pid);
 
   $o = outOrder(row('SELECT * FROM orders WHERE id = ?', [$id]));
   notifyOrder($o);
@@ -527,11 +579,25 @@ case 'order.mine': {
 }
 case 'order.status': {
   needAdmin();
-  $id = s(inp('id')); $st = s(inp('status'));
-  $allowed = ['new','processing','assembling','delivery','done','cancelled'];
+  $id = s(inp('id')); $st = s(inp('status'));  $allowed = ['new','processing','assembling','delivery','done','cancelled'];
   if (!in_array($st, $allowed, true)) fail('Недопустимый статус.');
   q('UPDATE orders SET status = ? WHERE id = ?', [$st, $id]);
+  /* Отмена освобождает резерв, выдача — списывает остаток (важно для оплаты при получении). */
+  if ($st === 'cancelled') releaseReservations($id);
+  if ($st === 'done')      consumeReservations($id);
   ok();
+}
+/* Служебный вызов для cron: снять просроченные резервы и обновить флаги наличия. */
+case 'stock.cleanup': {
+  global $CFG;
+  $t = s($_GET['token'] ?? inp('token'));
+  if (!isAdmin() && ($t === '' || $t !== ($CFG['cron_token'] ?? ''))) fail('Нужен токен.', 403);
+  releaseExpired();
+  $n = 0;
+  foreach (rows("SELECT DISTINCT product_id FROM reservations WHERE status = 'expired'") as $r) {
+    refreshStockFlag((string)$r['product_id']); $n++;
+  }
+  ok(['refreshed' => $n]);
 }
 case 'order.delete': { needAdmin(); q('DELETE FROM orders WHERE id = ?', [s(inp('id'))]); ok(); }
 
@@ -619,6 +685,19 @@ case 'pay.create': {
   if ($o['pay_status'] === 'paid') fail('Этот заказ уже оплачен.');
   if ((int)$o['total'] <= 0) fail('Сумма заказа нулевая.');
 
+  /* Перед оплатой проверяем, что товар всё ещё за нами. Если резерв истёк,
+     пробуем продлить — и только если остаток уже занят, отказываем до платежа. */
+  foreach (rows("SELECT * FROM reservations WHERE order_id = ? AND status IN ('active','expired')", [$o['id']]) as $r) {
+    $p = row('SELECT id, name, qty, track_qty FROM products WHERE id = ?', [$r['product_id']]);
+    if (!$p || !(int)$p['track_qty']) continue;
+    if (freeQty($p, (string)$o['id']) < (int)$r['qty']) {
+      fail('«' . $p['name'] . '» разобрали, пока вы заполняли форму. Оплата отменена, деньги не списаны.', 409);
+    }
+  }
+  q("UPDATE reservations SET status = 'active',
+       expires_at = DATE_ADD(NOW(), INTERVAL " . RESERVE_TTL_MIN . " MINUTE)
+     WHERE order_id = ? AND status IN ('active','expired')", [$o['id']]);
+
   $payload = [
     'amount' => ['value' => number_format((int)$o['total'], 2, '.', ''), 'currency' => 'RUB'],
     'capture' => true,
@@ -669,10 +748,33 @@ case 'pay.webhook': {
   $status = $verified['status'] ?? ($obj['status'] ?? '');
   $paid = ($status === 'succeeded') && !empty($verified['paid'] ?? $obj['paid'] ?? false);
 
+  /* Защита от повторной обработки: ЮKassa присылает уведомление повторно,
+     пока не получит 200. Уникальный ключ (payment_id, status) не даст
+     списать остатки дважды — второй раз мы отвечаем 200 и ничего не меняем. */
+  $amount = (int)round((float)($verified['amount']['value'] ?? $obj['amount']['value'] ?? 0));
+  $st = db()->prepare('INSERT IGNORE INTO payments (payment_id, order_id, status, amount, raw) VALUES (?,?,?,?,?)');
+  $st->execute([$pid, $orderId, $status, $amount, jenc($verified ?: $obj)]);
+  if ($st->rowCount() === 0) {
+    jsonOut(['ok' => true, 'order' => $orderId, 'duplicate' => true]);
+  }
+  logLine('pay', $orderId . ' ' . $pid . ' ' . $status . ' ' . $amount . '₽');
+
+  /* Сумма тоже проверяется: оплатить 1 ₽ вместо 5000 ₽ не получится. */
+  if ($paid) {
+    $ord = row('SELECT total FROM orders WHERE id = ?', [$orderId]);
+    if ($ord && $amount > 0 && $amount < (int)$ord['total']) {
+      logErr('pay.webhook: недоплата по заказу ' . $orderId . ': ' . $amount . ' из ' . $ord['total']);
+      q("UPDATE orders SET pay_status = 'underpaid' WHERE id = ?", [$orderId]);
+      jsonOut(['ok' => true, 'order' => $orderId, 'pay_status' => 'underpaid']);
+    }
+  }
+
   if ($paid) {
     q("UPDATE orders SET pay_status = 'paid', status = IF(status = 'new', 'processing', status) WHERE id = ?", [$orderId]);
+    consumeReservations($orderId);   // резерв → списанный остаток
   } elseif (in_array($status, ['canceled', 'cancelled'], true)) {
     q("UPDATE orders SET pay_status = 'canceled' WHERE id = ?", [$orderId]);
+    releaseReservations($orderId);   // товар снова в продаже
   }
   jsonOut(['ok' => true, 'event' => $ev, 'order' => $orderId, 'pay_status' => $paid ? 'paid' : $status]);
 }
@@ -688,7 +790,12 @@ case 'pay.status': {
 case 'ping': {
   $t = null;
   try { $t = (int)(row('SELECT COUNT(*) c FROM products')['c'] ?? 0); } catch (Throwable $e) {}
-  jsonOut(['ok' => true, 'php' => PHP_VERSION, 'db' => $t === null ? 'нет таблиц' : 'подключена', 'products' => $t]);
+  $sync = null;
+  try { $sync = row('SELECT source, ok, changed, created_at FROM sync_log ORDER BY id DESC LIMIT 1'); } catch (Throwable $e) {}
+  jsonOut(['ok' => true, 'php' => PHP_VERSION, 'db' => $t === null ? 'нет таблиц' : 'подключена', 'products' => $t,
+    'pay' => !empty($CFG['yookassa']['shop_id']) ? 'настроена' : 'не подключена',
+    'stock' => !empty($CFG['moysklad']['token']) ? 'МойСклад' : 'вручную',
+    'lastSync' => $sync]);
 }
 
 default:

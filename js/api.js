@@ -204,6 +204,18 @@
       return res;
     };
 
+    /* ─── Проверка наличия перед оформлением ────────────────
+       Резерв ставится в order.create, а эта проверка нужна, чтобы сказать
+       покупателю про разобранный товар ДО ввода данных и оплаты. */
+    S.checkStock = async function (items) {
+      if (!state.online) return { all: true, items: [] };
+      try {
+        return await call('stock.check', {
+          items: (items || []).map(it => ({ id: it.productId || it.id, qty: it.qty || 1 })),
+        });
+      } catch (e) { return { all: true, items: [], error: e.message }; }
+    };
+
     /* ─── Оформление заказа ───────────────────────────────────────
        На сервере суммы считаются заново по базе — так цену нельзя
        подменить через консоль браузера. Локально считает store.js. */

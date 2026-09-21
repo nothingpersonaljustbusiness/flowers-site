@@ -349,6 +349,9 @@ function cardHTML(p, idx) {
   const segmentsHTML = photos.map((_, i) => `<div data-idx="${i}"></div>`).join('');
 
   const isFeatured = p.featured;
+  /* Остаток приходит с сервера уже с вычетом резервов. 0 — товар остаётся в каталоге,
+     но купить его нельзя. */
+  const soldOut = p.stock !== undefined ? !(p.stock > 0) : (p.inStock === false);
   const oldPriceHTML = p.oldPrice ? `<span class="old">${fmtN(p.oldPrice)} ₽</span>` : '';
   const badgeHTML = p.badge && !isFeatured ? `<div class="card-badge ${p.badgeClass || ''}">${p.badge}</div>` : '';
   const ribbonHTML = isFeatured && p.ribbon ? `
@@ -375,6 +378,7 @@ function cardHTML(p, idx) {
         ${ribbonHTML}
         <div class="card-dots">${dotsHTML}</div>
         ${badgeHTML}
+        ${soldOut ? '<div class="card-soldout">Нет в наличии</div>' : ''}
         <button class="card-fav${LepStore.isFavorite(p.id) ? ' on' : ''}" aria-label="В избранное" onclick="event.stopPropagation(); toggleCardFav(this,'${p.id}');">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
@@ -403,11 +407,11 @@ function cardHTML(p, idx) {
             <span class="qty-val">0</span>
             <button class="qty-plus" onclick="event.stopPropagation(); cardQtyStep('${p.id}',1)" aria-label="Больше">+</button>
           </div>
-          <button class="list-add-btn" onclick="event.stopPropagation(); addToCart(${idx})">
+          <button class="list-add-btn"${soldOut ? ' disabled aria-disabled="true" title="Товар закончился"' : ''} onclick="event.stopPropagation(); addToCart(${idx})">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
-            В корзину
+            ${soldOut ? 'Нет в наличии' : 'В корзину'}
           </button>
-          <button class="list-1click-btn" onclick="event.stopPropagation(); open1ClickFor(${idx})">Купить в 1 клик</button>
+          <button class="list-1click-btn"${soldOut ? ' disabled aria-disabled="true"' : ''} onclick="event.stopPropagation(); open1ClickFor(${idx})">Купить в 1 клик</button>
         </div>
       </div>
     </article>`;
@@ -630,6 +634,7 @@ function cartItemFrom(p) {
 }
 function addToCart(idx) {
   const p = VIEW[idx]; if (!p) return;
+  if (p.stock !== undefined && !(p.stock > 0)) { flashFeedback('Товар закончился'); return; }
   if (window.LepCart) { LepCart.add(cartItemFrom(p), 1); LepCart.toast('Добавлено в корзину'); }
   else flashFeedback('В корзине');
 }

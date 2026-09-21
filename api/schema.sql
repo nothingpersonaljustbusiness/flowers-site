@@ -40,6 +40,14 @@ CREATE TABLE IF NOT EXISTS products (
   descr TEXT NULL,
   care TEXT NULL,
   in_stock TINYINT(1) NOT NULL DEFAULT 1,
+  -- Остаток числом. track_qty = 1 — товар учитывается поштучно и in_stock
+  -- становится производной от qty минус активные резервы.
+  -- sku — артикул для сопоставления с МойСкладом и маркетплейсами.
+  qty INT NOT NULL DEFAULT 0,
+  track_qty TINYINT(1) NOT NULL DEFAULT 0,
+  sku VARCHAR(64) NOT NULL DEFAULT '',
+  ms_id VARCHAR(64) NOT NULL DEFAULT '',
+  stock_synced_at DATETIME NULL,
   published TINYINT(1) NOT NULL DEFAULT 1,
   sort INT NOT NULL DEFAULT 0,
   photos JSON NULL,
@@ -52,7 +60,8 @@ CREATE TABLE IF NOT EXISTS products (
   extra JSON NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_cat (cat),
-  KEY idx_published (published)
+  KEY idx_published (published),
+  KEY idx_sku (sku)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ─── Заказы ───
@@ -83,8 +92,7 @@ CREATE TABLE IF NOT EXISTS orders (
   KEY idx_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ─── Акции и промокоды ───
-CREATE TABLE IF NOT EXISTS promos (
+-- ─── Акции и промокоды ───CREATE TABLE IF NOT EXISTS promos (
   id VARCHAR(32) NOT NULL PRIMARY KEY,
   badge VARCHAR(64) NOT NULL DEFAULT '',
   kicker VARCHAR(120) NOT NULL DEFAULT '',
@@ -143,4 +151,47 @@ CREATE TABLE IF NOT EXISTS applications (
   status VARCHAR(32) NOT NULL DEFAULT 'new',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ─── Резервы товара ───
+-- Периодическая синхронизация не спасает от перепродажи: между двумя синками
+-- два покупателя успеют оформить один и тот же последний букет. Поэтому при
+-- оформлении заказа создаётся резерв, а остаток списывается только после оплаты.
+-- expires_at NULL = резерв без срока (оплата при получении, снимает менеджер).
+CREATE TABLE IF NOT EXISTS reservations (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  order_id VARCHAR(32) NOT NULL,
+  product_id VARCHAR(32) NOT NULL,
+  qty INT NOT NULL DEFAULT 1,
+  status VARCHAR(16) NOT NULL DEFAULT 'active',
+  expires_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_prod (product_id, status),
+  KEY idx_order (order_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ─── Журнал платежей ───
+-- UNIQUE (payment_id, status) — защита от повторной обработки webhook:
+-- ЮKassa повторяет уведомление, пока не получит 200, и дубль не вставится.
+CREATE TABLE IF NOT EXISTS payments (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  payment_id VARCHAR(64) NOT NULL,
+  order_id VARCHAR(32) NOT NULL DEFAULT '',
+  status VARCHAR(32) NOT NULL DEFAULT '',
+  amount INT NOT NULL DEFAULT 0,
+  raw JSON NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_event (payment_id, status),
+  KEY idx_order (order_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ─── Журнал синхронизаций остатков ───
+CREATE TABLE IF NOT EXISTS sync_log (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  source VARCHAR(32) NOT NULL DEFAULT '',
+  ok TINYINT(1) NOT NULL DEFAULT 1,
+  changed INT NOT NULL DEFAULT 0,
+  message TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

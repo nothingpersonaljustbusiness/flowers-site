@@ -46,9 +46,15 @@
   const revLink = document.querySelector('.info-rating a[href="#reviews"]');
   if (revLink) revLink.textContent = (d.reviews || 0) + ' ' + decl(d.reviews || 0, ['отзыв', 'отзыва', 'отзывов']);
   const stock = document.querySelector('.info-stock');
+  const soldOut = !(d.stock > 0);
   if (stock) {
-    stock.textContent = d.stock > 0 ? 'В наличии' : 'Нет в наличии';
-    if (!(d.stock > 0)) stock.style.color = 'var(--gray-400)';
+    stock.textContent = soldOut ? 'Нет в наличии' : (d.stock <= 5 ? 'Осталось ' + d.stock + ' шт' : 'В наличии');
+    if (soldOut) stock.style.color = 'var(--gray-400)';
+  }
+  /* Остаток 0 — товар виден, но купить нельзя (кнопки выключены). */
+  if (soldOut) {
+    document.querySelectorAll('.cta-cart, .cta-1click')
+      .forEach(b => { b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.title = 'Товар закончился'; });
   }
 
   /* Цены и бейджи */
